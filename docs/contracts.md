@@ -1,0 +1,50 @@
+# Контракты взаимодействия
+
+## HTTP API v1
+
+| Метод | Маршрут | Назначение |
+|---|---|---|
+| POST | `/api/v1/auth/register` | Регистрация и создание сессии |
+| POST | `/api/v1/auth/login` | Вход |
+| GET | `/api/v1/auth/me` | Текущий пользователь |
+| POST | `/api/v1/auth/logout` | Выход |
+| GET, POST | `/api/v1/accounts` | Список и создание счетов |
+| PUT | `/api/v1/accounts/{id}` | Переименование |
+| POST | `/api/v1/accounts/{id}/archive` | Архивирование |
+| GET, POST | `/api/v1/categories` | Список и создание категорий |
+| GET, POST | `/api/v1/transactions` | История и регистрация операции |
+| GET, PUT | `/api/v1/budgets/{categoryId}/{year}/{month}` | Проверка и установка бюджета |
+| GET | `/api/v1/budgets?year=...&month=...` | Бюджеты выбранного месяца |
+| GET | `/api/v1/reports/summary?from=...&toExclusive=...` | Сводный отчёт |
+
+Обмен выполняется в JSON. Даты имеют вид `yyyy-MM-dd`, диапазон включает начало и исключает конец. Типы операций и состояния бюджета сериализуются строками.
+
+Финансовые маршруты требуют cookie `PersonalFinance.Session`. `userId` берётся из авторизованного контекста; произвольный параметр запроса не меняет владельца данных.
+
+Ошибки доменных правил возвращаются как Problem Details: `status`, `title`, `code`. Ошибки привязки модели содержат `errors`. Используются статусы 400, 401, 404, 409, 503 и 504.
+
+## AccountValidationContract v1
+
+Инициатор — `TransactionModule`, получатель — `AccountModule`. Внутрипроцессный асинхронный вызов:
+
+```csharp
+Task<ValidationResult> ValidateAsync(AccountCheckRequest request, CancellationToken cancellationToken);
+```
+
+Запрос содержит `UserId` и `AccountId`. Успех: `IsValid = true`. Ошибки: `ACCOUNT_NOT_FOUND`, `ACCOUNT_ARCHIVED`. Проверка ограничена двумя секундами на стороне вызывающего модуля; превышение возвращается через API как `ACCOUNT_VALIDATION_TIMEOUT`, HTTP 504.
+
+![Проверка счёта](../images/uml_3.png)
+
+## ExpenseSummaryContract v1
+
+Инициатор — `BudgetModule`, получатель — `TransactionModule`.
+
+```csharp
+Task<ExpenseSummaryResult> GetTotalAsync(ExpenseSummaryRequest request, CancellationToken cancellationToken);
+```
+
+Запрос содержит пользователя, категорию и период. Успех: `Success = true`, `Total >= 0`. При ошибке `Total = null`. Возможные ошибки: `CATEGORY_NOT_FOUND`, `INVALID_CATEGORY_TYPE`, `INVALID_PERIOD`. Срок ожидания — две секунды; превышение возвращается как `EXPENSE_QUERY_TIMEOUT`, HTTP 504.
+
+![Получение расходов](../images/uml_4.png)
+
+Автоматические повторы внутренних вызовов не выполняются. Отмена вызывающей стороны передаётся как отмена, а не как таймаут. Версии контрактов фиксируются интерфейсами и документацией; `v1` внутреннего протокола не является отдельным HTTP-маршрутом.
