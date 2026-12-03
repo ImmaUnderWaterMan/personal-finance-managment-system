@@ -1,0 +1,30 @@
+# Модели данных для обмена
+
+Исходные определения находятся в `src/PersonalFinance.Contracts/`. DTO реализованы как C# `record`.
+
+| Раздел | Модели |
+|---|---|
+| Auth | `AuthRequest`, `RegisterRequest`, `UserDto` |
+| Accounts | `AccountDto`, `CreateAccountRequest`, `RenameAccountRequest`, `AccountCheckRequest`, `ValidationResult` |
+| Transactions | `CategoryDto`, `CreateCategoryRequest`, `CreateTransactionRequest`, `TransactionDto`, `ExpenseSummaryRequest`, `ExpenseSummaryResult` |
+| Budgets | `SetBudgetRequest`, `BudgetDto`, `BudgetSummaryDto` |
+| Reports | `ReportRequest`, `CategoryExpenseDto`, `AccountBalanceDto`, `FinanceReportDto`, `BudgetReportDto` |
+
+Идентификаторы представлены `Guid`, суммы — `decimal`, финансовые даты — `DateOnly`.
+
+```csharp
+public record CreateTransactionRequest(
+    Guid RequestId,
+    Guid AccountId,
+    Guid CategoryId,
+    TransactionType Type,
+    decimal Amount,
+    DateOnly OperationDate,
+    string? Comment);
+```
+
+`RequestId` сохраняется клиентом при повторной отправке одной операции. Новый идентификатор обозначает новую операцию. Повтор прежнего идентификатора с другими данными возвращает `REQUEST_CONFLICT`.
+
+`TransactionType`: `Income`, `Expense`. `BudgetStatus`: `WithinLimit`, `Exceeded`.
+
+`UserDto` не содержит пароль или его хеш. EF-сущности не передаются клиенту.
