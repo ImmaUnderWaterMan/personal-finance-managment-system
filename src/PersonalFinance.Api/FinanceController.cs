@@ -11,7 +11,7 @@ namespace PersonalFinance.Api;
 [Authorize]
 [ApiController]
 [Route("api/v1")]
-public sealed class FinanceController(IAccountService accounts, ITransactionService transactions, IBudgetService budgets, IReportService reports) : ControllerBase
+public sealed class FinanceController(IAccountService accounts, ITransactionService transactions, IBudgetService budgets, IReportService reports, ILogger<FinanceController> logger) : ControllerBase
 {
     private Guid UserId => Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
@@ -30,7 +30,25 @@ public sealed class FinanceController(IAccountService accounts, ITransactionServ
     [HttpGet("transactions")]
     public Task<IReadOnlyList<TransactionDto>> History(DateOnly from, DateOnly toExclusive, CancellationToken ct) => transactions.GetHistoryAsync(UserId, from, toExclusive, ct);
     [HttpPost("transactions")]
-    public Task<TransactionDto> Register(CreateTransactionRequest request, CancellationToken ct) => transactions.RegisterAsync(UserId, request, ct);
+    public async Task<TransactionDto> Register(CreateTransactionRequest request, CancellationToken ct)
+    {
+        var userId = UserId;
+        logger.LogInformation("Регистрация операции {RequestId}: пользователь {UserId}, счёт {AccountId}",
+            request.RequestId, userId, request.AccountId);
+        try
+        {
+            var result = await transactions.RegisterAsync(userId, request, ct);
+            logger.LogInformation("Операция {TransactionId} возвращена для запроса {RequestId} пользователя {UserId}",
+                result.Id, request.RequestId, userId);
+            return result;
+        }
+        catch (TransactionException exception)
+        {
+            logger.LogWarning("Операция по запросу {RequestId} пользователя {UserId} отклонена: {ErrorCode}",
+                request.RequestId, userId, exception.Code);
+            throw;
+        }
+    }
     [HttpPut("budgets/{categoryId:guid}/{year:int}/{month:int}")]
     public Task<BudgetDto> SetBudget(Guid categoryId, int year, int month, SetBudgetRequest request, CancellationToken ct)
     {
