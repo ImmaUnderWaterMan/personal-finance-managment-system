@@ -2,16 +2,33 @@
 .vs/
 *.suo
 *.user
-
-# Build output
-**/bin/
-**/obj/
-
-# Solution files excluded at this stage
 *.sln
 *.slnx
 
-# Local secrets
+# Build and test output
+**/bin/
+**/obj/
+TestResults/
+artifacts/
+
+# Local settings and secrets
 .env
 .env.*
 !.env.example
+**/secrets.json
+**/appsettings.Local.json
+**/appsettings.*.Local.json
+*.pfx
+*.p12
+*.key
+*.pem
+
+# Temporary files and local backups
+*.tmp
+*.temp
+*.log
+*.bak
+*.orig
+*.rej
+*.backup
+*.dump
