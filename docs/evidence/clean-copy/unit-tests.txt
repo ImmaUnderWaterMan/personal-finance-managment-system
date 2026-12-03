@@ -1,0 +1,7 @@
+$ dotnet test tests/PersonalFinance.UnitTests/PersonalFinance.UnitTests.csproj --no-build --no-restore --logger console;verbosity=minimal --logger trx;LogFileName=unit.trx --results-directory D:\курсовой проект\Курсовой проект\coursework-stage-work\clean-check\artifacts\test-results
+Тестовый запуск для D:\курсовой проект\Курсовой проект\coursework-stage-work\clean-check\tests\PersonalFinance.UnitTests\bin\Debug\net10.0\PersonalFinance.UnitTests.dll (.NETCoreApp,Version=v10.0)
+Общее количество тестовых файлов (1), соответствующих указанному шаблону.
+
+Пройден!   : не пройдено     0, пройдено    52, пропущено     0, всего    52, длительность 8 s. - PersonalFinance.UnitTests.dll (net10.0)
+Файл результатов: D:\курсовой проект\Курсовой проект\coursework-stage-work\clean-check\artifacts\test-results\unit.trx
+Exit code: 0

@@ -1,0 +1,13 @@
+$ dotnet restore D:\курсовой проект\Курсовой проект\coursework-stage-work\clean-check\personal-finance-managment-system.slnx
+  Определение проектов для восстановления...
+  Восстановлен D:\курсовой проект\Курсовой проект\coursework-stage-work\clean-check\src\PersonalFinance.Wpf\PersonalFinance.Wpf.csproj (за 78 мс).
+  Восстановлен D:\курсовой проект\Курсовой проект\coursework-stage-work\clean-check\src\PersonalFinance.AccountModule\PersonalFinance.AccountModule.csproj (за 80 мс).
+  Восстановлен D:\курсовой проект\Курсовой проект\coursework-stage-work\clean-check\src\PersonalFinance.Contracts\PersonalFinance.Contracts.csproj (за 78 мс).
+  Восстановлен D:\курсовой проект\Курсовой проект\coursework-stage-work\clean-check\src\PersonalFinance.ReportModule\PersonalFinance.ReportModule.csproj (за 79 мс).
+  Восстановлен D:\курсовой проект\Курсовой проект\coursework-stage-work\clean-check\src\PersonalFinance.TransactionModule\PersonalFinance.TransactionModule.csproj (за 78 мс).
+  Восстановлен D:\курсовой проект\Курсовой проект\coursework-stage-work\clean-check\src\PersonalFinance.BudgetModule\PersonalFinance.BudgetModule.csproj (за 78 мс).
+  Восстановлен D:\курсовой проект\Курсовой проект\coursework-stage-work\clean-check\tests\PersonalFinance.UnitTests\PersonalFinance.UnitTests.csproj (за 594 мс).
+  Восстановлен D:\курсовой проект\Курсовой проект\coursework-stage-work\clean-check\src\PersonalFinance.Api\PersonalFinance.Api.csproj (за 589 мс).
+  Восстановлен D:\курсовой проект\Курсовой проект\coursework-stage-work\clean-check\tests\PersonalFinance.IntegrationTests\PersonalFinance.IntegrationTests.csproj (за 602 мс).
+  Восстановлен D:\курсовой проект\Курсовой проект\coursework-stage-work\clean-check\src\PersonalFinance.Persistence\PersonalFinance.Persistence.csproj (за 824 мс).
+Exit code: 0
