@@ -1,0 +1,19 @@
+# Модули системы
+
+| Модуль | Ответственность | Публичный контракт |
+|---|---|---|
+| AccountModule | Счета, принадлежность пользователю, архивирование | `IAccountService`, `IAccountValidationService` |
+| TransactionModule | Категории, операции, история, сумма расходов | `ITransactionService`, `IExpenseQueryService` |
+| BudgetModule | Месячные лимиты и их выполнение | `IBudgetService` |
+| ReportModule | Сводный отчёт и список месячных бюджетов | `IReportService` |
+
+Технические проекты:
+
+- `PersonalFinance.Contracts` — интерфейсы, DTO и коды ошибок;
+- `PersonalFinance.Persistence` — EF Core, сущности и репозитории PostgreSQL;
+- `PersonalFinance.Api` — HTTP-маршруты, авторизация и обработка ошибок;
+- `PersonalFinance.Wpf` — интерфейс Windows и HTTP-клиент.
+
+`TransactionModule` проверяет доступность счёта через `IAccountValidationService`. `BudgetModule` получает расходы через `IExpenseQueryService`. `ReportModule` собирает сведения через публичные сервисы трёх модулей.
+
+Подробности: [счета](account-module.md), [операции](transaction-module.md), [бюджеты](budget-module.md), [отчёты](report-module.md).
