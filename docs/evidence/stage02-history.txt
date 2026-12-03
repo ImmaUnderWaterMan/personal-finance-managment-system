@@ -1,0 +1,32 @@
+* 32d2ece (HEAD -> docs/project-stages, tag: coursework-stage-02-baseline, origin/feature/api, feature/api) test: add report and auth API tests
+* 9236285 test: add account API tests
+* a9bc4d9 feat: add module call timeouts
+* 46b6966 test: add transaction API tests
+* bc4f5d4 feat: add budget summary endpoint
+* 6987ff1 (origin/fix/wpf, origin/feature/wpf, fix/wpf, feature/wpf) fix: prevent button resizing on focus
+* 97e997b (origin/refactor/wpf, refactor/wpf) refactor: move auth windows to XAML
+* df8af68 feat: add transaction history date filter
+* 387c687 feat: add budget month selection
+* e3d4a97 feat: add report period selection
+* ede40c1 feat: add account renaming and archiving
+* 554ae23 refactor: separate login and registration windows
+* 7873afa feat: add API integration
+* fae2dae (origin/database, database) feat: add database integration
+* d86c063 feat: add database integration
+* ee1d8be docs: update project structure
+* 65f6a4f feat: add budgets table
+* caa4578 feat: add transactions table
+* 386ffb6 feat: add categories table
+* e4ebacb feat: add users table
+* 48f37a0 feat: add accounts table
+* 7a0ff8d (origin/feature/report-module, feature/report-module) feat: add report module
+* 54eb29e (origin/feature/budget-module, feature/budget-module) feat: add budget module
+* 84fc499 (origin/main, origin/feature/transaction-module, origin/HEAD, main, feature/transaction-module) feat: add transaction module
+* 3aa5418 (origin/feature/account-module, feature/account-module) fix: format transaction window layout
+* 102e75a feat: add account module
+* d9b32bd feat: add user interface with test data
+* c3137d8 feat: restyle desktop interface with lavender dashboard
+* 6783b57 feat: add WPF finance interface with demo transactions
+| * 1d5e0d9 (origin/docs/project-artifacts, docs/project-artifacts) docs: update project structure
+|/  
+* 792e164 docs: add stage 01 and UML diagrams

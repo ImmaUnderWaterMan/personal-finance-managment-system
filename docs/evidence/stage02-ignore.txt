@@ -1,0 +1,12 @@
+Tracked ignored files: 0
+.gitignore:2:.vs/	.vs/local.cache
+.gitignore:9:**/bin/	src/PersonalFinance.Api/bin/Debug/app.dll
+.gitignore:10:**/obj/	src/PersonalFinance.Api/obj/project.assets.json
+.gitignore:15:.env	.env
+.gitignore:18:**/secrets.json	secrets.json
+.gitignore:19:**/appsettings.Local.json	appsettings.Local.json
+.gitignore:21:*.pfx	local.pfx
+.gitignore:27:*.tmp	temporary.tmp
+.gitignore:33:*.backup	database.backup
+.gitignore:12:artifacts/	artifacts/test-results/results.trx
+.gitignore:6:*.slnx	personal-finance-managment-system.slnx

@@ -1,0 +1,7 @@
+{
+  "configuredPasswordCurrentMatches": [],
+  "date": "2026-11-26T12:21:34.7192218+03:00",
+  "configuredPasswordHistoryCommits": [],
+  "ignoredTrackedFiles": 0,
+  "scope": "Targeted check for the configured local PostgreSQL password; not a universal secret scanner."
+}
