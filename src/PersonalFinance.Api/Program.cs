@@ -55,7 +55,7 @@ builder.Services.AddAuthorization();
 builder.Services.AddControllers().AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter()));
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
-    options.SwaggerDoc("v1", new Microsoft.OpenApi.OpenApiInfo { Title = "", Version = "v1" }));
+    options.SwaggerDoc("v1", new Microsoft.OpenApi.OpenApiInfo { Title = "Personal Finance API", Version = "v1" }));
 var app = builder.Build();
 app.Use(async (context, next) =>
 {
