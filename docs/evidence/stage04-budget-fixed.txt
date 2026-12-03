@@ -1,0 +1,14 @@
+Тестовый запуск для D:\курсовой проект\Курсовой проект\coursework-stage-work\debug-verified\tests\PersonalFinance.UnitTests\bin\Debug\net10.0\PersonalFinance.UnitTests.dll (.NETCoreApp,Version=v10.0)
+Общее количество тестовых файлов (1), соответствующих указанному шаблону.
+D:\курсовой проект\Курсовой проект\coursework-stage-work\debug-verified\tests\PersonalFinance.UnitTests\bin\Debug\net10.0\PersonalFinance.UnitTests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.13]   Discovering: PersonalFinance.UnitTests
+[xUnit.net 00:00:00.20]   Discovered:  PersonalFinance.UnitTests
+[xUnit.net 00:00:00.23]   Starting:    PersonalFinance.UnitTests
+[xUnit.net 00:00:00.29]   Finished:    PersonalFinance.UnitTests
+  Пройден PersonalFinance.UnitTests.BudgetServiceTests.Leap_year_month_has_correct_exclusive_end [12 ms]
+
+Тестовый запуск выполнен.
+Всего тестов: 1
+     Пройдено: 1
+ Общее время: 0,8792 Секунды

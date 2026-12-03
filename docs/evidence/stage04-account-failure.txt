@@ -1,0 +1,26 @@
+Тестовый запуск для D:\курсовой проект\Курсовой проект\coursework-stage-work\debug-verified\tests\PersonalFinance.IntegrationTests\bin\Debug\net10.0\PersonalFinance.IntegrationTests.dll (.NETCoreApp,Version=v10.0)
+Общее количество тестовых файлов (1), соответствующих указанному шаблону.
+D:\курсовой проект\Курсовой проект\coursework-stage-work\debug-verified\tests\PersonalFinance.IntegrationTests\bin\Debug\net10.0\PersonalFinance.IntegrationTests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.97]   Discovering: PersonalFinance.IntegrationTests
+[xUnit.net 00:00:01.07]   Discovered:  PersonalFinance.IntegrationTests
+[xUnit.net 00:00:01.10]   Starting:    PersonalFinance.IntegrationTests
+[xUnit.net 00:00:01.31]     PersonalFinance.IntegrationTests.AccountTransactionTests.Archived_account_rejects_new_operation [FAIL]
+[xUnit.net 00:00:01.31]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:01.31]       Expected: typeof(PersonalFinance.Contracts.Transactions.TransactionException)
+[xUnit.net 00:00:01.31]       Stack Trace:
+[xUnit.net 00:00:01.31]         D:\курсовой проект\Курсовой проект\coursework-stage-work\debug-verified\tests\PersonalFinance.IntegrationTests\AccountTransactionTests.cs(47,0): at PersonalFinance.IntegrationTests.AccountTransactionTests.Archived_account_rejects_new_operation()
+[xUnit.net 00:00:01.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:01.33]   Finished:    PersonalFinance.IntegrationTests
+  Не пройден PersonalFinance.IntegrationTests.AccountTransactionTests.Archived_account_rejects_new_operation [164 ms]
+  Сообщение об ошибке:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(PersonalFinance.Contracts.Transactions.TransactionException)
+  Трассировка стека:
+     at PersonalFinance.IntegrationTests.AccountTransactionTests.Archived_account_rejects_new_operation() in D:\курсовой проект\Курсовой проект\coursework-stage-work\debug-verified\tests\PersonalFinance.IntegrationTests\AccountTransactionTests.cs:line 47
+--- End of stack trace from previous location ---
+
+Сбой тестового запуска.
+Всего тестов: 1
+     Не пройдено: 1
+ Общее время: 3,4893 Секунды

@@ -1,0 +1,28 @@
+Тестовый запуск для D:\курсовой проект\Курсовой проект\coursework-stage-work\debug-verified\tests\PersonalFinance.UnitTests\bin\Debug\net10.0\PersonalFinance.UnitTests.dll (.NETCoreApp,Version=v10.0)
+Общее количество тестовых файлов (1), соответствующих указанному шаблону.
+D:\курсовой проект\Курсовой проект\coursework-stage-work\debug-verified\tests\PersonalFinance.UnitTests\bin\Debug\net10.0\PersonalFinance.UnitTests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.52]   Discovering: PersonalFinance.UnitTests
+[xUnit.net 00:00:00.58]   Discovered:  PersonalFinance.UnitTests
+[xUnit.net 00:00:00.60]   Starting:    PersonalFinance.UnitTests
+[xUnit.net 00:00:00.77]     PersonalFinance.UnitTests.BudgetServiceTests.Leap_year_month_has_correct_exclusive_end [FAIL]
+[xUnit.net 00:00:00.77]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:00.77]       Expected: 01.03.2028
+[xUnit.net 00:00:00.77]       Actual:   02.03.2028
+[xUnit.net 00:00:00.77]       Stack Trace:
+[xUnit.net 00:00:00.77]         D:\курсовой проект\Курсовой проект\coursework-stage-work\debug-verified\tests\PersonalFinance.UnitTests\BudgetServiceTests.cs(93,0): at PersonalFinance.UnitTests.BudgetServiceTests.Leap_year_month_has_correct_exclusive_end()
+[xUnit.net 00:00:00.77]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.78]   Finished:    PersonalFinance.UnitTests
+  Не пройден PersonalFinance.UnitTests.BudgetServiceTests.Leap_year_month_has_correct_exclusive_end [119 ms]
+  Сообщение об ошибке:
+   Assert.Equal() Failure: Values differ
+Expected: 01.03.2028
+Actual:   02.03.2028
+  Трассировка стека:
+     at PersonalFinance.UnitTests.BudgetServiceTests.Leap_year_month_has_correct_exclusive_end() in D:\курсовой проект\Курсовой проект\coursework-stage-work\debug-verified\tests\PersonalFinance.UnitTests\BudgetServiceTests.cs:line 93
+--- End of stack trace from previous location ---
+
+Сбой тестового запуска.
+Всего тестов: 1
+     Не пройдено: 1
+ Общее время: 2,7341 Секунды

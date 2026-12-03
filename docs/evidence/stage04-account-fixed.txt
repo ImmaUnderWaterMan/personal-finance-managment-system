@@ -1,0 +1,14 @@
+Тестовый запуск для D:\курсовой проект\Курсовой проект\coursework-stage-work\debug-verified\tests\PersonalFinance.IntegrationTests\bin\Debug\net10.0\PersonalFinance.IntegrationTests.dll (.NETCoreApp,Version=v10.0)
+Общее количество тестовых файлов (1), соответствующих указанному шаблону.
+D:\курсовой проект\Курсовой проект\coursework-stage-work\debug-verified\tests\PersonalFinance.IntegrationTests\bin\Debug\net10.0\PersonalFinance.IntegrationTests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.12]   Discovering: PersonalFinance.IntegrationTests
+[xUnit.net 00:00:00.21]   Discovered:  PersonalFinance.IntegrationTests
+[xUnit.net 00:00:00.25]   Starting:    PersonalFinance.IntegrationTests
+[xUnit.net 00:00:00.38]   Finished:    PersonalFinance.IntegrationTests
+  Пройден PersonalFinance.IntegrationTests.AccountTransactionTests.Archived_account_rejects_new_operation [74 ms]
+
+Тестовый запуск выполнен.
+Всего тестов: 1
+     Пройдено: 1
+ Общее время: 1,0251 Секунды
