@@ -5,8 +5,8 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using PersonalFinance.Contracts.Accounts;
 using PersonalFinance.Contracts.Budgets;
-using PersonalFinance.Contracts.Transactions;
 using PersonalFinance.Contracts.Reports;
+using PersonalFinance.Contracts.Transactions;
 
 namespace PersonalFinance.Wpf;
 

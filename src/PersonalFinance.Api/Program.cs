@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using PersonalFinance.AccountModule;
 using PersonalFinance.BudgetModule;
 using PersonalFinance.Contracts.Accounts;
@@ -13,7 +14,6 @@ using PersonalFinance.Persistence;
 using PersonalFinance.Persistence.Data;
 using PersonalFinance.ReportModule;
 using PersonalFinance.TransactionModule;
-using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.UseUrls(Environment.GetEnvironmentVariable("PERSONAL_FINANCE_API_URL") ?? "http://localhost:5080");

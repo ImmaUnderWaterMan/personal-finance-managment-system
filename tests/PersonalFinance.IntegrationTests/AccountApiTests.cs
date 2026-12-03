@@ -75,8 +75,8 @@ public sealed class AccountApiTests : IAsyncLifetime
     public static IEnumerable<object[]> InvalidNames()
     {
         foreach (var rename in new[] { false, true })
-        foreach (var name in new[] { "", "   ", new string('A', 101) })
-            yield return new object[] { rename, name };
+            foreach (var name in new[] { "", "   ", new string('A', 101) })
+                yield return new object[] { rename, name };
     }
 
     [Theory]
