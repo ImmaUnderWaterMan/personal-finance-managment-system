@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-06",
+  "status": "passed",
+  "project": "personal-finance",
+  "sourceCommit": "9cd5e2943be6f68aece872535728aa643da5c720",
+  "dockerFilesUncommitted": true,
+  "dockerDesktop": "Docker Desktop 4.101.0 (247714)",
+  "dockerEngine": "29.10.1",
+  "dockerCompose": "5.8.1",
+  "platform": "linux/amd64",
+  "apiImageId": "sha256:ad5d8f2f51743f1b464f47f7cc1f4023c8672132c533c0094825833d22972d23",
+  "apiRuntimes": [
+    "Microsoft.AspNetCore.App 10.0.15 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]",
+    "Microsoft.NETCore.App 10.0.15 [/usr/share/dotnet/shared/Microsoft.NETCore.App]"
+  ],
+  "apiUid": "1654",
+  "postgresVersion": "18.7 (Debian 18.7-1.pgdg13+5)",
+  "configuration": "docker compose config --quiet: passed",
+  "build": "docker compose up -d --build: passed",
+  "url": "http://localhost:5080",
+  "health": {
+    "status": "ok"
+  },
+  "tables": [
+    "accounts",
+    "budgets",
+    "categories",
+    "transactions",
+    "users"
+  ],
+  "checks": [
+    {
+      "name": "API /health connects to PostgreSQL",
+      "passed": true
+    },
+    {
+      "name": "Protected endpoint without cookie returns 401",
+      "passed": true
+    },
+    {
+      "name": "Swagger disabled in Production",
+      "passed": true
+    },
+    {
+      "name": "Registration with real session cookie",
+      "passed": true
+    },
+    {
+      "name": "Registration creates one account and nine categories",
+      "passed": true
+    },
+    {
+      "name": "Account and custom category saved",
+      "passed": true
+    },
+    {
+      "name": "Income and expense saved; replay does not duplicate expense",
+      "passed": true
+    },
+    {
+      "name": "Report: income 500, expense 200, net 300, final balance 1300",
+      "passed": true
+    },
+    {
+      "name": "Budget: limit 300, spent 200, remaining 100",
+      "passed": true
+    },
+    {
+      "name": "Budget overrun returns Exceeded and remaining -50",
+      "passed": true
+    },
+    {
+      "name": "All five SQL tables initialized",
+      "passed": true
+    },
+    {
+      "name": "API process runs as non-root user",
+      "passed": true
+    },
+    {
+      "name": "Cookie key persisted in mounted key directory",
+      "passed": true
+    },
+    {
+      "name": "Both containers recreated with new IDs",
+      "passed": true
+    },
+    {
+      "name": "Existing cookie remains valid after container replacement",
+      "passed": true
+    },
+    {
+      "name": "Operations, balance 1300 and budget preserved after recreation",
+      "passed": true
+    },
+    {
+      "name": "Binary database backup created and copied to host",
+      "passed": true
+    },
+    {
+      "name": "Backup restored into a separate temporary database",
+      "passed": true
+    }
+  ],
+  "expectedReport": {
+    "spent": 200,
+    "expense": 200,
+    "budgetLimit": 300,
+    "income": 500,
+    "openingBalance": 1000,
+    "remaining": 100,
+    "netIncome": 300,
+    "balanceAtEnd": 1300
+  },
+  "backup": {
+    "file": "personal_finance_docker_20261206.dump",
+    "bytes": 16035,
+    "sha256": "e2869436bd79a6d5f1ccfcba099c40162a78505c86f1540adfb40cfe6da78b07",
+    "restore": "passed in a separate temporary database"
+  },
+  "testedThrough": "HTTP API with real cookies; WPF UI not exercised in this run",
+  "configSha256": {
+    "database/002_create_users.sql": "ebf0de560d4b56531b6c72d7af263617a8dd2ede6fe10174e844e0cbd33b84a1",
+    ".dockerignore": "0bac4d09468dda62d289386888fa16cbef931d0ea87b056e1a000ed8eda1329c",
+    "database/001_create_accounts.sql": "f2ca23e724c1e18fd2e9aed45fc83e2c3c446496c1df79f37ec291e1764a3331",
+    "docker-compose.yml": "304117359cb4ad5f5bcb596d6d4fbb6fd0a0d7d0f1b43f5dcf626e3c2e3ecac7",
+    "database/003_create_categories.sql": "30df56e9fe5a09e87a506680a70f17c8dd37cd30bc113620146b61e04b79136c",
+    "Dockerfile": "6e052a8801edb7bd30b4a299c3ea9ea7d5cbf0eb28dbb8dac22b5a821b9af1b9",
+    "database/004_create_transactions.sql": "8acc4bee2a5a6dbe9e0cc61212f7d2193c257149bf47f292344c32160dbbce4f",
+    "database/005_create_budgets.sql": "432b8c221c830c4515b0a886d327c4cb6a20466189f8c0e83be4bd1a57fc8f70"
+  },
+  "fullUnitIntegrationSuite": "not repeated; this is a separate Docker deployment check"
+}

@@ -1,0 +1,41 @@
+name: personal-finance
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: personal_finance
+      POSTGRES_USER: personal_finance
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pg_data:/var/lib/postgresql
+      - ./database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      PERSONAL_FINANCE_API_URL: http://0.0.0.0:8080
+      PERSONAL_FINANCE_DB: >-
+        Host=db;Port=5432;Database=personal_finance;Username=personal_finance;Password=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${PERSONAL_FINANCE_API_PORT:-5080}:8080"
+    volumes:
+      - api_keys:/home/app/.aspnet/DataProtection-Keys
+    restart: unless-stopped
+
+volumes:
+  pg_data:
+  api_keys:
