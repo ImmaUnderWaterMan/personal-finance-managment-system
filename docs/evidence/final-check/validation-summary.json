@@ -1,0 +1,22 @@
+{
+  "unit": {
+    "total": 52,
+    "failed": 0,
+    "passed": 52
+  },
+  "branch": "docs/project-stages",
+  "postgres": true,
+  "integration": {
+    "total": 133,
+    "failed": 0,
+    "passed": 133
+  },
+  "date": "2026-12-06T01:10:05.7508228+03:00",
+  "targetFramework": ".NET 10",
+  "uncommittedChanges": true,
+  "format": "passed",
+  "build": "passed",
+  "baselineCommit": "9cd5e2943be6f68aece872535728aa643da5c720",
+  "sourceManifest": "validation-sources.json",
+  "sdk": "11.0.100-rc.3.26522.148"
+}

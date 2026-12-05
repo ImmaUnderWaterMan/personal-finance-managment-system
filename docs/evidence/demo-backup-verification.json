@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-06",
+  "status": "passed",
+  "format": "PostgreSQL custom pg_dump",
+  "source": "Isolated copy containing the WPF control-scenario user only",
+  "credentials": "Replaced with public demonstration credentials; original password hash not exported",
+  "tables": {
+    "users": 1,
+    "accounts": 2,
+    "categories": 9,
+    "transactions": 2,
+    "budgets": 1
+  },
+  "balance": 1300.0,
+  "restore": "Verified in a separate temporary database",
+  "sha256": "33C852B9FAF7894AB2AE43AA80D6DBD4C7F68DD247283466D9A98A6196AFC031",
+  "bytes": 14438
+}

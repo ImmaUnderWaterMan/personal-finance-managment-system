@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-06",
+  "status": "passed",
+  "application": "PersonalFinance.Wpf",
+  "api": "http://localhost:5080",
+  "environment": "WPF Windows client, API and PostgreSQL in Docker",
+  "sourceCodeBaseline": "9cd5e2943be6f68aece872535728aa643da5c720",
+  "authentication": "Test registration and entry completed manually by the user; password not collected",
+  "testAccount": "defense-20261206@example.invalid",
+  "checks": [
+    {"name": "Main window loads authenticated data", "passed": true},
+    {"name": "Account created through WPF with opening balance 1000", "passed": true},
+    {"name": "Expense 200 entered through WPF; balance becomes 800", "passed": true},
+    {"name": "Income 500 entered through WPF; balance becomes 1300", "passed": true},
+    {"name": "Monthly budget 300 entered through WPF; spent 200, remaining 100", "passed": true},
+    {"name": "Report period changed to 2026-12-06 through 2026-12-31", "passed": true},
+    {"name": "Report shows income 500, expense 200 and net income 300", "passed": true},
+    {"name": "API and PostgreSQL containers recreated while retaining volumes", "passed": true},
+    {"name": "Database retains two accounts, two transactions and one budget", "passed": true},
+    {"name": "WPF refresh after recreation keeps session and report values", "passed": true}
+  ],
+  "expected": {"openingBalance": 1000, "income": 500, "expense": 200, "balance": 1300, "budgetLimit": 300, "remaining": 100},
+  "scope": "Recorded control scenario; this does not replace the 185 automated tests"
+}

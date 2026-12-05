@@ -24,7 +24,7 @@ git clone https://github.com/ImmaUnderWaterMan/personal-finance-managment-system
 cd personal-finance-managment-system
 ```
 
-До объединения разработки с `main` актуальный подготовленный код находится в `feature/api`, оформление этапов — в `docs/project-stages`. Если нужная ветка опубликована, переключитесь на неё командой `git switch <имя-ветки>`.
+Итоговая локальная версия собрана в `main`. Тематические ветки сохраняют историю разработки. Публикация обновлённой `main` на GitHub выполняется владельцем репозитория отдельно.
 
 ## Подготовка базы данных
 
@@ -77,6 +77,21 @@ dotnet run --project src/PersonalFinance.Wpf
 Проверка состояния сервера: `http://localhost:5080/health`. Swagger в режиме Development: `http://localhost:5080/swagger`.
 
 При первой регистрации создаются основной счёт и стандартные категории. Для проверки интерфейса добавьте доход, расход, месячный бюджет и выберите период отчёта.
+
+## Запуск с Docker
+
+API и PostgreSQL могут работать в Linux-контейнерах, WPF запускается отдельно в Windows:
+
+```powershell
+Copy-Item .env.example .env
+# Задайте собственный POSTGRES_PASSWORD в локальном .env.
+docker compose up -d --build
+dotnet run --project src/PersonalFinance.Wpf
+```
+
+При таком запуске в Visual Studio запускайте только WPF. API уже работает в Docker на `http://localhost:5080`; PostgreSQL не публикует порт хоста. Подробности: [инструкция Docker](docs/docker-deployment.md).
+
+06.12.2026 повторно пройдены форматирование, сборка и 185 тестов с PostgreSQL. Отдельно выполнены 18 проверок Docker, контрольный сценарий WPF и проверка восстановления демонстрационной резервной копии. См. [результаты](docs/evidence/README.md).
 
 ## Документация
 
