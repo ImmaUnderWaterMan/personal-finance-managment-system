@@ -58,6 +58,7 @@ public sealed class TransactionException(string code, string message) : Exceptio
 public interface IExpenseQueryService
 {
     Task<ExpenseSummaryResult> GetTotalAsync(ExpenseSummaryRequest request, CancellationToken cancellationToken = default);
+    Task<ExpenseTotalsResult> GetTotalsAsync(ExpenseTotalsRequest request, CancellationToken cancellationToken = default);
 }
 
 public interface ITransactionService : IExpenseQueryService

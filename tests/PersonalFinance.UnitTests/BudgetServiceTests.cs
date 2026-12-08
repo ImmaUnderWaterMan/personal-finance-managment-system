@@ -112,6 +112,9 @@ public class BudgetServiceTests
 
     private sealed class ExpenseQuery(ExpenseSummaryResult result) : IExpenseQueryService
     {
+        public Task<ExpenseTotalsResult> GetTotalsAsync(ExpenseTotalsRequest request, CancellationToken cancellationToken = default) =>
+            throw new NotSupportedException("These scenarios exercise single-category queries.");
+
         public ExpenseSummaryResult Result { get; set; } = result;
         public ExpenseSummaryRequest? Request { get; private set; }
 

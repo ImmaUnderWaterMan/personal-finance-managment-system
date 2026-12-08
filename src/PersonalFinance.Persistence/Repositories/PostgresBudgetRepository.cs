@@ -16,4 +16,12 @@ public sealed class PostgresBudgetRepository(FinanceDbContext context) : IBudget
         var entity = await context.Budgets.AsNoTracking().SingleOrDefaultAsync(b => b.UserId == userId && b.CategoryId == categoryId && b.Year == year && b.Month == month, cancellationToken);
         return entity is null ? null : new(entity.UserId, entity.CategoryId, entity.Year, entity.Month, entity.SpendingLimit);
     }
+
+    public async Task<IReadOnlyList<Budget>> GetMonthlyAsync(Guid userId, int year, int month, CancellationToken cancellationToken = default) =>
+        await context.Budgets.AsNoTracking()
+            .Where(b => b.UserId == userId && b.Year == year && b.Month == month)
+            .OrderBy(b => b.CategoryId)
+            .Select(b => new Budget(b.UserId, b.CategoryId, b.Year, b.Month, b.SpendingLimit))
+            .ToArrayAsync(cancellationToken);
+
 }

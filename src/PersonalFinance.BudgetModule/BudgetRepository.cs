@@ -6,6 +6,7 @@ public interface IBudgetRepository
 {
     Task SetAsync(Budget budget, CancellationToken cancellationToken = default);
     Task<Budget?> GetAsync(Guid userId, Guid categoryId, int year, int month, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<Budget>> GetMonthlyAsync(Guid userId, int year, int month, CancellationToken cancellationToken = default);
 }
 
 public sealed class InMemoryBudgetRepository : IBudgetRepository
@@ -32,4 +33,16 @@ public sealed class InMemoryBudgetRepository : IBudgetRepository
             return Task.FromResult(budgets.GetValueOrDefault((userId, categoryId, year, month)));
         }
     }
+
+    public Task<IReadOnlyList<Budget>> GetMonthlyAsync(Guid userId, int year, int month, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        lock (syncRoot)
+        {
+            return Task.FromResult<IReadOnlyList<Budget>>(budgets.Values
+                .Where(b => b.UserId == userId && b.Year == year && b.Month == month)
+                .OrderBy(b => b.CategoryId).ToArray());
+        }
+    }
+
 }

@@ -118,4 +118,19 @@ public sealed class InMemoryTransactionRepository(IAccountService? accounts = nu
                 t.Request.OperationDate >= request.From && t.Request.OperationDate < request.ToExclusive).Sum(t => t.Request.Amount));
         }
     }
+
+    public Task<IReadOnlyList<CategoryTotalDto>> GetExpenseTotalsAsync(
+        Guid userId, DateOnly from, DateOnly toExclusive, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        lock (syncRoot)
+        {
+            return Task.FromResult<IReadOnlyList<CategoryTotalDto>>(transactions.Values
+                .Where(t => t.UserId == userId && t.Request.Type == TransactionType.Expense &&
+                    t.Request.OperationDate >= from && t.Request.OperationDate < toExclusive)
+                .GroupBy(t => t.Request.CategoryId).Select(g => new CategoryTotalDto(g.Key, g.Sum(t => t.Request.Amount)))
+                .ToArray());
+        }
+    }
+
 }

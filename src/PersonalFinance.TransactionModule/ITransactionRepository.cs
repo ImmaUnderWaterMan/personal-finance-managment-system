@@ -12,4 +12,5 @@ public interface ITransactionRepository
     Task<TransactionHistoryPage> GetHistoryAsync(Guid userId, TransactionHistoryRequest request, CancellationToken cancellationToken = default);
     Task<TransactionReportDataDto> GetReportDataAsync(Guid userId, DateOnly from, DateOnly toExclusive, CancellationToken cancellationToken = default);
     Task<decimal> GetExpenseTotalAsync(ExpenseSummaryRequest request, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<CategoryTotalDto>> GetExpenseTotalsAsync(Guid userId, DateOnly from, DateOnly toExclusive, CancellationToken cancellationToken = default);
 }

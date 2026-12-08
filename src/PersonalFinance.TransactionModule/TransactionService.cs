@@ -150,6 +150,16 @@ public sealed class TransactionService(
         return new(true, total, null);
     }
 
+    public async Task<ExpenseTotalsResult> GetTotalsAsync(ExpenseTotalsRequest request, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        ArgumentNullException.ThrowIfNull(request);
+        EnsureUser(request.UserId);
+        if (request.From >= request.ToExclusive)
+            return new(false, null, TransactionErrorCodes.InvalidPeriod);
+        return new(true, await repository.GetExpenseTotalsAsync(request.UserId, request.From, request.ToExclusive, cancellationToken), null);
+    }
+
     private async Task<ValidationResult> ValidateAccountAsync(AccountCheckRequest request, CancellationToken cancellationToken)
     {
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);

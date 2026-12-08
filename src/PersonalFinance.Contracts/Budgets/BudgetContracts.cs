@@ -24,4 +24,5 @@ public interface IBudgetService
 {
     Task<BudgetDto> SetAsync(Guid userId, SetBudgetRequest request, CancellationToken cancellationToken = default);
     Task<BudgetSummaryDto> GetAsync(Guid userId, Guid categoryId, int year, int month, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<BudgetSummaryDto>> GetMonthlyAsync(Guid userId, int year, int month, CancellationToken cancellationToken = default);
 }

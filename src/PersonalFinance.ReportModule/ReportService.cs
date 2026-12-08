@@ -59,22 +59,12 @@ public sealed class ReportService(
             throw new ReportException(ReportErrorCodes.InvalidPeriod, "Укажите корректный месяц с представимым концом периода.");
         }
 
+        var monthly = await budgets.GetMonthlyAsync(userId, year, month, cancellationToken);
+        if (monthly.Count == 0) return [];
         var categories = await transactions.GetCategoriesAsync(userId, cancellationToken);
-        var result = new List<BudgetReportDto>();
-        foreach (var category in categories.Where(c => c.Type == TransactionType.Expense))
-        {
-            cancellationToken.ThrowIfCancellationRequested();
-            try
-            {
-                var budget = await budgets.GetAsync(userId, category.Id, year, month, cancellationToken);
-                result.Add(new(category.Name, budget));
-            }
-            catch (BudgetException exception) when (exception.Code == BudgetErrorCodes.NotFound)
-            {
-            }
-        }
-
-        return result.OrderBy(r => r.CategoryName, StringComparer.Ordinal).ThenBy(r => r.Budget.CategoryId).ToArray();
+        return monthly.Join(categories.Where(c => c.Type == TransactionType.Expense), b => b.CategoryId, c => c.Id,
+                (budget, category) => new BudgetReportDto(category.Name, budget))
+            .OrderBy(r => r.CategoryName, StringComparer.Ordinal).ThenBy(r => r.Budget.CategoryId).ToArray();
     }
 
     private static void EnsureUser(Guid userId)

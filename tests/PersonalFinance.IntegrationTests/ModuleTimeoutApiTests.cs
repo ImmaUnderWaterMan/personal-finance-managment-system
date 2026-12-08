@@ -110,6 +110,7 @@ public sealed class ModuleTimeoutApiTests
     private sealed class SlowExpenseQuery : IExpenseQueryService
     {
         private readonly TaskCompletionSource<ExpenseSummaryResult> completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        private readonly TaskCompletionSource<ExpenseTotalsResult> totalsCompletion = new(TaskCreationOptions.RunContinuationsAsynchronously);
         public CancellationToken Token { get; private set; }
         public int Calls { get; private set; }
 
@@ -120,6 +121,17 @@ public sealed class ModuleTimeoutApiTests
             return completion.Task;
         }
 
-        public void Complete() => completion.TrySetResult(new(true, 0, null));
+        public Task<ExpenseTotalsResult> GetTotalsAsync(ExpenseTotalsRequest request, CancellationToken cancellationToken = default)
+        {
+            Token = cancellationToken;
+            Calls++;
+            return totalsCompletion.Task;
+        }
+
+        public void Complete()
+        {
+            completion.TrySetResult(new(true, 0, null));
+            totalsCompletion.TrySetResult(new(true, [], null));
+        }
     }
 }

@@ -110,6 +110,9 @@ public sealed class ModuleTimeoutTests
 
     private sealed class ExpenseQuery(PendingCall<ExpenseSummaryResult> pending) : IExpenseQueryService
     {
+        public Task<ExpenseTotalsResult> GetTotalsAsync(ExpenseTotalsRequest request, CancellationToken cancellationToken = default) =>
+            throw new NotSupportedException("These scenarios exercise single-category queries.");
+
         public Task<ExpenseSummaryResult> GetTotalAsync(ExpenseSummaryRequest request, CancellationToken cancellationToken = default) =>
             pending.Invoke(cancellationToken);
     }

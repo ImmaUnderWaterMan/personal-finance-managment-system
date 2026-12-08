@@ -84,9 +84,7 @@ public sealed class PostgresTransactionRepository(FinanceDbContext context) : IT
             g.Sum(t => t.OperationDate < from ? (t.Type == 0 ? t.Amount : -t.Amount) : 0m),
             g.Sum(t => t.OperationDate >= from && t.Type == 0 ? t.Amount : 0m),
             g.Sum(t => t.OperationDate >= from && t.Type == 1 ? t.Amount : 0m))).ToArrayAsync(cancellationToken);
-        var byCategory = await history.Where(t => t.OperationDate >= from && t.Type == 1)
-            .GroupBy(t => t.CategoryId).Select(g => new CategoryTotalDto(g.Key, g.Sum(t => t.Amount)))
-            .ToArrayAsync(cancellationToken);
+        var byCategory = await GetExpenseTotalsAsync(userId, from, toExclusive, cancellationToken);
         return new(byAccount, byCategory);
     }
 
@@ -94,6 +92,13 @@ public sealed class PostgresTransactionRepository(FinanceDbContext context) : IT
         context.Transactions.Where(t => t.UserId == request.UserId && t.CategoryId == request.CategoryId && t.Type == 1 &&
             t.OperationDate >= request.From && t.OperationDate < request.ToExclusive)
             .SumAsync(t => t.Amount, cancellationToken);
+
+    public async Task<IReadOnlyList<CategoryTotalDto>> GetExpenseTotalsAsync(
+        Guid userId, DateOnly from, DateOnly toExclusive, CancellationToken cancellationToken = default) =>
+        await context.Transactions.AsNoTracking()
+            .Where(t => t.UserId == userId && t.Type == 1 && t.OperationDate >= from && t.OperationDate < toExclusive)
+            .GroupBy(t => t.CategoryId).Select(g => new CategoryTotalDto(g.Key, g.Sum(t => t.Amount)))
+            .ToArrayAsync(cancellationToken);
 
     private static FinancialTransaction ToDomain(Entities.Transaction entity) => new(entity.Id, entity.UserId,
         new(entity.RequestId, entity.AccountId, entity.CategoryId, (TransactionType)entity.Type, entity.Amount, entity.OperationDate, entity.Comment));
