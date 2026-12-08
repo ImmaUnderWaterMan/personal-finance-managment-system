@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using PersonalFinance.Contracts.Auth;
 using PersonalFinance.Persistence.Data;
@@ -17,6 +18,7 @@ namespace PersonalFinance.Api;
 public sealed class AuthController(FinanceDbContext context, IPasswordHasher<User> hasher) : ControllerBase
 {
     [HttpPost("register")]
+    [EnableRateLimiting(AuthenticationRateLimiting.RegistrationPolicy)]
     public async Task<ActionResult<UserDto>> Register(RegisterRequest request, CancellationToken cancellationToken)
     {
         var email = request.Email?.Trim().ToLowerInvariant();
@@ -41,6 +43,7 @@ public sealed class AuthController(FinanceDbContext context, IPasswordHasher<Use
     }
 
     [HttpPost("login")]
+    [EnableRateLimiting(AuthenticationRateLimiting.LoginPolicy)]
     public async Task<ActionResult<UserDto>> Login(AuthRequest request, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(request.Email) || request.Email.Length > 256 || request.Password is null || request.Password.Length > 128)

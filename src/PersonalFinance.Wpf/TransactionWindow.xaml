@@ -56,13 +56,15 @@
                        Margin="0,12,0,0" 
                        AutomationProperties.LiveSetting="Polite"/>
 
+            <Button x:Name="SignInAgainButton" Content="Войти снова" Click="SignInAgain"
+                    Visibility="Collapsed" HorizontalAlignment="Left" Margin="0,10,0,0" />
             <Grid Margin="0,18,0,0">
                 <Button Content="Отмена" 
                         IsCancel="True" 
                         HorizontalAlignment="Left" 
                         Background="#E6ECEF" 
                         Foreground="#334A55"/>
-                <Button Content="Добавить" 
+                <Button x:Name="SaveButton" Content="Добавить"
                         IsDefault="True" 
                         Click="Save" 
                         HorizontalAlignment="Right"/>

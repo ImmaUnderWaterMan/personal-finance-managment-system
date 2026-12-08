@@ -14,6 +14,7 @@ namespace PersonalFinance.Wpf;
 public partial class MainWindow : Window
 {
     private readonly FinanceApi api;
+    private readonly Dictionary<Guid, TransactionSubmission> pendingSubmissions = [];
     private readonly List<FinanceTransaction> transactions = [];
     private readonly List<FinanceTransaction> periodTransactions = [];
     private AccountDto[] accounts = [];
@@ -54,7 +55,9 @@ public partial class MainWindow : Window
         ReportFromDate.SelectedDate = reportFrom.ToDateTime(TimeOnly.MinValue);
         ReportToDate.SelectedDate = reportToExclusive.AddDays(-1).ToDateTime(TimeOnly.MinValue);
         Loaded += async (_, _) => await Reload();
-        Closed += (_, _) => searchDelay?.Cancel();
+        api.SessionExpired += SessionChanged;
+        api.AuthenticationRestored += SessionChanged;
+        Closed += (_, _) => { searchDelay?.Cancel(); api.SessionExpired -= SessionChanged; api.AuthenticationRestored -= SessionChanged; };
     }
 
     internal static string Money(decimal amount) => amount.ToString("N2", CultureInfo.GetCultureInfo("ru-RU")) + " ₽";
@@ -101,7 +104,7 @@ public partial class MainWindow : Window
                 StateText = a.IsArchived ? "Архивный счёт · RUB" : "Активный счёт · RUB",
                 CanArchive = !a.IsArchived
             }).ToArray();
-            BudgetGauge.Value = budgets.Length > 0 ? (double)(budgets.Sum(b => b.Budget.Spent) / budgets.Sum(b => b.Budget.Limit) * 100m) : 0;
+            BudgetGauge.Value = FinanceMath.Percentage(budgets.Sum(b => (double)b.Budget.Spent), budgets.Sum(b => (double)b.Budget.Limit));
             UpdatePage();
         }
         catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException or InvalidOperationException)
@@ -197,13 +200,13 @@ public partial class MainWindow : Window
         ReportList.ItemsSource = report.ExpensesByCategory.Select(c => new { Category = c.Name, AmountText = Money(c.Amount) }).ToArray();
         ReportTotal.Text = "Разница доходов и расходов за период: " + Money(report.NetIncome);
         ReportEmptyLabel.Visibility = report.ExpensesByCategory.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-        SavingsGauge.Value = report.TotalIncome > 0 ? (double)Math.Clamp(report.NetIncome / report.TotalIncome * 100m, 0m, 100m) : 0;
+        SavingsGauge.Value = Math.Clamp(FinanceMath.Percentage(report.NetIncome, report.TotalIncome), 0d, 100d);
         var maximum = report.ExpensesByCategory.Count > 0 ? report.ExpensesByCategory.Max(c => c.Amount) : 1m;
         ChartList.ItemsSource = report.ExpensesByCategory.Select((c, i) => new
         {
             Category = c.Name,
             AmountText = Money(c.Amount),
-            Height = (double)(c.Amount / maximum * 115m),
+            Height = FinanceMath.Percentage(c.Amount, maximum) / 100d * 115d,
             Color = i == 0 ? "#805EFF" : "#A0AFDA"
         }).ToArray();
     }
@@ -398,13 +401,29 @@ public partial class MainWindow : Window
     private async void AddTransaction(object sender, RoutedEventArgs e)
     {
         if (loading || savingAccount) return;
-        if (!accounts.Any(a => !a.IsArchived) || categories.Length == 0)
+        var owner = api.CurrentUserId ?? Guid.Empty;
+        pendingSubmissions.TryGetValue(owner, out var submission);
+        if (submission is null && (!accounts.Any(a => !a.IsArchived) || categories.Length == 0))
         {
             MessageBox.Show(this, "Сначала создайте счёт и категорию.", "Добавление операции");
             return;
         }
-        var dialog = new TransactionWindow(api, accounts.Where(a => !a.IsArchived).ToArray(), categories) { Owner = this };
-        if (dialog.ShowDialog() == true) await Reload();
+        submission ??= new TransactionSubmission(api);
+        pendingSubmissions[owner] = submission;
+        var availableAccounts = accounts.Where(a => !a.IsArchived || a.Id == submission.PendingRequest?.AccountId).ToArray();
+        var dialog = new TransactionWindow(api, availableAccounts, categories, submission) { Owner = this };
+        var saved = dialog.ShowDialog() == true;
+        if (!submission.HasUncertainOutcome) pendingSubmissions.Remove(owner);
+        if (saved || owner != (api.CurrentUserId ?? Guid.Empty)) await Reload();
+    }
+
+    private void SessionChanged(object? sender, EventArgs e) => Dispatcher.InvokeAsync(() =>
+        SessionLoginButton.Visibility = api.IsSessionExpired ? Visibility.Visible : Visibility.Collapsed);
+
+    private async void SignInAgain(object sender, RoutedEventArgs e)
+    {
+        if (loading || savingAccount) return;
+        if (new LoginWindow(api) { Owner = this }.ShowDialog() == true) await Reload();
     }
 
     private async void RefreshData(object sender, RoutedEventArgs e) => await Reload();

@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using PersonalFinance.AccountModule;
+using PersonalFinance.Api;
 using PersonalFinance.BudgetModule;
 using PersonalFinance.Contracts.Accounts;
 using PersonalFinance.Contracts.Budgets;
@@ -21,6 +22,7 @@ var connection = builder.Configuration.GetConnectionString("Finance")
     ?? Environment.GetEnvironmentVariable("PERSONAL_FINANCE_DB")
     ?? throw new InvalidOperationException("Не настроено подключение Finance. Задайте ConnectionStrings:Finance через User Secrets или PERSONAL_FINANCE_DB.");
 builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddAuthenticationRateLimiting(builder.Configuration);
 builder.Services.AddDbContext<FinanceDbContext>(options => options.UseNpgsql(connection));
 builder.Services.AddScoped<IAccountRepository, PostgresAccountRepository>();
 builder.Services.AddScoped<IAccountService, AccountService>();
@@ -77,6 +79,13 @@ app.Use(async (context, next) =>
             : code.EndsWith("NOT_FOUND") ? 404 : code is "REQUEST_CONFLICT" or "ACCOUNT_ARCHIVED" ? 409 : 400;
         await Results.Problem(statusCode: status, title: exception.Message, extensions: new Dictionary<string, object?> { ["code"] = code }).ExecuteAsync(context);
     }
+    catch (Exception exception) when (exception is OverflowException or PostgresException { SqlState: "22003" } or
+        DbUpdateException { InnerException: PostgresException { SqlState: "22003" } })
+    {
+        app.Logger.LogWarning("Переполнение финансового расчёта {Path}", context.Request.Path);
+        await Results.Problem(statusCode: 422, title: "Суммы слишком велики для расчёта. Уменьшите значения или выберите другой период.",
+            extensions: new Dictionary<string, object?> { ["code"] = "FINANCIAL_OVERFLOW" }).ExecuteAsync(context);
+    }
     catch (DbUpdateException exception) when (exception.InnerException is PostgresException { SqlState: "23505" })
     {
         await Results.Problem(statusCode: 409, title: "Запись с такими данными уже существует.").ExecuteAsync(context);
@@ -85,7 +94,8 @@ app.Use(async (context, next) =>
     catch (Exception exception)
     {
         app.Logger.LogError(exception, "Ошибка API {Path}", context.Request.Path);
-        await Results.Problem(statusCode: 503, title: "Сервис временно недоступен. Повторите запрос позже.").ExecuteAsync(context);
+        await Results.Problem(statusCode: 503, title: "Сервис временно недоступен. Повторите запрос позже.",
+            extensions: new Dictionary<string, object?> { ["code"] = "SERVICE_UNAVAILABLE" }).ExecuteAsync(context);
     }
 });
 if (app.Environment.IsDevelopment())
@@ -93,6 +103,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI(options => options.SwaggerEndpoint("/swagger/v1/swagger.json", "Personal Finance API v1"));
 }
+app.UseRouting();
+app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();

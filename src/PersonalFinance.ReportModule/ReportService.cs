@@ -43,6 +43,8 @@ public sealed class ReportService(
                 start, accountIncome, accountExpense, start + accountIncome - accountExpense);
         }).ToArray();
 
+        _ = balances.Sum(a => a.BalanceAtStart);
+        _ = balances.Sum(a => a.BalanceAtEnd);
         return new(request.From, request.ToExclusive, income, expense, income - expense, byCategory, balances);
     }
 

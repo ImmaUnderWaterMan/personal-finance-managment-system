@@ -24,4 +24,8 @@
   <ItemGroup>
     <None Include="../../database/*.sql" Link="Database/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../src/PersonalFinance.Wpf/FinanceApi.cs" Link="Client/FinanceApi.cs" />
+    <Compile Include="../../src/PersonalFinance.Wpf/TransactionSubmission.cs" Link="Client/TransactionSubmission.cs" />
+  </ItemGroup>
 </Project>

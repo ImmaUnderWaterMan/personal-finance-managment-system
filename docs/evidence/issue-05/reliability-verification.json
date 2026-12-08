@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-08T20:20:03.8901555+03:00",
+  "baselineCommit": "28b338688e22231f4be47487e305d829029994d7",
+  "branch": "fix/api",
+  "uncommittedChanges": true,
+  "sourceManifest": "validation-sources.json",
+  "totalNewScenarios": 24,
+  "scope": {
+    "postgres": "real API, repositories and temporary PostgreSQL database for 6 scenarios",
+    "connectionLoss": "HTTP handler injects failure before request or drops successful response after actual PostgreSQL commit",
+    "sessionExpiry": "actual cookie authentication; controlled test clock",
+    "decimalOverflow": "controlled in-memory account repository with decimal.MaxValue inputs",
+    "moneyBoundaries": "real PostgreSQL numeric(18,2) maximum; exact balances and finite display percentages",
+    "databaseUnavailable": "unavailable local TCP port; expected API and health 503",
+    "client": "Compile Link to actual FinanceApi.cs and TransactionSubmission.cs source"
+  },
+  "tests": {
+    "unit": [
+      {
+        "name": "PersonalFinance.UnitTests.ClientReliabilityTests.Bad_login_does_not_raise_session_expiration",
+        "outcome": "Passed"
+      },
+      {
+        "name": "PersonalFinance.UnitTests.ClientReliabilityTests.Definite_rejection_allows_editing_and_assigns_a_new_request_id",
+        "outcome": "Passed"
+      },
+      {
+        "name": "PersonalFinance.UnitTests.ClientReliabilityTests.HTTP_failures_have_readable_messages_without_exposing_raw_pages(status: 401, message: \"Сессия истекла\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "PersonalFinance.UnitTests.ClientReliabilityTests.HTTP_failures_have_readable_messages_without_exposing_raw_pages(status: 429, message: \"Слишком много попыток\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "PersonalFinance.UnitTests.ClientReliabilityTests.HTTP_failures_have_readable_messages_without_exposing_raw_pages(status: 502, message: \"временно недоступен\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "PersonalFinance.UnitTests.ClientReliabilityTests.HTTP_failures_have_readable_messages_without_exposing_raw_pages(status: 503, message: \"временно недоступен\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "PersonalFinance.UnitTests.ClientReliabilityTests.Invalid_successful_response_is_a_handled_client_error(body: \"null\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "PersonalFinance.UnitTests.ClientReliabilityTests.Invalid_successful_response_is_a_handled_client_error(body: \"{\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "PersonalFinance.UnitTests.ClientReliabilityTests.Network_failure_freezes_payload_reuses_id_and_completed_retry_sends_nothing",
+        "outcome": "Passed"
+      },
+      {
+        "name": "PersonalFinance.UnitTests.ClientReliabilityTests.Percentage_handles_extreme_decimal_values_without_overflow(part: \"-79228162514264337593543950335\", total: \"0.01\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "PersonalFinance.UnitTests.ClientReliabilityTests.Percentage_handles_extreme_decimal_values_without_overflow(part: \"0\", total: \"0\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "PersonalFinance.UnitTests.ClientReliabilityTests.Percentage_handles_extreme_decimal_values_without_overflow(part: \"100\", total: \"100\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "PersonalFinance.UnitTests.ClientReliabilityTests.Percentage_handles_extreme_decimal_values_without_overflow(part: \"79228162514264337593543950335\", total: \"0.01\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "PersonalFinance.UnitTests.ClientReliabilityTests.Session_loss_during_retry_preserves_original_request_and_requires_the_original_user",
+        "outcome": "Passed"
+      },
+      {
+        "name": "PersonalFinance.UnitTests.ClientReliabilityTests.Timeout_is_localized_and_caller_cancellation_is_propagated",
+        "outcome": "Passed"
+      },
+      {
+        "name": "PersonalFinance.UnitTests.ClientReliabilityTests.Validation_problem_and_retry_after_are_understandable",
+        "outcome": "Passed"
+      }
+    ],
+    "integration": [
+      {
+        "name": "PersonalFinance.IntegrationTests.ApiReliabilityTests.Arithmetic_overflow_is_a_clear_422_without_a_partial_report",
+        "outcome": "Passed"
+      },
+      {
+        "name": "PersonalFinance.IntegrationTests.ApiReliabilityTests.Expired_cookie_returns_a_clear_error_and_explicit_login_restores_the_session",
+        "outcome": "Passed"
+      },
+      {
+        "name": "PersonalFinance.IntegrationTests.ApiReliabilityTests.Login_is_limited_and_forwarded_header_cannot_reset_the_bucket",
+        "outcome": "Passed"
+      },
+      {
+        "name": "PersonalFinance.IntegrationTests.ApiReliabilityTests.Lost_connection_before_or_after_commit_preserves_one_operation(beforeSend: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "PersonalFinance.IntegrationTests.ApiReliabilityTests.Lost_connection_before_or_after_commit_preserves_one_operation(beforeSend: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "PersonalFinance.IntegrationTests.ApiReliabilityTests.Maximum_numeric_18_2_values_roundtrip_and_budget_percent_is_finite",
+        "outcome": "Passed"
+      },
+      {
+        "name": "PersonalFinance.IntegrationTests.ApiReliabilityTests.Registration_quota_prevents_extra_user_and_has_a_separate_login_bucket",
+        "outcome": "Passed"
+      },
+      {
+        "name": "PersonalFinance.IntegrationTests.ApiReliabilityTests.Unavailable_database_returns_a_handled_service_error",
+        "outcome": "Passed"
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-08T20:20:03.8901555+03:00",
+  "baselineCommit": "28b338688e22231f4be47487e305d829029994d7",
+  "branch": "fix/api",
+  "uncommittedChanges": true,
+  "scope": "Actual compiled MainWindow and TransactionWindow with App resources; synthetic HTTP handler, no user database",
+  "observations": {
+    "defaultAccountSelected": true,
+    "uncertainResultMessageShown": true,
+    "pendingFieldsDisabled": true,
+    "retryButtonShown": true,
+    "dialogClosedAndReopened": true,
+    "originalFieldsRestored": true,
+    "successfulRetryClosedDialog": true,
+    "mainBalanceAfterRetry": "75,00 ₽",
+    "singleHistoryRowShown": true,
+    "diagnosticWindowClosed": true
+  },
+  "handlerResult": {
+    "scenario": "native WPF MainWindow and TransactionWindow with synthetic lost HTTP response",
+    "transactionAttempts": 2,
+    "storedOperations": 1,
+    "uniqueRequestIds": 1,
+    "requestIds": [
+      "b7d0da60-f0aa-42ab-8ca5-e462f1d2802d",
+      "b7d0da60-f0aa-42ab-8ca5-e462f1d2802d"
+    ],
+    "balance": 75
+  },
+  "limitations": "UI fault is synthetic; real database idempotence is covered separately by ApiReliabilityTests"
+}

@@ -20,6 +20,8 @@
 
 `PostgresTransactionRepository` выполняет запись в транзакции, повторно проверяет состояние счёта и использует уникальное ограничение PostgreSQL. `InMemoryTransactionRepository` применяется тестами.
 
+WPF фиксирует исходные поля, `RequestId` и владельца в `TransactionSubmission`. После потери ответа редактирование блокируется, явный повтор использует тот же запрос. Неподтверждённая операция восстанавливается после закрытия диалога в пределах текущего процесса. Изменение полей и повтор под другой учётной записью отклоняются до отправки. См. [надёжность и ограничения](security-and-reliability.md).
+
 `IExpenseQueryService.GetTotalAsync` возвращает `Success`, `Total` и `ErrorCode` для одной категории. При ошибке сумма равна `null`, отсутствие расходов — успешный ноль. Для общего списка бюджетов `GetTotalsAsync` возвращает `ExpenseTotalsResult` с суммами `CategoryTotalDto` за период, рассчитанными одной SQL-группировкой. При отсутствии расходов список пуст; при ошибке `Totals = null`.
 
 Проверки: `TransactionServiceTests`, `TransactionApiTests`, `AccountTransactionTests`, `BudgetTransactionTests`, `PostgresRepositoryTests`. Запуск — в [testing.md](testing.md).

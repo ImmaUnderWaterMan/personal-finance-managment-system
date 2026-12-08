@@ -137,6 +137,8 @@
                                 Content="Обновить"
                                 Click="RefreshData"
                                 Margin="0,0,8,6" />
+                            <Button x:Name="SessionLoginButton" Content="Войти снова" Click="SignInAgain"
+                                    Visibility="Collapsed" Margin="10,0,0,0" />
                         </WrapPanel>
                         <Border
                             x:Name="ReportPeriodPanel"

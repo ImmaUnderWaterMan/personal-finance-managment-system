@@ -16,4 +16,8 @@
     <ProjectReference Include="../../src/PersonalFinance.TransactionModule/PersonalFinance.TransactionModule.csproj" />
     <ProjectReference Include="../../src/PersonalFinance.BudgetModule/PersonalFinance.BudgetModule.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../src/PersonalFinance.Wpf/FinanceApi.cs" Link="Client/FinanceApi.cs" />
+    <Compile Include="../../src/PersonalFinance.Wpf/TransactionSubmission.cs" Link="Client/TransactionSubmission.cs" />
+  </ItemGroup>
 </Project>
