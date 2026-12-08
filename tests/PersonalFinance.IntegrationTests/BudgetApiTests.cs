@@ -151,6 +151,35 @@ public sealed class BudgetApiTests : IAsyncLifetime
         Assert.Equal(budget, Assert.Single(items!).Budget);
     }
 
+    [Fact]
+    public async Task Monthly_list_preserves_multiple_budgets_zero_spending_and_owner_isolation()
+    {
+        using var scope = factory.Services.CreateScope();
+        var accounts = scope.ServiceProvider.GetRequiredService<IAccountService>();
+        var transactions = scope.ServiceProvider.GetRequiredService<ITransactionService>();
+        var budgets = scope.ServiceProvider.GetRequiredService<IBudgetService>();
+        var account = Assert.Single(await accounts.GetAllAsync(owner));
+        var empty = await transactions.CreateCategoryAsync(owner, new("Продукты", TransactionType.Expense));
+        var equal = await transactions.CreateCategoryAsync(owner, new("Продукты", TransactionType.Expense));
+        await budgets.SetAsync(owner, new(empty.Id, 2026, 11, 100));
+        await budgets.SetAsync(owner, new(equal.Id, 2026, 11, 100));
+        await transactions.RegisterAsync(owner, new(Guid.NewGuid(), account.Id, equal.Id, TransactionType.Expense, 100, month, null));
+        await transactions.RegisterAsync(owner, new(Guid.NewGuid(), account.Id, unbudgetedCategoryId, TransactionType.Expense, 50, month, null));
+
+        using var response = await Send(HttpMethod.Get, $"/api/v1/budgets?year=2026&month=11&userId={stranger}");
+        response.EnsureSuccessStatusCode();
+        var result = (await response.Content.ReadFromJsonAsync<BudgetReportDto[]>(json))!;
+        Assert.Equal(3, result.Length);
+        Assert.All(result, item => Assert.Equal("Продукты", item.CategoryName));
+        Assert.Equal(result.Select(item => item.Budget.CategoryId).OrderBy(id => id), result.Select(item => item.Budget.CategoryId));
+        Assert.Equal(new(categoryId, 2026, 11, 100, 120, -20, BudgetStatus.Exceeded), Assert.Single(result, item => item.Budget.CategoryId == categoryId).Budget);
+        Assert.Equal(new(empty.Id, 2026, 11, 100, 0, 100, BudgetStatus.WithinLimit), Assert.Single(result, item => item.Budget.CategoryId == empty.Id).Budget);
+        Assert.Equal(new(equal.Id, 2026, 11, 100, 100, 0, BudgetStatus.WithinLimit), Assert.Single(result, item => item.Budget.CategoryId == equal.Id).Budget);
+        using var missingMonth = await Send(HttpMethod.Get, "/api/v1/budgets?year=2027&month=1");
+        missingMonth.EnsureSuccessStatusCode();
+        Assert.Empty((await missingMonth.Content.ReadFromJsonAsync<BudgetReportDto[]>(json))!);
+    }
+
     private static string BudgetPath(Guid id, DateOnly selectedMonth) =>
         FormattableString.Invariant($"/api/v1/budgets/{id}/{selectedMonth.Year}/{selectedMonth.Month}");
 
