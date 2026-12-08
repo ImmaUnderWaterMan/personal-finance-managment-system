@@ -1,3 +1,4 @@
+using System.Data;
 using System.Data.Common;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
@@ -28,7 +29,7 @@ public sealed class PostgresMonthlyBudgetTests(ITestOutputHelper output) : IAsyn
     private TransactionService transactions = null!;
     private BudgetService budgets = null!;
     private PostgresBudgetRepository repository = null!;
-    private ReportService reports = null!;
+    private IReportService reports = null!;
     private Guid accountId;
     private readonly List<Guid> categories = [];
     private static readonly DateOnly From = new(2026, 11, 1);
@@ -39,14 +40,14 @@ public sealed class PostgresMonthlyBudgetTests(ITestOutputHelper output) : IAsyn
         var connection = Environment.GetEnvironmentVariable("PERSONAL_FINANCE_TEST_DB")
             ?? throw new InvalidOperationException("PERSONAL_FINANCE_TEST_DB не задана.");
         context = new(new DbContextOptionsBuilder<FinanceDbContext>().UseNpgsql(connection).AddInterceptors(probe).Options);
-        transaction = await context.Database.BeginTransactionAsync();
+        transaction = await context.Database.BeginTransactionAsync(IsolationLevel.RepeatableRead);
         foreach (var id in new[] { owner, stranger })
             await context.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO public.users(id,email,display_name,password) VALUES ({id},{$"budget-batch-{id:N}@example.invalid"},{"Budget batch test"},{"temporary-test-hash"})");
         accounts = new(new PostgresAccountRepository(context));
         transactions = new(new PostgresTransactionRepository(context), accounts);
         repository = new(context);
         budgets = new(repository, transactions);
-        reports = new(accounts, transactions, budgets);
+        reports = new PostgresReportService(new ReportService(accounts, transactions, budgets), context);
         accountId = (await accounts.CreateAsync(owner, new("Основной", 0))).Id;
         probe.Reset();
     }

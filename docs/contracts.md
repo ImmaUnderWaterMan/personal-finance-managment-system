@@ -66,3 +66,7 @@ Task<ExpenseTotalsResult> GetTotalsAsync(
 `ExpenseTotalsRequest` содержит `UserId`, `From`, `ToExclusive`. Успешный ответ: `Success = true`, `Totals` — уникальные идентификаторы категорий с неотрицательными суммами. Категории без расходов не включаются. Пустой список — успешный результат. Некорректный период возвращает `Success = false`, `Totals = null`, `ErrorCode = INVALID_PERIOD`.
 
 `BudgetModule` ограничивает один групповой вызов двумя секундами; `EXPENSE_QUERY_TIMEOUT` соответствует HTTP 504. Ошибки, некорректные результаты и отмена не превращаются в нулевые расходы. Это расширение внутреннего контракта, а не новый HTTP-маршрут. `GET /api/v1/budgets?year=...&month=...` сохраняет прежний массив `BudgetReportDto`.
+
+## Транзакционная граница отчёта
+
+`GET /api/v1/reports/summary` и общий список `GET /api/v1/budgets` вызывают `IReportService`, зарегистрированный через PostgreSQL-обёртку. Каждый вызов читает метаданные и агрегаты в одном `RepeatableRead`-снимке. DTO возвращается после успешного завершения чтения; ошибка или отмена не возвращает частичный отчёт. HTTP-сигнатуры и DTO сохранены. См. [report-snapshot.md](report-snapshot.md).

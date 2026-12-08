@@ -30,7 +30,8 @@ builder.Services.AddScoped<ITransactionService, TransactionService>();
 builder.Services.AddScoped<IExpenseQueryService>(sp => sp.GetRequiredService<ITransactionService>());
 builder.Services.AddScoped<IBudgetRepository, PostgresBudgetRepository>();
 builder.Services.AddScoped<IBudgetService, BudgetService>();
-builder.Services.AddScoped<IReportService, ReportService>();
+builder.Services.AddScoped<ReportService>();
+builder.Services.AddScoped<IReportService>(sp => new PostgresReportService(sp.GetRequiredService<ReportService>(), sp.GetRequiredService<FinanceDbContext>()));
 builder.Services.AddScoped<IPasswordHasher<PersonalFinance.Persistence.Entities.User>, PasswordHasher<PersonalFinance.Persistence.Entities.User>>();
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
 {

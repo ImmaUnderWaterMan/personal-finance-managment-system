@@ -1,3 +1,4 @@
+using System.Data;
 using System.Data.Common;
 using System.Diagnostics;
 using System.Text.Json;
@@ -6,6 +7,7 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.EntityFrameworkCore.Storage;
 using PersonalFinance.AccountModule;
 using PersonalFinance.BudgetModule;
+using PersonalFinance.Contracts.Reports;
 using PersonalFinance.Contracts.Transactions;
 using PersonalFinance.Persistence;
 using PersonalFinance.Persistence.Data;
@@ -24,7 +26,7 @@ public sealed class PostgresReadPerformanceTests(ITestOutputHelper output) : IAs
     private FinanceDbContext context = null!;
     private IDbContextTransaction? transaction;
     private TransactionService transactions = null!;
-    private ReportService reports = null!;
+    private IReportService reports = null!;
     private Guid accountId;
     private Guid expenseId;
     private Guid secondExpenseId;
@@ -36,12 +38,12 @@ public sealed class PostgresReadPerformanceTests(ITestOutputHelper output) : IAs
         var connection = Environment.GetEnvironmentVariable("PERSONAL_FINANCE_TEST_DB")
             ?? throw new InvalidOperationException("PERSONAL_FINANCE_TEST_DB не задана.");
         context = new(new DbContextOptionsBuilder<FinanceDbContext>().UseNpgsql(connection).AddInterceptors(probe).Options);
-        transaction = await context.Database.BeginTransactionAsync();
+        transaction = await context.Database.BeginTransactionAsync(IsolationLevel.RepeatableRead);
         foreach (var id in new[] { owner, stranger })
             await context.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO public.users(id,email,display_name,password) VALUES ({id},{$"read-test-{id:N}@example.invalid"},{"Read test"},{"temporary-test-hash"})");
         var accounts = new AccountService(new PostgresAccountRepository(context));
         transactions = new(new PostgresTransactionRepository(context), accounts);
-        reports = new(accounts, transactions, new BudgetService(new PostgresBudgetRepository(context), transactions));
+        reports = new PostgresReportService(new ReportService(accounts, transactions, new BudgetService(new PostgresBudgetRepository(context), transactions)), context);
         accountId = (await accounts.CreateAsync(owner, new("Основной", 1000))).Id;
         await accounts.CreateAsync(owner, new("Без операций", 200));
         expenseId = (await transactions.CreateCategoryAsync(owner, new("Еда", TransactionType.Expense))).Id;

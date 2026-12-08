@@ -12,6 +12,8 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using PersonalFinance.AccountModule;
 using PersonalFinance.BudgetModule;
+using PersonalFinance.Contracts.Reports;
+using PersonalFinance.ReportModule;
 using PersonalFinance.TransactionModule;
 
 namespace PersonalFinance.IntegrationTests;
@@ -39,6 +41,8 @@ internal sealed class FinanceApiFactory(Action<IServiceCollection>? configureSer
             services.RemoveAll<IAccountRepository>();
             services.RemoveAll<ITransactionRepository>();
             services.RemoveAll<IBudgetRepository>();
+            services.RemoveAll<IReportService>();
+            services.AddScoped<IReportService, ReportService>();
             services.AddSingleton<IAccountRepository, InMemoryAccountRepository>();
             services.AddSingleton<ITransactionRepository>(sp => new InMemoryTransactionRepository(new AccountService(sp.GetRequiredService<IAccountRepository>())));
             services.AddSingleton<IBudgetRepository, InMemoryBudgetRepository>();

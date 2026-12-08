@@ -42,3 +42,5 @@ WPF и сервис используют общий положительный �
 Учитываются SQL-чтения сервисного пути без подготовки данных и проверки cookie-сессии. Результаты всех бюджетов совпали. Данные и сравнение получены `PostgresMonthlyBudgetTests` в настоящем PostgreSQL с откатом тестовых записей: [query-counts.json](evidence/issue-03/query-counts.json).
 
 HTTP-маршруты и форма `BudgetReportDto[]` сохранены, WPF продолжает использовать прежний ответ. Получение и изменение одного бюджета сохраняют проверки категории. Новые тесты: `MonthlyBudgetTests`, `ExpenseTotalsTests`, групповой сценарий `BudgetApiTests`. Решение описано в [ADR-005](decisions/ADR-005-batch-monthly-budgets.md).
+
+Список бюджетов, возвращаемый `IReportService.GetMonthlyBudgetsAsync`, теперь выполняет три чтения в одном согласованном снимке `RepeatableRead`. Лимиты, расходы и названия не смешивают состояния до и после конкурентной записи. Команды управления транзакцией не включены в приведённый подсчёт SQL-чтений. Подробности: [report-snapshot.md](report-snapshot.md).

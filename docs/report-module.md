@@ -19,8 +19,8 @@
 
 API определяет владельца по cookie-сессии. Чужие сведения в отчёт не включаются. WPF поддерживает выбор периода отчёта и месяца бюджета.
 
-Сейчас сведения читаются несколькими запросами. Общий транзакционный снимок для параллельных изменений не реализован; это зафиксированное ограничение текущей версии.
+В PostgreSQL-версии `IReportService` разрешается через `PostgresReportService`. Обёртка выполняет сводку и список бюджетов в транзакции `RepeatableRead` / `READ ONLY` с общим контекстом. При конкурентной записи текущий отчёт сохраняет свой снимок, новый самостоятельный вызов видит обновления. При ошибке или отмене транзакция освобождается без частичного результата. Поведение внешней транзакции и результаты: [report-snapshot.md](report-snapshot.md).
 
-Проверки: `ReportServiceTests`, `ReportApiTests`, `BudgetApiTests`, `PostgresRepositoryTests`, `PostgresReadPerformanceTests`, `PostgresMonthlyBudgetTests`. Полный порядок — в [testing.md](testing.md).
+Проверки: `ReportServiceTests`, `ReportApiTests`, `BudgetApiTests`, `PostgresRepositoryTests`, `PostgresReadPerformanceTests`, `PostgresMonthlyBudgetTests`, `PostgresReportSnapshotTests`. Полный порядок — в [testing.md](testing.md).
 
 Ограничения истории, порядок SQL-агрегации и проверка на 10 000 операций описаны в [history-pagination.md](history-pagination.md).

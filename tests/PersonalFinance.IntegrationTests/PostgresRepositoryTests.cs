@@ -1,3 +1,4 @@
+using System.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using PersonalFinance.AccountModule;
@@ -36,7 +37,7 @@ public sealed class PostgresRepositoryTests : IAsyncLifetime
     private AccountService accounts = null!;
     private TransactionService transactions = null!;
     private BudgetService budgets = null!;
-    private ReportService reports = null!;
+    private IReportService reports = null!;
 
     public async Task InitializeAsync()
     {
@@ -44,7 +45,7 @@ public sealed class PostgresRepositoryTests : IAsyncLifetime
             ?? throw new InvalidOperationException("PERSONAL_FINANCE_TEST_DB не задана.");
         var options = new DbContextOptionsBuilder<FinanceDbContext>().UseNpgsql(connection).Options;
         context = new FinanceDbContext(options);
-        transaction = await context.Database.BeginTransactionAsync();
+        transaction = await context.Database.BeginTransactionAsync(IsolationLevel.RepeatableRead);
         foreach (var id in new[] { owner, stranger })
         {
             var email = $"database-test-{id:N}@test.invalid";
@@ -55,7 +56,7 @@ public sealed class PostgresRepositoryTests : IAsyncLifetime
         accounts = new(new PostgresAccountRepository(context));
         transactions = new(new PostgresTransactionRepository(context), accounts);
         budgets = new(new PostgresBudgetRepository(context), transactions);
-        reports = new(accounts, transactions, budgets);
+        reports = new PostgresReportService(new ReportService(accounts, transactions, budgets), context);
     }
 
     public async Task DisposeAsync()

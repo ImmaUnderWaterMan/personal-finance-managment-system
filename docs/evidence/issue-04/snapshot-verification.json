@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-08T19:43:48.6415151+03:00",
+  "baselineCommit": "2d69374b3a477fdbae3bfb4c181701187bb83d9b",
+  "branch": "fix/report-module",
+  "uncommittedChanges": true,
+  "database": "dedicated temporary PostgreSQL database",
+  "mechanism": "RepeatableRead; READ ONLY for an owned transaction",
+  "coordination": "two independent connections and TaskCompletionSource barrier between report reads",
+  "sourceManifest": "validation-sources.json",
+  "expectation": "Unprotected negative control is expected to be inconsistent; every protected case is consistent",
+  "negativeControlReproduced": true,
+  "protectedCasesPassed": true,
+  "httpScope": "production IReportService registration and PostgreSQL repositories; test authentication scheme",
+  "observations": [
+    {
+      "scenario": "summary",
+      "protectedRead": false,
+      "writerCommittedBeforeReaderContinued": true,
+      "internallyConsistent": false,
+      "totalIncome": 200.0,
+      "accountIncome": 0.0,
+      "nextReportSeesCommittedState": true
+    },
+    {
+      "scenario": "http-summary",
+      "protectedRead": true,
+      "writerCommittedBeforeReaderContinued": true,
+      "productionRegistrationVerified": true,
+      "responseInternallyConsistent": true,
+      "nextReportSeesCommittedState": true
+    },
+    {
+      "scenario": "summary",
+      "protectedRead": true,
+      "writerCommittedBeforeReaderContinued": true,
+      "internallyConsistent": true,
+      "totalIncome": 0.0,
+      "accountIncome": 0.0,
+      "nextReportSeesCommittedState": true
+    },
+    {
+      "scenario": "monthly-budgets",
+      "protectedRead": true,
+      "writerCommittedBeforeReaderContinued": true,
+      "snapshotLimit": 100.0,
+      "snapshotSpent": 10.0,
+      "nextLimit": 200.0,
+      "nextSpent": 35.0,
+      "metadataFromSameSnapshot": true
+    }
+  ],
+  "checks": [
+    {
+      "test": "PersonalFinance.IntegrationTests.PostgresReportSnapshotTests.Summary_keeps_one_snapshot_while_another_connection_commits(useSnapshot: False)",
+      "outcome": "Passed"
+    },
+    {
+      "test": "PersonalFinance.IntegrationTests.PostgresReportSnapshotTests.Existing_strong_transaction_remains_owned_by_the_caller(isolation: Serializable)",
+      "outcome": "Passed"
+    },
+    {
+      "test": "PersonalFinance.IntegrationTests.PostgresReportSnapshotTests.Existing_read_committed_transaction_cannot_silently_weaken_the_report",
+      "outcome": "Passed"
+    },
+    {
+      "test": "PersonalFinance.IntegrationTests.PostgresReportSnapshotTests.Cancellation_releases_the_snapshot_and_the_context_can_read_again",
+      "outcome": "Passed"
+    },
+    {
+      "test": "PersonalFinance.IntegrationTests.PostgresReportSnapshotTests.HTTP_report_uses_the_registered_snapshot_service",
+      "outcome": "Passed"
+    },
+    {
+      "test": "PersonalFinance.IntegrationTests.PostgresReportSnapshotTests.Existing_strong_transaction_remains_owned_by_the_caller(isolation: RepeatableRead)",
+      "outcome": "Passed"
+    },
+    {
+      "test": "PersonalFinance.IntegrationTests.PostgresReportSnapshotTests.Owned_snapshot_rejects_writes_and_rolls_back_after_failure",
+      "outcome": "Passed"
+    },
+    {
+      "test": "PersonalFinance.IntegrationTests.PostgresReportSnapshotTests.Summary_keeps_one_snapshot_while_another_connection_commits(useSnapshot: True)",
+      "outcome": "Passed"
+    },
+    {
+      "test": "PersonalFinance.IntegrationTests.PostgresReportSnapshotTests.Monthly_budgets_keep_limits_expenses_and_names_from_one_snapshot",
+      "outcome": "Passed"
+    }
+  ],
+  "cleanup": "dedicated temporary database dropped by fixture; original user database unchanged"
+}

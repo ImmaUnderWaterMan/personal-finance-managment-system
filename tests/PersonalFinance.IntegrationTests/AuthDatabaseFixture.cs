@@ -75,7 +75,7 @@ public sealed class AuthDatabaseFixture : IAsyncLifetime
     }
 }
 
-internal sealed class AuthApiFactory(string connectionString) : WebApplicationFactory<Program>
+internal sealed class AuthApiFactory(string connectionString, Action<IServiceCollection>? configureServices = null) : WebApplicationFactory<Program>
 {
     protected override IHost CreateHost(IHostBuilder builder)
     {
@@ -87,6 +87,10 @@ internal sealed class AuthApiFactory(string connectionString) : WebApplicationFa
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Testing");
-        builder.ConfigureTestServices(services => services.AddDataProtection().UseEphemeralDataProtectionProvider());
+        builder.ConfigureTestServices(services =>
+        {
+            services.AddDataProtection().UseEphemeralDataProtectionProvider();
+            configureServices?.Invoke(services);
+        });
     }
 }

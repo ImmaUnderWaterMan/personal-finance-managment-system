@@ -17,3 +17,5 @@
 `TransactionModule` проверяет доступность счёта через `IAccountValidationService`. `BudgetModule` получает расходы через `IExpenseQueryService`. `ReportModule` собирает сведения через публичные сервисы трёх модулей.
 
 Подробности: [счета](account-module.md), [операции](transaction-module.md), [бюджеты](budget-module.md), [отчёты](report-module.md).
+
+`PostgresReportService` в Persistence обеспечивает транзакционную границу `IReportService`. Обычный `ReportService` собирает DTO через контракты модулей; API связывает его с обёрткой и общим scoped `FinanceDbContext`. См. [снимок отчёта](report-snapshot.md).
