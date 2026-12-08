@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-08T19:22:02.5033202+03:00",
+  "baselineCommit": "11c6aa57eea17e9f916f15b52da902d257b21758",
+  "branch": "refactor/budget-module",
+  "uncommittedChanges": true,
+  "database": "PostgreSQL",
+  "scope": "SQL SELECT commands from service calls; fixture setup and cookie authentication excluded",
+  "comparisonMethod": "previous ReportService category loop using GetAsync versus GetMonthlyBudgetsAsync on identical data",
+  "sourceManifest": "validation-sources.json",
+  "comparisons": [
+    {
+      "categories": 1,
+      "previousAlgorithmQueries": 4,
+      "batchQueries": 3,
+      "groupedExpenseQueries": 1,
+      "transactionEntitiesMaterialized": 0,
+      "resultsMatch": true
+    },
+    {
+      "categories": 20,
+      "previousAlgorithmQueries": 61,
+      "batchQueries": 3,
+      "groupedExpenseQueries": 1,
+      "transactionEntitiesMaterialized": 0,
+      "resultsMatch": true
+    },
+    {
+      "categories": 100,
+      "previousAlgorithmQueries": 301,
+      "batchQueries": 3,
+      "groupedExpenseQueries": 1,
+      "transactionEntitiesMaterialized": 0,
+      "resultsMatch": true
+    }
+  ],
+  "emptyMonthQueries": 1,
+  "checks": [
+    {
+      "test": "PersonalFinance.IntegrationTests.PostgresMonthlyBudgetTests.Monthly_queries_are_constant_and_match_the_previous_algorithm(count: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "test": "PersonalFinance.IntegrationTests.PostgresMonthlyBudgetTests.Monthly_queries_are_constant_and_match_the_previous_algorithm(count: 20)",
+      "outcome": "Passed"
+    },
+    {
+      "test": "PersonalFinance.IntegrationTests.PostgresMonthlyBudgetTests.Monthly_queries_are_constant_and_match_the_previous_algorithm(count: 100)",
+      "outcome": "Passed"
+    },
+    {
+      "test": "PersonalFinance.IntegrationTests.PostgresMonthlyBudgetTests.Monthly_list_excludes_other_users_months_income_and_unconfigured_categories",
+      "outcome": "Passed"
+    },
+    {
+      "test": "PersonalFinance.IntegrationTests.PostgresMonthlyBudgetTests.Empty_month_reads_limits_once_and_skips_grouped_expenses",
+      "outcome": "Passed"
+    }
+  ],
+  "cleanup": "all fixture writes rolled back in transaction"
+}

@@ -1,0 +1,22 @@
+{
+  "unit": {
+    "passed": 102,
+    "failed": 0,
+    "total": 102
+  },
+  "uncommittedChanges": true,
+  "sdk": "11.0.100-rc.3.26522.148",
+  "targetFramework": ".NET 10",
+  "date": "2026-12-08T19:22:02.5033202+03:00",
+  "branch": "refactor/budget-module",
+  "sourceManifest": "validation-sources.json",
+  "integration": {
+    "passed": 179,
+    "failed": 0,
+    "total": 179
+  },
+  "build": "passed",
+  "baselineCommit": "11c6aa57eea17e9f916f15b52da902d257b21758",
+  "postgres": true,
+  "format": "passed"
+}

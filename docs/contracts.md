@@ -53,3 +53,16 @@ Task<ExpenseSummaryResult> GetTotalAsync(ExpenseSummaryRequest request, Cancella
 ![Получение расходов](../images/uml_4.png)
 
 Автоматические повторы внутренних вызовов не выполняются. Отмена вызывающей стороны передаётся как отмена, а не как таймаут. Версии контрактов фиксируются интерфейсами и документацией; `v1` внутреннего протокола не является отдельным HTTP-маршрутом.
+
+## Групповой запрос расходов
+
+`IExpenseQueryService` дополнен методом для общего списка бюджетов. Прежний `GetTotalAsync` и проверки отдельной категории сохранены.
+
+```csharp
+Task<ExpenseTotalsResult> GetTotalsAsync(
+    ExpenseTotalsRequest request, CancellationToken cancellationToken);
+```
+
+`ExpenseTotalsRequest` содержит `UserId`, `From`, `ToExclusive`. Успешный ответ: `Success = true`, `Totals` — уникальные идентификаторы категорий с неотрицательными суммами. Категории без расходов не включаются. Пустой список — успешный результат. Некорректный период возвращает `Success = false`, `Totals = null`, `ErrorCode = INVALID_PERIOD`.
+
+`BudgetModule` ограничивает один групповой вызов двумя секундами; `EXPENSE_QUERY_TIMEOUT` соответствует HTTP 504. Ошибки, некорректные результаты и отмена не превращаются в нулевые расходы. Это расширение внутреннего контракта, а не новый HTTP-маршрут. `GET /api/v1/budgets?year=...&month=...` сохраняет прежний массив `BudgetReportDto`.

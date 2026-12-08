@@ -4,7 +4,7 @@
 |---|---|---|
 | AccountModule | Счета, принадлежность пользователю, архивирование | `IAccountService`, `IAccountValidationService` |
 | TransactionModule | Категории, операции, страницы истории, агрегаты и сумма расходов | `ITransactionService`, `IExpenseQueryService` |
-| BudgetModule | Месячные лимиты и их выполнение | `IBudgetService` |
+| BudgetModule | Месячные лимиты, их выполнение и групповое получение | `IBudgetService` |
 | ReportModule | Сводный отчёт и список месячных бюджетов | `IReportService` |
 
 Технические проекты:

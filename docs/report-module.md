@@ -15,12 +15,12 @@
 
 ## Бюджеты месяца
 
-`GetMonthlyBudgetsAsync` возвращает установленные бюджеты выбранного месяца. Категории без бюджета пропускаются; другие ошибки и отмена передаются вызывающему коду.
+`GetMonthlyBudgetsAsync` возвращает установленные бюджеты выбранного месяца через `IBudgetService.GetMonthlyAsync` и добавляет названия категорий одним чтением. Лимиты и расходы получаются группой, отдельных запросов для каждой категории нет. Категории без бюджета пропускаются; ошибки и отмена передаются вызывающему коду. Три SQL-чтения для непустого месяца и одно для пустого подтверждены `PostgresMonthlyBudgetTests`; сравнение приведено в [описании бюджетов](budget-module.md).
 
 API определяет владельца по cookie-сессии. Чужие сведения в отчёт не включаются. WPF поддерживает выбор периода отчёта и месяца бюджета.
 
 Сейчас сведения читаются несколькими запросами. Общий транзакционный снимок для параллельных изменений не реализован; это зафиксированное ограничение текущей версии.
 
-Проверки: `ReportServiceTests`, `ReportApiTests`, `BudgetApiTests`, `PostgresRepositoryTests`, `PostgresReadPerformanceTests`. Полный порядок — в [testing.md](testing.md).
+Проверки: `ReportServiceTests`, `ReportApiTests`, `BudgetApiTests`, `PostgresRepositoryTests`, `PostgresReadPerformanceTests`, `PostgresMonthlyBudgetTests`. Полный порядок — в [testing.md](testing.md).
 
 Ограничения истории, порядок SQL-агрегации и проверка на 10 000 операций описаны в [history-pagination.md](history-pagination.md).

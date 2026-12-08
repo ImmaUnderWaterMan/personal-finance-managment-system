@@ -20,7 +20,7 @@
 
 `PostgresTransactionRepository` выполняет запись в транзакции, повторно проверяет состояние счёта и использует уникальное ограничение PostgreSQL. `InMemoryTransactionRepository` применяется тестами.
 
-`IExpenseQueryService` возвращает `Success`, `Total` и `ErrorCode`. При ошибке сумма равна `null`, отсутствие расходов — успешный ноль.
+`IExpenseQueryService.GetTotalAsync` возвращает `Success`, `Total` и `ErrorCode` для одной категории. При ошибке сумма равна `null`, отсутствие расходов — успешный ноль. Для общего списка бюджетов `GetTotalsAsync` возвращает `ExpenseTotalsResult` с суммами `CategoryTotalDto` за период, рассчитанными одной SQL-группировкой. При отсутствии расходов список пуст; при ошибке `Totals = null`.
 
 Проверки: `TransactionServiceTests`, `TransactionApiTests`, `AccountTransactionTests`, `BudgetTransactionTests`, `PostgresRepositoryTests`. Запуск — в [testing.md](testing.md).
 

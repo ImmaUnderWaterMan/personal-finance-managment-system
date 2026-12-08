@@ -1,0 +1,2 @@
+$ dotnet format C:\Users\user\source\repos\personal-finance-managment-system\personal-finance-managment-system\personal-finance-managment-system.slnx --verify-no-changes --no-restore --verbosity quiet
+Exit code: 0
