@@ -1,0 +1,22 @@
+{
+  "targetFramework": ".NET 10",
+  "unit": {
+    "passed": 79,
+    "total": 79,
+    "failed": 0
+  },
+  "sourceManifest": "validation-sources.json",
+  "baselineCommit": "e2ed5ca2c66f193911cad704ead588749698a93a",
+  "format": "passed",
+  "postgres": true,
+  "integration": {
+    "passed": 155,
+    "total": 155,
+    "failed": 0
+  },
+  "uncommittedChanges": true,
+  "build": "passed",
+  "date": "2026-12-07T20:47:12.6731547+03:00",
+  "sdk": "11.0.100-rc.3.26522.148",
+  "branch": "fix/validation"
+}

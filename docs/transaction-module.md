@@ -7,6 +7,7 @@
 - категория принадлежит пользователю и имеет тип `Income` либо `Expense`;
 - тип категории совпадает с типом операции;
 - сумма положительна и точно соответствует `numeric(18,2)`;
+- дата новой операции — от 01.01.1900 до текущего московского дня;
 - комментарий необязателен и ограничен 150 символами;
 - период включает `From` и исключает `ToExclusive`;
 - зарегистрированные операции не редактируются и не удаляются.
@@ -22,3 +23,5 @@
 `IExpenseQueryService` возвращает `Success`, `Total` и `ErrorCode`. При ошибке сумма равна `null`, отсутствие расходов — успешный ноль.
 
 Проверки: `TransactionServiceTests`, `TransactionApiTests`, `AccountTransactionTests`, `BudgetTransactionTests`, `PostgresRepositoryTests`. Запуск — в [testing.md](testing.md).
+
+Общие денежные ограничения, названия, комментарии и правила даты WPF/API описаны в [validation.md](validation.md). Даты проверяются сервером через `TimeProvider`; ошибка новой операции — `INVALID_OPERATION_DATE`, HTTP 400.

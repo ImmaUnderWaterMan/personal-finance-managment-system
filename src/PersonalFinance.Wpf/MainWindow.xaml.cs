@@ -7,6 +7,7 @@ using PersonalFinance.Contracts.Accounts;
 using PersonalFinance.Contracts.Budgets;
 using PersonalFinance.Contracts.Reports;
 using PersonalFinance.Contracts.Transactions;
+using PersonalFinance.Contracts.Validation;
 
 namespace PersonalFinance.Wpf;
 
@@ -35,7 +36,7 @@ public partial class MainWindow : Window
     {
         this.api = api;
         InitializeComponent();
-        var today = DateTime.Today;
+        var today = FinanceValidation.Today();
         budgetYear = today.Year;
         budgetMonth = today.Month;
         var culture = CultureInfo.GetCultureInfo("ru-RU");
@@ -59,7 +60,7 @@ public partial class MainWindow : Window
         SetLoading(true);
         try
         {
-            var today = DateTime.Today;
+            var today = FinanceValidation.Today();
             var from = new DateOnly(today.Year, today.Month, 1);
             var to = from.AddMonths(1);
             var loadedAccounts = await api.GetAsync<AccountDto[]>("accounts");
@@ -219,7 +220,7 @@ public partial class MainWindow : Window
         var report = page == "Отчёты" ? periodReport : monthlyReport;
         if (report is not null) ShowSummary(report, page == "Отчёты");
         BudgetPeriodPanel.Visibility = page == "Бюджеты" ? Visibility.Visible : Visibility.Collapsed;
-        var currentMonth = monthlyReport?.From ?? DateOnly.FromDateTime(DateTime.Today);
+        var currentMonth = monthlyReport?.From ?? FinanceValidation.Today();
         if (page == "Бюджеты")
         {
             ShowBudgets(selectedMonthBudgets, budgetYear, budgetMonth);
@@ -354,7 +355,7 @@ public partial class MainWindow : Window
         form.AddText("name", "Название"); form.AddText("amount", "Начальный остаток, ₽", "0");
         form.Submit = async () =>
         {
-            await api.SendAsync<AccountDto>("accounts", new CreateAccountRequest(form.Text("name"), ParseMoney(form.Text("amount"))));
+            await api.SendAsync<AccountDto>("accounts", new CreateAccountRequest(ValidateName(form.Text("name")), ParseMoney(form.Text("amount"), openingBalance: true)));
         };
         form.Owner = this;
         if (form.ShowDialog() == true) await Reload();
@@ -376,7 +377,7 @@ public partial class MainWindow : Window
             try
             {
                 await api.SendAsync<AccountDto>($"accounts/{accountId}",
-                    new RenameAccountRequest(form.Text("name")), HttpMethod.Put);
+                    new RenameAccountRequest(ValidateName(form.Text("name"))), HttpMethod.Put);
             }
             finally
             {
@@ -423,7 +424,7 @@ public partial class MainWindow : Window
         var form = new EntryWindow("Новая категория");
         form.AddText("name", "Название");
         form.AddChoices("type", "Тип", new[] { new Choice("Доход", TransactionType.Income), new Choice("Расход", TransactionType.Expense) });
-        form.Submit = async () => { await api.SendAsync<CategoryDto>("categories", new CreateCategoryRequest(form.Text("name"), form.Selected<TransactionType>("type"))); };
+        form.Submit = async () => { await api.SendAsync<CategoryDto>("categories", new CreateCategoryRequest(ValidateName(form.Text("name")), form.Selected<TransactionType>("type"))); };
         form.Owner = this;
         if (form.ShowDialog() == true) await Reload();
     }
@@ -431,7 +432,7 @@ public partial class MainWindow : Window
     private async void SetBudget(object sender, RoutedEventArgs e)
     {
         if (loading || savingAccount) return;
-        var today = DateTime.Today;
+        var today = FinanceValidation.Today();
         var year = today.Year;
         var month = today.Month;
         if (page == "Бюджеты" && !TryReadBudgetPeriod(out year, out month)) return;
@@ -592,11 +593,18 @@ public partial class MainWindow : Window
         if (form.ShowDialog() == true) await Reload();
     }
 
-    private static decimal ParseMoney(string value)
+    private static string ValidateName(string value)
     {
-        var raw = value.Trim().Replace(" ", "").Replace("\u00a0", "").Replace(',', '.');
-        if (!decimal.TryParse(raw, NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var amount))
-            throw new InvalidOperationException("Введите корректную сумму.");
+        if (!FinanceValidation.IsValidName(value)) throw new InvalidOperationException(FinanceValidation.NameError);
+        return value.Trim();
+    }
+
+    private static decimal ParseMoney(string value, bool openingBalance = false)
+    {
+        var message = openingBalance ? FinanceValidation.OpeningBalanceError : FinanceValidation.AmountError;
+        if (!FinanceValidation.TryParseMoney(value, out var amount) ||
+            !(openingBalance ? FinanceValidation.IsValidOpeningBalance(amount) : FinanceValidation.IsValidPositiveAmount(amount)))
+            throw new InvalidOperationException(message);
         return amount;
     }
 }

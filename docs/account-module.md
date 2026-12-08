@@ -17,3 +17,5 @@
 `TransactionModule` ограничивает ожидание проверки счёта двумя секундами. При сохранении операции репозиторий PostgreSQL повторно проверяет счёт под `FOR SHARE` в транзакции.
 
 Проверки: `AccountServiceTests`, `AccountApiTests`, `AccountTransactionTests`, `PostgresRepositoryTests` и тесты таймаутов. Полный запуск описан в [testing.md](testing.md).
+
+WPF и сервис используют `FinanceValidation` для названия и начального остатка. Точные границы сумм приведены в [validation.md](validation.md).

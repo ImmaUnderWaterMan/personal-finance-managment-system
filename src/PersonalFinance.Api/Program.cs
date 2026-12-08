@@ -20,6 +20,7 @@ builder.WebHost.UseUrls(Environment.GetEnvironmentVariable("PERSONAL_FINANCE_API
 var connection = builder.Configuration.GetConnectionString("Finance")
     ?? Environment.GetEnvironmentVariable("PERSONAL_FINANCE_DB")
     ?? throw new InvalidOperationException("Не настроено подключение Finance. Задайте ConnectionStrings:Finance через User Secrets или PERSONAL_FINANCE_DB.");
+builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddDbContext<FinanceDbContext>(options => options.UseNpgsql(connection));
 builder.Services.AddScoped<IAccountRepository, PostgresAccountRepository>();
 builder.Services.AddScoped<IAccountService, AccountService>();

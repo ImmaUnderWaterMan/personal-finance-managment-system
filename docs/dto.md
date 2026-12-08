@@ -28,3 +28,5 @@ public record CreateTransactionRequest(
 `TransactionType`: `Income`, `Expense`. `BudgetStatus`: `WithinLimit`, `Exceeded`.
 
 `UserDto` не содержит пароль или его хеш. EF-сущности не передаются клиенту.
+
+Общие проверки DTO при выполнении операций находятся в `PersonalFinance.Contracts.Validation.FinanceValidation`; правила приведены в [validation.md](validation.md). Новые операции ограничены текущим московским днём.

@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-07T20:53:54.3313518+03:00",
+  "issue": 2,
+  "branch": "fix/validation",
+  "baselineCommit": "e2ed5ca2c66f193911cad704ead588749698a93a",
+  "uncommittedChanges": true,
+  "platform": "linux/amd64",
+  "image": "sha256:da9d133e9d6df4162a9baba3c3a73faee13510e41dd1b1331c065cb7756a7cdd",
+  "calendar": "Europe/Moscow",
+  "calendarToday": "2026-12-07",
+  "checks": [
+    {
+      "name": "container-health",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "future-date",
+      "status": 400,
+      "code": "INVALID_OPERATION_DATE",
+      "passed": true
+    },
+    {
+      "name": "before-1900",
+      "status": 400,
+      "code": "INVALID_OPERATION_DATE",
+      "passed": true
+    },
+    {
+      "name": "default-date",
+      "status": 400,
+      "code": "INVALID_OPERATION_DATE",
+      "passed": true
+    },
+    {
+      "name": "zero-amount",
+      "status": 400,
+      "code": "INVALID_AMOUNT",
+      "passed": true
+    },
+    {
+      "name": "third-decimal",
+      "status": 400,
+      "code": "INVALID_AMOUNT",
+      "passed": true
+    },
+    {
+      "name": "above-numeric18-2",
+      "status": 400,
+      "code": "INVALID_AMOUNT",
+      "passed": true
+    },
+    {
+      "name": "rejections-save-nothing",
+      "count": 0,
+      "passed": true
+    },
+    {
+      "name": "accepted-1900-01-01",
+      "status": 200,
+      "amount": 0.01,
+      "passed": true
+    },
+    {
+      "name": "accepted-2026-12-07",
+      "status": 200,
+      "amount": 0.01,
+      "passed": true
+    },
+    {
+      "name": "accepted-records-persisted",
+      "count": 2,
+      "passed": true
+    }
+  ],
+  "fixtureCleanup": "passed; only nonce-owned test account and its dependent rows removed"
+}

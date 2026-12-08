@@ -18,3 +18,5 @@
 Рабочее хранилище — `PostgresBudgetRepository`. API предоставляет получение отдельного бюджета, установку лимита и список бюджетов месяца. WPF позволяет выбрать месяц и год.
 
 Проверки: `BudgetServiceTests`, `BudgetApiTests`, `BudgetTransactionTests`, `ModuleTimeoutTests`, `ModuleTimeoutApiTests`, `PostgresRepositoryTests`.
+
+WPF и сервис используют общий положительный диапазон `FinanceValidation` для лимита. Нулевой лимит не сохраняется. Будущие месяцы допустимы. См. [validation.md](validation.md).

@@ -1,4 +1,5 @@
 using PersonalFinance.Contracts.Accounts;
+using PersonalFinance.Contracts.Validation;
 
 namespace PersonalFinance.AccountModule;
 
@@ -14,12 +15,9 @@ public sealed class AccountService(IAccountRepository repository) : IAccountServ
         ArgumentNullException.ThrowIfNull(request);
         var name = ValidateName(request.Name);
 
-        if (request.OpeningBalance < -9999999999999999.99m ||
-            request.OpeningBalance > 9999999999999999.99m ||
-            decimal.Round(request.OpeningBalance, 2) != request.OpeningBalance)
+        if (!FinanceValidation.IsValidOpeningBalance(request.OpeningBalance))
         {
-            throw new AccountException(AccountErrorCodes.InvalidOpeningBalance,
-                "Начальный остаток должен содержать не более двух знаков после запятой и соответствовать numeric(18,2).");
+            throw new AccountException(AccountErrorCodes.InvalidOpeningBalance, FinanceValidation.OpeningBalanceError);
         }
 
         var account = new Account(Guid.NewGuid(), userId, name, request.OpeningBalance, false);
@@ -93,9 +91,9 @@ public sealed class AccountService(IAccountRepository repository) : IAccountServ
     private static string ValidateName(string? name)
     {
         var trimmed = name?.Trim();
-        if (string.IsNullOrEmpty(trimmed) || trimmed.Length > 100)
+        if (!FinanceValidation.IsValidName(trimmed))
         {
-            throw new AccountException(AccountErrorCodes.InvalidName, "Название счета должно содержать от 1 до 100 символов.");
+            throw new AccountException(AccountErrorCodes.InvalidName, FinanceValidation.NameError);
         }
 
         return trimmed;

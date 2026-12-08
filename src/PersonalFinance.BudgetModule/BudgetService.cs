@@ -1,5 +1,6 @@
 using PersonalFinance.Contracts.Budgets;
 using PersonalFinance.Contracts.Transactions;
+using PersonalFinance.Contracts.Validation;
 
 namespace PersonalFinance.BudgetModule;
 
@@ -11,9 +12,9 @@ public sealed class BudgetService(IBudgetRepository repository, IExpenseQuerySer
         ArgumentNullException.ThrowIfNull(request);
         EnsureUser(userId);
         var (from, to) = GetPeriod(request.Year, request.Month);
-        if (request.Limit <= 0 || request.Limit > 9999999999999999.99m || decimal.Round(request.Limit, 2) != request.Limit)
+        if (!FinanceValidation.IsValidPositiveAmount(request.Limit))
         {
-            throw new BudgetException(BudgetErrorCodes.InvalidLimit, "Лимит должен быть положительным и соответствовать numeric(18,2).");
+            throw new BudgetException(BudgetErrorCodes.InvalidLimit, FinanceValidation.AmountError);
         }
 
         await QueryExpenses(userId, request.CategoryId, from, to, cancellationToken);

@@ -1,6 +1,7 @@
 <Window x:Class="PersonalFinance.Wpf.TransactionWindow"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:validation="clr-namespace:PersonalFinance.Contracts.Validation;assembly=PersonalFinance.Contracts"
         Title="Добавить операцию" 
         Width="460" 
         Height="690" 
@@ -47,7 +48,7 @@
                    Target="{Binding ElementName=DescriptionBox}" 
                    Margin="0,8,0,0"/>
   
-            <TextBox x:Name="DescriptionBox" MaxLength="150"/>
+            <TextBox x:Name="DescriptionBox" MaxLength="{x:Static validation:FinanceValidation.MaxCommentLength}"/>
   
             <TextBlock x:Name="ErrorLabel" 
                        Foreground="#B44532" 

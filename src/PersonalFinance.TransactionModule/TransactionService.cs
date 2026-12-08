@@ -1,11 +1,13 @@
 using PersonalFinance.Contracts.Accounts;
 using PersonalFinance.Contracts.Transactions;
+using PersonalFinance.Contracts.Validation;
 
 namespace PersonalFinance.TransactionModule;
 
 public sealed class TransactionService(
     ITransactionRepository repository,
-    IAccountValidationService accountValidation) : ITransactionService
+    IAccountValidationService accountValidation,
+    TimeProvider? timeProvider = null) : ITransactionService
 {
     public async Task<CategoryDto> CreateCategoryAsync(
         Guid userId,
@@ -17,9 +19,9 @@ public sealed class TransactionService(
         ArgumentNullException.ThrowIfNull(request);
         EnsureType(request.Type);
         var name = request.Name?.Trim();
-        if (string.IsNullOrEmpty(name) || name.Length > 100)
+        if (!FinanceValidation.IsValidName(name))
         {
-            throw Error(TransactionErrorCodes.InvalidName, "Название категории должно содержать от 1 до 100 символов.");
+            throw Error(TransactionErrorCodes.InvalidName, FinanceValidation.NameError);
         }
 
         var category = new Category(Guid.NewGuid(), userId, name, request.Type);
@@ -55,14 +57,19 @@ public sealed class TransactionService(
         }
 
         EnsureType(request.Type);
-        if (request.Amount <= 0 || request.Amount > 9999999999999999.99m || decimal.Round(request.Amount, 2) != request.Amount)
+        if (!FinanceValidation.IsValidPositiveAmount(request.Amount))
         {
-            throw Error(TransactionErrorCodes.InvalidAmount, "Укажите положительную сумму с точностью до копеек в пределах numeric(18,2).");
+            throw Error(TransactionErrorCodes.InvalidAmount, FinanceValidation.AmountError);
         }
 
-        if (request.Comment?.Length > 150)
+        if (!FinanceValidation.IsValidComment(request.Comment))
         {
-            throw Error(TransactionErrorCodes.InvalidComment, "Комментарий должен содержать не более 150 символов.");
+            throw Error(TransactionErrorCodes.InvalidComment, FinanceValidation.CommentError);
+        }
+
+        if (!FinanceValidation.IsValidOperationDate(request.OperationDate, FinanceValidation.Today(timeProvider)))
+        {
+            throw Error(TransactionErrorCodes.InvalidOperationDate, FinanceValidation.OperationDateError);
         }
 
         var validation = await ValidateAccountAsync(new(userId, request.AccountId), cancellationToken);

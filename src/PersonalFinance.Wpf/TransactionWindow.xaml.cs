@@ -1,8 +1,8 @@
-using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using PersonalFinance.Contracts.Accounts;
 using PersonalFinance.Contracts.Transactions;
+using PersonalFinance.Contracts.Validation;
 
 namespace PersonalFinance.Wpf;
 
@@ -22,7 +22,8 @@ public partial class TransactionWindow : Window
         AccountBox.ItemsSource = accounts;
         AccountBox.SelectedIndex = 0;
         CategoryBox.DisplayMemberPath = "Name";
-        DateBox.SelectedDate = DateTime.Today;
+        DateBox.DisplayDateStart = FinanceValidation.MinOperationDate.ToDateTime(TimeOnly.MinValue);
+        DateBox.SelectedDate = FinanceValidation.Today().ToDateTime(TimeOnly.MinValue);
         UpdateCategories();
         Loaded += (_, _) => AmountBox.Focus();
     }
@@ -41,12 +42,13 @@ public partial class TransactionWindow : Window
     private async void Save(object sender, RoutedEventArgs e)
     {
         if (saving) return;
-        var raw = AmountBox.Text.Trim().Replace(" ", "").Replace("\u00a0", "").Replace(',', '.');
-        if (!decimal.TryParse(raw, NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var amount)
-            || amount <= 0 || amount > 999999999m || decimal.Round(amount, 2) != amount)
-        { ErrorLabel.Text = "Введите положительную сумму до 999 999 999 ₽ с точностью до копеек."; return; }
-        if (DateBox.SelectedDate is not DateTime date || date.Date > DateTime.Today)
-        { ErrorLabel.Text = "Выберите дату не позднее сегодняшнего дня."; return; }
+        if (!FinanceValidation.TryParseMoney(AmountBox.Text, out var amount) || !FinanceValidation.IsValidPositiveAmount(amount))
+        { ErrorLabel.Text = FinanceValidation.AmountError; return; }
+        if (DateBox.SelectedDate is not DateTime date ||
+            !FinanceValidation.IsValidOperationDate(DateOnly.FromDateTime(date), FinanceValidation.Today()))
+        { ErrorLabel.Text = FinanceValidation.OperationDateError; return; }
+        if (!FinanceValidation.IsValidComment(DescriptionBox.Text))
+        { ErrorLabel.Text = FinanceValidation.CommentError; return; }
         if (AccountBox.SelectedItem is not AccountDto account || CategoryBox.SelectedItem is not CategoryDto category)
         { ErrorLabel.Text = "Выберите счёт и категорию."; return; }
         var button = (Button)sender;

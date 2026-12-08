@@ -84,7 +84,7 @@ try
         build = 'passed'
         sourceManifest = 'validation-sources.json'
     }
-    $sourceFiles = @(& git ls-files -- '*.cs' '*.csproj') + @('.editorconfig', '.gitattributes')
+    $sourceFiles = @(& git ls-files --cached --others --exclude-standard -- '*.cs' '*.csproj') + @('.editorconfig', '.gitattributes')
     $manifest = @($sourceFiles | Sort-Object -Unique | ForEach-Object { @{ path = $_; sha256 = (Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash } })
     [IO.File]::WriteAllText((Join-Path $EvidenceDirectory 'validation-sources.json'), (ConvertTo-Json -InputObject $manifest -Depth 4), [Text.UTF8Encoding]::new($false))
     [IO.File]::WriteAllText((Join-Path $EvidenceDirectory 'validation-summary.json'), ($summary | ConvertTo-Json -Depth 4), [Text.UTF8Encoding]::new($false))

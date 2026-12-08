@@ -16,7 +16,7 @@ public sealed class TransactionApiTests : IAsyncLifetime
     private readonly FinanceApiFactory factory = new();
     private readonly Guid owner = Guid.NewGuid();
     private readonly Guid stranger = Guid.NewGuid();
-    private readonly DateOnly from = new(DateTime.Today.Year, DateTime.Today.Month, 1);
+    private readonly DateOnly from = new(2026, 11, 1);
     private readonly JsonSerializerOptions json = new(JsonSerializerDefaults.Web)
     {
         Converters = { new JsonStringEnumConverter() }

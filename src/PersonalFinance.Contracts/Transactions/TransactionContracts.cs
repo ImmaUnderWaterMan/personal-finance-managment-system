@@ -40,6 +40,7 @@ public static class TransactionErrorCodes
     public const string InvalidCategoryType = "INVALID_CATEGORY_TYPE";
     public const string InvalidType = "INVALID_TRANSACTION_TYPE";
     public const string InvalidAmount = "INVALID_AMOUNT";
+    public const string InvalidOperationDate = "INVALID_OPERATION_DATE";
     public const string InvalidRequestId = "INVALID_REQUEST_ID";
     public const string InvalidComment = "INVALID_COMMENT";
     public const string InvalidPeriod = "INVALID_PERIOD";

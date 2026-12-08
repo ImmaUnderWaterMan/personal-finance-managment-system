@@ -18,6 +18,8 @@ namespace PersonalFinance.IntegrationTests;
 
 internal sealed class FinanceApiFactory(Action<IServiceCollection>? configureServices = null) : WebApplicationFactory<Program>
 {
+    internal static readonly DateOnly Today = new(2026, 12, 31);
+
     protected override IHost CreateHost(IHostBuilder builder)
     {
         builder.ConfigureHostConfiguration(configuration => configuration.AddInMemoryCollection(
@@ -33,6 +35,7 @@ internal sealed class FinanceApiFactory(Action<IServiceCollection>? configureSer
         builder.UseEnvironment("Testing");
         builder.ConfigureTestServices(services =>
         {
+            services.AddSingleton<TimeProvider>(new TestTimeProvider(new(2026, 12, 31, 9, 0, 0, TimeSpan.Zero)));
             services.RemoveAll<IAccountRepository>();
             services.RemoveAll<ITransactionRepository>();
             services.RemoveAll<IBudgetRepository>();
@@ -69,4 +72,10 @@ internal sealed class TestAuthenticationHandler(
         var ticket = new AuthenticationTicket(new ClaimsPrincipal(identity), Scheme.Name);
         return Task.FromResult(AuthenticateResult.Success(ticket));
     }
+}
+
+internal sealed class TestTimeProvider(DateTimeOffset utcNow) : TimeProvider
+{
+    public DateTimeOffset UtcNow { get; set; } = utcNow;
+    public override DateTimeOffset GetUtcNow() => UtcNow;
 }
