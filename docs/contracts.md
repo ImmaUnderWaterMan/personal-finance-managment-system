@@ -12,7 +12,8 @@
 | PUT | `/api/v1/accounts/{id}` | Переименование |
 | POST | `/api/v1/accounts/{id}/archive` | Архивирование |
 | GET, POST | `/api/v1/categories` | Список и создание категорий |
-| GET, POST | `/api/v1/transactions` | История и регистрация операции |
+| GET | `/api/v1/transactions` | Страница истории с датами и поиском |
+| POST | `/api/v1/transactions` | Регистрация операции |
 | GET, PUT | `/api/v1/budgets/{categoryId}/{year}/{month}` | Проверка и установка бюджета |
 | GET | `/api/v1/budgets?year=...&month=...` | Бюджеты выбранного месяца |
 | GET | `/api/v1/reports/summary?from=...&toExclusive=...` | Сводный отчёт |
@@ -20,6 +21,8 @@
 Правила сумм, дат и текстовых полей определены в [validation.md](validation.md) и реализованы общим `FinanceValidation`. Недопустимая дата новой операции возвращает `INVALID_OPERATION_DATE`, HTTP 400.
 
 Обмен выполняется в JSON. Даты имеют вид `yyyy-MM-dd`, диапазон включает начало и исключает конец. Типы операций и состояния бюджета сериализуются строками.
+
+История возвращает объект `TransactionPageDto`, а не массив. Параметры `from`, `toExclusive`, `search` необязательны; `page` по умолчанию 1, `pageSize` — 25 (максимум 100). Метаданные: `totalCount`, `totalPages`. Фильтры применяются ко всей истории владельца до выделения страницы. Подробности: [history-pagination.md](history-pagination.md).
 
 Финансовые маршруты требуют cookie `PersonalFinance.Session`. `userId` берётся из авторизованного контекста; произвольный параметр запроса не меняет владельца данных.
 

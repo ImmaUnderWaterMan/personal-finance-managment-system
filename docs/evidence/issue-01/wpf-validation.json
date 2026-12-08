@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-08T19:08:04.9845080+03:00",
+  "baselineCommit": "2eb94318f1eff5a788251cf7bf6de1ade9a1dcce",
+  "branch": "refactor/report-module",
+  "uncommittedChanges": true,
+  "scenario": "MainWindow from built PersonalFinance.Wpf.dll with application styles and ordinary FinanceApi; authenticated temporary account via API",
+  "runtime": "Windows WPF and separate ASP.NET Core API on local port 5091",
+  "operations": 10000,
+  "checks": [
+    {
+      "monthlyExpense": 5000,
+      "balance": -10000,
+      "name": "overview-report",
+      "passed": true
+    },
+    {
+      "totalCount": 10000,
+      "totalPages": 400,
+      "name": "next-history-page",
+      "page": 2,
+      "passed": true
+    },
+    {
+      "name": "global-search-from-page-2",
+      "totalPages": 1,
+      "result": "older operation dated 2026-11-01",
+      "passed": true,
+      "totalCount": 1,
+      "page": 1
+    },
+    {
+      "emptyMessage": "shown",
+      "passed": true,
+      "totalCount": 0,
+      "name": "empty-search",
+      "pagingButtons": "disabled"
+    },
+    {
+      "passed": true,
+      "name": "november-period",
+      "totalPages": 200,
+      "page": 1,
+      "toExclusive": "2026-12-01",
+      "totalCount": 5000,
+      "from": "2026-11-01"
+    },
+    {
+      "totalCount": 5000,
+      "totalPages": 200,
+      "name": "next-filtered-page",
+      "page": 2,
+      "passed": true
+    },
+    {
+      "dates": "cleared",
+      "name": "reset-period",
+      "totalPages": 400,
+      "passed": true,
+      "totalCount": 10000,
+      "page": 1
+    }
+  ],
+  "cleanup": "temporary database dropped and owned test processes stopped; original user database not changed"
+}

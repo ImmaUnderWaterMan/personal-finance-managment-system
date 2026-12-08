@@ -197,7 +197,7 @@ public sealed class AccountApiTests : IAsyncLifetime
         using var rejected = await Send(HttpMethod.Post, "/api/v1/transactions", request with { RequestId = Guid.NewGuid() });
         await AssertProblem(rejected, HttpStatusCode.Conflict, AccountErrorCodes.Archived);
         using var history = await Send(HttpMethod.Get, "/api/v1/transactions?from=2026-11-01&toExclusive=2026-12-01");
-        Assert.Equal(saved, Assert.Single(await ReadSuccess<TransactionDto[]>(history)));
+        Assert.Equal(saved, Assert.Single((await ReadSuccess<TransactionPageDto>(history)).Items));
         Assert.Equal(foreignAccount, Assert.Single(await Accounts(stranger)));
     }
 

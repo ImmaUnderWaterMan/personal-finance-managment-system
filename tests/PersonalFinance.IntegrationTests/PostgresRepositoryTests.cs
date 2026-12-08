@@ -138,7 +138,7 @@ public sealed class PostgresRepositoryTests : IAsyncLifetime
         Assert.Equal(original, await transactions.RegisterAsync(owner, request));
         var error = await Assert.ThrowsAsync<TransactionException>(() => transactions.RegisterAsync(owner, request with { Amount = 99 }));
         Assert.Equal(TransactionErrorCodes.RequestConflict, error.Code);
-        Assert.Single(await transactions.GetHistoryAsync(owner, From, To));
+        Assert.Single((await transactions.GetHistoryAsync(owner, new(From, To))).Items);
     }
 
     [PostgresFact]
@@ -150,7 +150,7 @@ public sealed class PostgresRepositoryTests : IAsyncLifetime
         var error = await Assert.ThrowsAsync<TransactionException>(() => transactions.RegisterAsync(owner, request with { RequestId = Guid.NewGuid() }));
         Assert.Equal(AccountErrorCodes.Archived, error.Code);
         Assert.Equal(saved, await transactions.RegisterAsync(owner, request));
-        Assert.Single(await transactions.GetHistoryAsync(owner, From, To));
+        Assert.Single((await transactions.GetHistoryAsync(owner, new(From, To))).Items);
     }
 
     [PostgresFact]
@@ -160,7 +160,7 @@ public sealed class PostgresRepositoryTests : IAsyncLifetime
         var foreign = await transactions.CreateCategoryAsync(stranger, new("Чужая", TransactionType.Expense));
         var error = await Assert.ThrowsAsync<TransactionException>(() => transactions.RegisterAsync(owner, request with { CategoryId = foreign.Id }));
         Assert.Equal(TransactionErrorCodes.CategoryNotFound, error.Code);
-        Assert.Empty(await transactions.GetHistoryAsync(owner, From, To));
+        Assert.Empty((await transactions.GetHistoryAsync(owner, new(From, To))).Items);
     }
 
     [PostgresFact]
@@ -171,7 +171,7 @@ public sealed class PostgresRepositoryTests : IAsyncLifetime
         await transactions.RegisterAsync(owner, request with { RequestId = Guid.NewGuid(), OperationDate = To });
         Assert.Equal(new ExpenseSummaryResult(true, 12.50m, null),
             await transactions.GetTotalAsync(new(owner, request.CategoryId, From, To)));
-        Assert.Empty(await transactions.GetHistoryAsync(stranger, From, To));
+        Assert.Empty((await transactions.GetHistoryAsync(stranger, new(From, To))).Items);
     }
 
     [PostgresFact]

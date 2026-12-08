@@ -28,7 +28,7 @@ public sealed class FinanceController(IAccountService accounts, ITransactionServ
     [HttpPost("categories")]
     public Task<CategoryDto> CreateCategory(CreateCategoryRequest request, CancellationToken ct) => transactions.CreateCategoryAsync(UserId, request, ct);
     [HttpGet("transactions")]
-    public Task<IReadOnlyList<TransactionDto>> History(DateOnly from, DateOnly toExclusive, CancellationToken ct) => transactions.GetHistoryAsync(UserId, from, toExclusive, ct);
+    public Task<TransactionPageDto> History([FromQuery] TransactionHistoryRequest request, CancellationToken ct) => transactions.GetHistoryAsync(UserId, request, ct);
     [HttpPost("transactions")]
     public async Task<TransactionDto> Register(CreateTransactionRequest request, CancellationToken ct)
     {

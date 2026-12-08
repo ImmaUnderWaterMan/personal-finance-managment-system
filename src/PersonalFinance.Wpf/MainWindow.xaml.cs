@@ -29,6 +29,10 @@ public partial class MainWindow : Window
     private DateOnly? historyFrom;
     private DateOnly? historyToExclusive;
     private string page = "Обзор";
+    private TransactionPageDto? historyPage;
+    private int historyPageNumber = 1;
+    private const int HistoryPageSize = 25;
+    private CancellationTokenSource? searchDelay;
     private bool loading;
     private bool savingAccount;
 
@@ -50,6 +54,7 @@ public partial class MainWindow : Window
         ReportFromDate.SelectedDate = reportFrom.ToDateTime(TimeOnly.MinValue);
         ReportToDate.SelectedDate = reportToExclusive.AddDays(-1).ToDateTime(TimeOnly.MinValue);
         Loaded += async (_, _) => await Reload();
+        Closed += (_, _) => searchDelay?.Cancel();
     }
 
     internal static string Money(decimal amount) => amount.ToString("N2", CultureInfo.GetCultureInfo("ru-RU")) + " ₽";
@@ -57,6 +62,7 @@ public partial class MainWindow : Window
     private async Task Reload()
     {
         if (loading) return;
+        searchDelay?.Cancel();
         SetLoading(true);
         try
         {
@@ -69,10 +75,8 @@ public partial class MainWindow : Window
             var selectedReport = reportFrom == from && reportToExclusive == to
                 ? report
                 : await GetReport(reportFrom, reportToExclusive);
-            var history = await GetTransactionHistory(DateOnly.MinValue, to);
-            var selectedHistory = historyFrom is DateOnly selectedFrom && historyToExclusive is DateOnly selectedTo
-                ? await GetTransactionHistory(selectedFrom, selectedTo)
-                : Array.Empty<TransactionDto>();
+            var history = await GetTransactionHistory(null, null, 1, 5);
+            var selectedHistory = await GetTransactionHistory(historyFrom, historyToExclusive, historyPageNumber, HistoryPageSize);
             var budgets = await GetBudgets(today.Year, today.Month);
             var selectedBudgets = budgetYear == today.Year && budgetMonth == today.Month
                 ? budgets
@@ -84,9 +88,11 @@ public partial class MainWindow : Window
             currentMonthBudgets = budgets;
             selectedMonthBudgets = selectedBudgets;
             transactions.Clear();
-            transactions.AddRange(MapTransactions(history));
+            transactions.AddRange(MapTransactions(history.Items));
             periodTransactions.Clear();
-            periodTransactions.AddRange(MapTransactions(selectedHistory));
+            periodTransactions.AddRange(MapTransactions(selectedHistory.Items));
+            historyPage = selectedHistory;
+            historyPageNumber = selectedHistory.Page;
             AccountsList.ItemsSource = report.Accounts.Select(a => new
             {
                 a.AccountId,
@@ -114,6 +120,9 @@ public partial class MainWindow : Window
         ReportPeriodControls.IsEnabled = !value;
         BudgetPeriodControls.IsEnabled = !value;
         HistoryPeriodControls.IsEnabled = !value;
+        SearchBox.IsEnabled = !value;
+        foreach (var button in new[] { OverviewNav, AccountsNav, TransactionsNav, BudgetsNav, ReportsNav }) button.IsEnabled = !value;
+        UpdateHistoryPager();
     }
 
     private Task<FinanceReportDto> GetReport(DateOnly from, DateOnly toExclusive) =>
@@ -199,10 +208,13 @@ public partial class MainWindow : Window
         }).ToArray();
     }
 
-    private void Navigate(object sender, RoutedEventArgs e)
+    private async void Navigate(object sender, RoutedEventArgs e)
     {
+        if (loading || savingAccount) return;
         page = (string)((Button)sender).Tag;
         UpdatePage();
+        if (page is "Обзор" or "Операции")
+            await RefreshOperations(1, historyFrom, historyToExclusive, page == "Обзор");
     }
 
     private void UpdatePage()
@@ -238,7 +250,7 @@ public partial class MainWindow : Window
                 ? $"{from:dd.MM.yyyy} — {to.AddDays(-1):dd.MM.yyyy}"
                 : "Вся история";
         }
-        FilterTransactions();
+        ShowTransactions();
         foreach (var button in new[] { OverviewNav, AccountsNav, TransactionsNav, BudgetsNav, ReportsNav })
         {
             button.Background = button.Tag.ToString() == page ? new SolidColorBrush(Color.FromRgb(128, 94, 255)) : Brushes.Transparent;
@@ -246,22 +258,95 @@ public partial class MainWindow : Window
         }
     }
 
-    private void SearchChanged(object sender, TextChangedEventArgs e)
+    private async void SearchChanged(object sender, TextChangedEventArgs e)
     {
-        if (OperationsGrid is not null && EmptyLabel is not null) FilterTransactions();
+        if (OperationsGrid is null || loading) return;
+        searchDelay?.Cancel();
+        var delay = new CancellationTokenSource();
+        searchDelay = delay;
+        try
+        {
+            await Task.Delay(300, delay.Token);
+            await RefreshOperations(1, historyFrom, historyToExclusive, page != "Операции");
+        }
+        catch (OperationCanceledException) when (delay.IsCancellationRequested) { }
+        finally
+        {
+            if (ReferenceEquals(searchDelay, delay)) searchDelay = null;
+            delay.Dispose();
+        }
     }
 
-    private void FilterTransactions()
+    private void ShowTransactions()
     {
-        var source = page == "Операции" && historyFrom.HasValue ? periodTransactions : transactions;
-        var filtered = source.Where(t => $"{t.Description} {t.Category} {t.Account}".Contains(SearchBox.Text.Trim(), StringComparison.CurrentCultureIgnoreCase)).OrderByDescending(t => t.Date).ToArray();
-        OperationsGrid.ItemsSource = filtered;
-        EmptyLabel.Visibility = filtered.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
+        var source = page == "Операции" ? periodTransactions : transactions;
+        OperationsGrid.ItemsSource = source.ToArray();
+        EmptyLabel.Visibility = source.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        HistoryPager.Visibility = page == "Операции" ? Visibility.Visible : Visibility.Collapsed;
+        UpdateHistoryPager();
     }
 
-    private Task<TransactionDto[]> GetTransactionHistory(DateOnly from, DateOnly toExclusive) =>
-        api.GetAsync<TransactionDto[]>(FormattableString.Invariant(
-            $"transactions?from={from:yyyy-MM-dd}&toExclusive={toExclusive:yyyy-MM-dd}"));
+    private void UpdateHistoryPager()
+    {
+        HistoryPageLabel.Text = historyPage is null || historyPage.TotalCount == 0
+            ? "Операций: 0"
+            : $"Страница {historyPage.Page} из {historyPage.TotalPages} · Операций: {historyPage.TotalCount}";
+        PreviousHistoryPageButton.IsEnabled = !loading && historyPage is { Page: > 1 };
+        NextHistoryPageButton.IsEnabled = !loading && historyPage is not null && historyPage.Page < historyPage.TotalPages;
+    }
+
+    private async void PreviousHistoryPage(object sender, RoutedEventArgs e) =>
+        await RefreshOperations(historyPageNumber - 1, historyFrom, historyToExclusive);
+
+    private async void NextHistoryPage(object sender, RoutedEventArgs e) =>
+        await RefreshOperations(historyPageNumber + 1, historyFrom, historyToExclusive);
+
+    private async Task<TransactionPageDto> GetTransactionHistory(
+        DateOnly? from, DateOnly? toExclusive, int pageNumber, int pageSize)
+    {
+        var query = "transactions?pageSize=" + pageSize.ToString(CultureInfo.InvariantCulture) +
+            "&search=" + Uri.EscapeDataString(SearchBox.Text.Trim());
+        if (from is DateOnly start) query += FormattableString.Invariant($"&from={start:yyyy-MM-dd}");
+        if (toExclusive is DateOnly end) query += FormattableString.Invariant($"&toExclusive={end:yyyy-MM-dd}");
+        var result = await api.GetAsync<TransactionPageDto>(query + "&page=" + pageNumber.ToString(CultureInfo.InvariantCulture));
+        var lastPage = Math.Max(1, result.TotalPages);
+        if (pageNumber > lastPage)
+            result = await api.GetAsync<TransactionPageDto>(query + "&page=" + lastPage.ToString(CultureInfo.InvariantCulture));
+        return result;
+    }
+
+    private async Task<bool> RefreshOperations(int pageNumber, DateOnly? from, DateOnly? toExclusive, bool recent = false)
+    {
+        if (loading || savingAccount || pageNumber < 1) return false;
+        SetLoading(true);
+        HistoryPeriodError.Visibility = Visibility.Collapsed;
+        try
+        {
+            var result = await GetTransactionHistory(recent ? null : from, recent ? null : toExclusive,
+                recent ? 1 : pageNumber, recent ? 5 : HistoryPageSize);
+            var target = recent ? transactions : periodTransactions;
+            target.Clear();
+            target.AddRange(MapTransactions(result.Items));
+            if (!recent)
+            {
+                historyPage = result;
+                historyPageNumber = result.Page;
+                historyFrom = from;
+                historyToExclusive = toExclusive;
+            }
+            UpdatePage();
+            return true;
+        }
+        catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException or InvalidOperationException)
+        {
+            var message = exception is HttpRequestException ? "Сервер недоступен. Проверьте запуск PersonalFinance.Api."
+                : exception is TaskCanceledException ? "Сервер не ответил вовремя. Попробуйте ещё раз." : exception.Message;
+            if (recent) MessageBox.Show(this, message, "Не удалось загрузить операции", MessageBoxButton.OK, MessageBoxImage.Warning);
+            else ShowHistoryError(message);
+            return false;
+        }
+        finally { SetLoading(false); }
+    }
 
     private IEnumerable<FinanceTransaction> MapTransactions(IEnumerable<TransactionDto> source) =>
         source.Select(t => new FinanceTransaction(t.OperationDate.ToDateTime(TimeOnly.MinValue),
@@ -292,41 +377,16 @@ public partial class MainWindow : Window
             return;
         }
 
-        var toExclusive = through.AddDays(1);
-        SetLoading(true);
-        try
-        {
-            var history = await GetTransactionHistory(from, toExclusive);
-            periodTransactions.Clear();
-            periodTransactions.AddRange(MapTransactions(history));
-            historyFrom = from;
-            historyToExclusive = toExclusive;
-            if (page == "Операции") UpdatePage();
-        }
-        catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException or InvalidOperationException)
-        {
-            ShowHistoryError(exception is HttpRequestException
-                ? "Сервер недоступен. Проверьте запуск PersonalFinance.Api."
-                : exception is TaskCanceledException
-                    ? "Сервер не ответил вовремя. Попробуйте ещё раз."
-                    : exception.Message);
-        }
-        finally
-        {
-            SetLoading(false);
-        }
+        await RefreshOperations(1, from, through.AddDays(1));
     }
 
-    private void ResetHistoryPeriod(object sender, RoutedEventArgs e)
+    private async void ResetHistoryPeriod(object sender, RoutedEventArgs e)
     {
-        if (loading || savingAccount) return;
-        historyFrom = null;
-        historyToExclusive = null;
-        periodTransactions.Clear();
-        HistoryFromDate.SelectedDate = null;
-        HistoryToDate.SelectedDate = null;
-        HistoryPeriodError.Visibility = Visibility.Collapsed;
-        if (page == "Операции") UpdatePage();
+        if (await RefreshOperations(1, null, null))
+        {
+            HistoryFromDate.SelectedDate = null;
+            HistoryToDate.SelectedDate = null;
+        }
     }
 
     private void ShowHistoryError(string message)

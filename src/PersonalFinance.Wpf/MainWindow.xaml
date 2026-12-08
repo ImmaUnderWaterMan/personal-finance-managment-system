@@ -2,6 +2,7 @@
     x:Class="PersonalFinance.Wpf.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:transactions="clr-namespace:PersonalFinance.Contracts.Transactions;assembly=PersonalFinance.Contracts"
     xmlns:local="clr-namespace:PersonalFinance.Wpf"
     Title="Personal Finance"
     Width="1320"
@@ -440,6 +441,7 @@
                                         VerticalAlignment="Center" />
                                     <TextBox
                                         x:Name="SearchBox"
+                                        MaxLength="{x:Static transactions:TransactionHistoryRequest.MaxSearchLength}"
                                         Width="230"
                                         HorizontalAlignment="Right"
                                         ToolTip="Поиск по описанию, категории или счёту"
@@ -507,6 +509,7 @@
                                 </StackPanel>
                                 <DataGrid
                                     x:Name="OperationsGrid"
+                                    CanUserSortColumns="False"
                                     MaxHeight="360"
                                     MinHeight="120"
                                     AutomationProperties.Name="Список операций">
@@ -533,6 +536,14 @@
                                             Width="120" />
                                     </DataGrid.Columns>
                                 </DataGrid>
+                                <WrapPanel x:Name="HistoryPager" Margin="0,14,0,0" Visibility="Collapsed">
+                                    <Button x:Name="PreviousHistoryPageButton" Content="Назад" Click="PreviousHistoryPage"
+                                            MinWidth="90" Margin="0,0,10,0" AutomationProperties.Name="Предыдущая страница операций" />
+                                    <TextBlock x:Name="HistoryPageLabel" VerticalAlignment="Center" Margin="0,0,10,0"
+                                               Foreground="{StaticResource Muted}" AutomationProperties.Name="Страница истории операций" />
+                                    <Button x:Name="NextHistoryPageButton" Content="Далее" Click="NextHistoryPage"
+                                            MinWidth="90" AutomationProperties.Name="Следующая страница операций" />
+                                </WrapPanel>
                                 <TextBlock
                                     x:Name="EmptyLabel"
                                     Text="Операции не найдены. Измените период или поисковый запрос."

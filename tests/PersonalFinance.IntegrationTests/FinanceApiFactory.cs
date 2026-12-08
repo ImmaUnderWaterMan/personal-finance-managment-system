@@ -40,7 +40,7 @@ internal sealed class FinanceApiFactory(Action<IServiceCollection>? configureSer
             services.RemoveAll<ITransactionRepository>();
             services.RemoveAll<IBudgetRepository>();
             services.AddSingleton<IAccountRepository, InMemoryAccountRepository>();
-            services.AddSingleton<ITransactionRepository, InMemoryTransactionRepository>();
+            services.AddSingleton<ITransactionRepository>(sp => new InMemoryTransactionRepository(new AccountService(sp.GetRequiredService<IAccountRepository>())));
             services.AddSingleton<IBudgetRepository, InMemoryBudgetRepository>();
             services.AddAuthentication(options =>
             {

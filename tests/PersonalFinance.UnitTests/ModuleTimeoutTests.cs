@@ -31,7 +31,7 @@ public sealed class ModuleTimeoutTests
         Assert.True(pending.Token.IsCancellationRequested);
         Assert.Equal(1, pending.Calls);
         pending.Complete(new(true, null));
-        Assert.Empty(await service.GetHistoryAsync(user, From, To));
+        Assert.Empty((await service.GetHistoryAsync(user, new(From, To))).Items);
     }
 
     [Theory]
@@ -52,7 +52,7 @@ public sealed class ModuleTimeoutTests
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => operation.WaitAsync(TestTimeout));
         Assert.Equal(cancelCaller, pending.Token.IsCancellationRequested);
         Assert.Equal(1, pending.Calls);
-        Assert.Empty(await service.GetHistoryAsync(user, From, To));
+        Assert.Empty((await service.GetHistoryAsync(user, new(From, To))).Items);
     }
 
     [Theory]

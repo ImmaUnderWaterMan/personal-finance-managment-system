@@ -1,6 +1,9 @@
+using PersonalFinance.Contracts.Accounts;
+using PersonalFinance.Contracts.Transactions;
+
 namespace PersonalFinance.TransactionModule;
 
-public sealed class InMemoryTransactionRepository : ITransactionRepository
+public sealed class InMemoryTransactionRepository(IAccountService? accounts = null) : ITransactionRepository
 {
     private readonly Dictionary<Guid, Category> categories = [];
     private readonly Dictionary<(Guid UserId, Guid RequestId), FinancialTransaction> transactions = [];
@@ -65,21 +68,54 @@ public sealed class InMemoryTransactionRepository : ITransactionRepository
         }
     }
 
-    public Task<IReadOnlyList<FinancialTransaction>> GetHistoryAsync(
-        Guid userId,
-        DateOnly from,
-        DateOnly toExclusive,
-        CancellationToken cancellationToken = default)
+    public async Task<TransactionHistoryPage> GetHistoryAsync(
+        Guid userId, TransactionHistoryRequest request, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var search = request.Search ?? "";
+        var accountNames = accounts is not null && search.Length > 0
+            ? (await accounts.GetAllAsync(userId, cancellationToken)).ToDictionary(a => a.Id, a => a.Name)
+            : new Dictionary<Guid, string>();
+        lock (syncRoot)
+        {
+            var matches = transactions.Values.Where(t => t.UserId == userId &&
+                (!request.From.HasValue || t.Request.OperationDate >= request.From.Value) &&
+                (!request.ToExclusive.HasValue || t.Request.OperationDate < request.ToExclusive.Value) &&
+                (search.Length == 0 || (t.Request.Comment ?? "").Contains(search, StringComparison.OrdinalIgnoreCase) ||
+                    categories[t.Request.CategoryId].Name.Contains(search, StringComparison.OrdinalIgnoreCase) ||
+                    accountNames.GetValueOrDefault(t.Request.AccountId, "").Contains(search, StringComparison.OrdinalIgnoreCase)));
+            var total = matches.Count();
+            var items = matches.OrderByDescending(t => t.Request.OperationDate).ThenBy(t => t.Id)
+                .Skip((request.Page - 1) * request.PageSize).Take(request.PageSize).ToArray();
+            return new(items, total);
+        }
+    }
+
+    public Task<TransactionReportDataDto> GetReportDataAsync(
+        Guid userId, DateOnly from, DateOnly toExclusive, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
         lock (syncRoot)
         {
-            return Task.FromResult<IReadOnlyList<FinancialTransaction>>(transactions.Values
-                .Where(transaction => transaction.UserId == userId &&
-                    transaction.Request.OperationDate >= from && transaction.Request.OperationDate < toExclusive)
-                .OrderByDescending(transaction => transaction.Request.OperationDate)
-                .ThenBy(transaction => transaction.Id)
-                .ToArray());
+            var history = transactions.Values.Where(t => t.UserId == userId && t.Request.OperationDate < toExclusive);
+            var byAccount = history.GroupBy(t => t.Request.AccountId).Select(g => new AccountActivityDto(g.Key,
+                g.Where(t => t.Request.OperationDate < from).Sum(t => t.Request.Type == TransactionType.Income ? t.Request.Amount : -t.Request.Amount),
+                g.Where(t => t.Request.OperationDate >= from && t.Request.Type == TransactionType.Income).Sum(t => t.Request.Amount),
+                g.Where(t => t.Request.OperationDate >= from && t.Request.Type == TransactionType.Expense).Sum(t => t.Request.Amount))).ToArray();
+            var byCategory = history.Where(t => t.Request.OperationDate >= from && t.Request.Type == TransactionType.Expense)
+                .GroupBy(t => t.Request.CategoryId).Select(g => new CategoryTotalDto(g.Key, g.Sum(t => t.Request.Amount))).ToArray();
+            return Task.FromResult(new TransactionReportDataDto(byAccount, byCategory));
+        }
+    }
+
+    public Task<decimal> GetExpenseTotalAsync(ExpenseSummaryRequest request, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        lock (syncRoot)
+        {
+            return Task.FromResult(transactions.Values.Where(t => t.UserId == request.UserId &&
+                t.Request.CategoryId == request.CategoryId && t.Request.Type == TransactionType.Expense &&
+                t.Request.OperationDate >= request.From && t.Request.OperationDate < request.ToExclusive).Sum(t => t.Request.Amount));
         }
     }
 }

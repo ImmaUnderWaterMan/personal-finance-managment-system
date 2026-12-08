@@ -6,7 +6,7 @@
 |---|---|
 | Auth | `AuthRequest`, `RegisterRequest`, `UserDto` |
 | Accounts | `AccountDto`, `CreateAccountRequest`, `RenameAccountRequest`, `AccountCheckRequest`, `ValidationResult` |
-| Transactions | `CategoryDto`, `CreateCategoryRequest`, `CreateTransactionRequest`, `TransactionDto`, `ExpenseSummaryRequest`, `ExpenseSummaryResult` |
+| Transactions | `CategoryDto`, `CreateCategoryRequest`, `CreateTransactionRequest`, `TransactionDto`, `TransactionHistoryRequest`, `TransactionPageDto`, `AccountActivityDto`, `CategoryTotalDto`, `TransactionReportDataDto`, `ExpenseSummaryRequest`, `ExpenseSummaryResult` |
 | Budgets | `SetBudgetRequest`, `BudgetDto`, `BudgetSummaryDto` |
 | Reports | `ReportRequest`, `CategoryExpenseDto`, `AccountBalanceDto`, `FinanceReportDto`, `BudgetReportDto` |
 
@@ -30,3 +30,5 @@ public record CreateTransactionRequest(
 `UserDto` не содержит пароль или его хеш. EF-сущности не передаются клиенту.
 
 Общие проверки DTO при выполнении операций находятся в `PersonalFinance.Contracts.Validation.FinanceValidation`; правила приведены в [validation.md](validation.md). Новые операции ограничены текущим московским днём.
+
+`TransactionPageDto` содержит `Items`, `Page`, `PageSize`, `TotalCount` и вычисляемый `TotalPages`. `TransactionReportDataDto` передаёт агрегаты по счетам и категориям; это внутренний контракт модулей, а не неограниченный список операций. См. [history-pagination.md](history-pagination.md).

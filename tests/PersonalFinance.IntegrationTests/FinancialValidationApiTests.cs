@@ -160,8 +160,8 @@ public sealed class FinancialValidationApiTests : IAsyncLifetime
     private CreateTransactionRequest Request() =>
         new(Guid.NewGuid(), accountId, categoryId, TransactionType.Expense, 100, FinanceApiFactory.Today, null);
 
-    private async Task<TransactionDto[]> History() =>
-        (await client.GetFromJsonAsync<TransactionDto[]>("/api/v1/transactions?from=1900-01-01&toExclusive=2027-01-01", json))!;
+    private async Task<IReadOnlyList<TransactionDto>> History() =>
+        (await client.GetFromJsonAsync<TransactionPageDto>("/api/v1/transactions?from=1900-01-01&toExclusive=2027-01-01", json))!.Items;
 
     private static async Task AssertProblem(HttpResponseMessage response, string code)
     {

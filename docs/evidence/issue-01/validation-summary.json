@@ -1,0 +1,22 @@
+{
+  "integration": {
+    "total": 173,
+    "passed": 173,
+    "failed": 0
+  },
+  "date": "2026-12-08T12:47:06.4696553+03:00",
+  "branch": "refactor/report-module",
+  "format": "passed",
+  "uncommittedChanges": true,
+  "unit": {
+    "total": 79,
+    "passed": 79,
+    "failed": 0
+  },
+  "baselineCommit": "2eb94318f1eff5a788251cf7bf6de1ade9a1dcce",
+  "targetFramework": ".NET 10",
+  "build": "passed",
+  "sourceManifest": "validation-sources.json",
+  "postgres": true,
+  "sdk": "11.0.100-rc.3.26522.148"
+}

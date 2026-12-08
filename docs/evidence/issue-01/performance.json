@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-08T12:47:06.4696553+03:00",
+  "baselineCommit": "2eb94318f1eff5a788251cf7bf6de1ade9a1dcce",
+  "branch": "refactor/report-module",
+  "uncommittedChanges": true,
+  "database": "PostgreSQL",
+  "operationsPerFixture": 10000,
+  "isolation": "transaction rollback",
+  "sourceManifest": "validation-sources.json",
+  "checks": [
+    {
+      "test": "PersonalFinance.IntegrationTests.PostgresReadPerformanceTests.Report_aggregates_10000_operations_in_SQL_without_materializing_transactions",
+      "outcome": "Passed"
+    },
+    {
+      "test": "PersonalFinance.IntegrationTests.PostgresReadPerformanceTests.Search_and_period_filter_the_database_before_count_and_page",
+      "outcome": "Passed"
+    },
+    {
+      "test": "PersonalFinance.IntegrationTests.PostgresReadPerformanceTests.Expense_total_uses_SQL_sum_and_excludes_other_periods_and_users",
+      "outcome": "Passed"
+    },
+    {
+      "test": "PersonalFinance.IntegrationTests.PostgresReadPerformanceTests.History_pages_are_bounded_stable_and_isolated_for_10000_operations",
+      "outcome": "Passed"
+    }
+  ],
+  "measurements": [
+    {
+      "operations": 10000,
+      "scenario": "report",
+      "transactionEntitiesMaterialized": 0,
+      "databaseAggregateQueries": 2,
+      "elapsedMilliseconds": 37.0474
+    },
+    {
+      "operations": 10000,
+      "scenario": "history",
+      "pageSize": 25,
+      "returnedItems": 25,
+      "transactionEntitiesMaterialized": 25,
+      "elapsedMilliseconds": 37.1671
+    }
+  ],
+  "timingScope": "one local run, not a latency guarantee"
+}

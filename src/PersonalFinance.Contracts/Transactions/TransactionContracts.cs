@@ -44,6 +44,8 @@ public static class TransactionErrorCodes
     public const string InvalidRequestId = "INVALID_REQUEST_ID";
     public const string InvalidComment = "INVALID_COMMENT";
     public const string InvalidPeriod = "INVALID_PERIOD";
+    public const string InvalidPage = "INVALID_HISTORY_PAGE";
+    public const string InvalidSearch = "INVALID_HISTORY_SEARCH";
     public const string RequestConflict = "REQUEST_CONFLICT";
     public const string ExpenseQueryTimeout = "EXPENSE_QUERY_TIMEOUT";
 }
@@ -63,5 +65,6 @@ public interface ITransactionService : IExpenseQueryService
     Task<CategoryDto> CreateCategoryAsync(Guid userId, CreateCategoryRequest request, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<CategoryDto>> GetCategoriesAsync(Guid userId, CancellationToken cancellationToken = default);
     Task<TransactionDto> RegisterAsync(Guid userId, CreateTransactionRequest request, CancellationToken cancellationToken = default);
-    Task<IReadOnlyList<TransactionDto>> GetHistoryAsync(Guid userId, DateOnly from, DateOnly toExclusive, CancellationToken cancellationToken = default);
+    Task<TransactionPageDto> GetHistoryAsync(Guid userId, TransactionHistoryRequest request, CancellationToken cancellationToken = default);
+    Task<TransactionReportDataDto> GetReportDataAsync(Guid userId, DateOnly from, DateOnly toExclusive, CancellationToken cancellationToken = default);
 }

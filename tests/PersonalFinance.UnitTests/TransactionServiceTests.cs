@@ -21,7 +21,7 @@ public class TransactionServiceTests
             (decimal)amount, new(2026, 11, 1), null);
         var exception = await Assert.ThrowsAsync<TransactionException>(() => service.RegisterAsync(owner, request));
         Assert.Equal(TransactionErrorCodes.InvalidAmount, exception.Code);
-        Assert.Empty(await service.GetHistoryAsync(owner, new(2026, 11, 1), new(2026, 12, 1)));
+        Assert.Empty((await service.GetHistoryAsync(owner, new(new(2026, 11, 1), new(2026, 12, 1)))).Items);
     }
 
     [Fact]
@@ -99,7 +99,7 @@ public class TransactionServiceTests
         await service.RegisterAsync(owner, request);
         var exception = await Assert.ThrowsAsync<TransactionException>(() => service.RegisterAsync(owner, request with { Amount = 200 }));
         Assert.Equal(TransactionErrorCodes.RequestConflict, exception.Code);
-        Assert.Single(await service.GetHistoryAsync(owner, new(2026, 11, 1), new(2026, 12, 1)));
+        Assert.Single((await service.GetHistoryAsync(owner, new(new(2026, 11, 1), new(2026, 12, 1)))).Items);
     }
 
     [Fact]
@@ -114,7 +114,7 @@ public class TransactionServiceTests
         var second = concurrentService.RegisterAsync(owner, request);
         var results = await Task.WhenAll(first, second).WaitAsync(TimeSpan.FromSeconds(5));
         Assert.Equal(results[0], results[1]);
-        Assert.Single(await concurrentService.GetHistoryAsync(owner, new(2026, 11, 1), new(2026, 12, 1)));
+        Assert.Single((await concurrentService.GetHistoryAsync(owner, new(new(2026, 11, 1), new(2026, 12, 1)))).Items);
     }
 
     private sealed class AvailableAccount : IAccountValidationService

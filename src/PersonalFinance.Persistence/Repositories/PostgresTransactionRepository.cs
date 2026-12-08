@@ -57,13 +57,43 @@ public sealed class PostgresTransactionRepository(FinanceDbContext context) : IT
         return saved;
     }
 
-    public async Task<IReadOnlyList<FinancialTransaction>> GetHistoryAsync(Guid userId, DateOnly from, DateOnly toExclusive, CancellationToken cancellationToken = default)
+    public async Task<TransactionHistoryPage> GetHistoryAsync(
+        Guid userId, TransactionHistoryRequest request, CancellationToken cancellationToken = default)
     {
-        var entities = await context.Transactions.AsNoTracking()
-            .Where(t => t.UserId == userId && t.OperationDate >= from && t.OperationDate < toExclusive)
-            .OrderByDescending(t => t.OperationDate).ThenBy(t => t.Id).ToArrayAsync(cancellationToken);
-        return entities.Select(ToDomain).ToArray();
+        var query = context.Transactions.AsNoTracking().Where(t => t.UserId == userId);
+        if (request.From is DateOnly from) query = query.Where(t => t.OperationDate >= from);
+        if (request.ToExclusive is DateOnly to) query = query.Where(t => t.OperationDate < to);
+        if (!string.IsNullOrEmpty(request.Search))
+        {
+            var escaped = request.Search.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_");
+            var pattern = "%" + escaped + "%";
+            query = query.Where(t => EF.Functions.ILike(t.Comment ?? "", pattern, "\\") ||
+                EF.Functions.ILike(t.Category.Name, pattern, "\\") || EF.Functions.ILike(t.Account.Name, pattern, "\\"));
+        }
+        var total = await query.CountAsync(cancellationToken);
+        var entities = await query.OrderByDescending(t => t.OperationDate).ThenBy(t => t.Id)
+            .Skip((request.Page - 1) * request.PageSize).Take(request.PageSize).ToArrayAsync(cancellationToken);
+        return new(entities.Select(ToDomain).ToArray(), total);
     }
+
+    public async Task<TransactionReportDataDto> GetReportDataAsync(
+        Guid userId, DateOnly from, DateOnly toExclusive, CancellationToken cancellationToken = default)
+    {
+        var history = context.Transactions.AsNoTracking().Where(t => t.UserId == userId && t.OperationDate < toExclusive);
+        var byAccount = await history.GroupBy(t => t.AccountId).Select(g => new AccountActivityDto(g.Key,
+            g.Sum(t => t.OperationDate < from ? (t.Type == 0 ? t.Amount : -t.Amount) : 0m),
+            g.Sum(t => t.OperationDate >= from && t.Type == 0 ? t.Amount : 0m),
+            g.Sum(t => t.OperationDate >= from && t.Type == 1 ? t.Amount : 0m))).ToArrayAsync(cancellationToken);
+        var byCategory = await history.Where(t => t.OperationDate >= from && t.Type == 1)
+            .GroupBy(t => t.CategoryId).Select(g => new CategoryTotalDto(g.Key, g.Sum(t => t.Amount)))
+            .ToArrayAsync(cancellationToken);
+        return new(byAccount, byCategory);
+    }
+
+    public Task<decimal> GetExpenseTotalAsync(ExpenseSummaryRequest request, CancellationToken cancellationToken = default) =>
+        context.Transactions.Where(t => t.UserId == request.UserId && t.CategoryId == request.CategoryId && t.Type == 1 &&
+            t.OperationDate >= request.From && t.OperationDate < request.ToExclusive)
+            .SumAsync(t => t.Amount, cancellationToken);
 
     private static FinancialTransaction ToDomain(Entities.Transaction entity) => new(entity.Id, entity.UserId,
         new(entity.RequestId, entity.AccountId, entity.CategoryId, (TransactionType)entity.Type, entity.Amount, entity.OperationDate, entity.Comment));

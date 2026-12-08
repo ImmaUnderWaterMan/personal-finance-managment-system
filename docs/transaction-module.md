@@ -25,3 +25,9 @@
 Проверки: `TransactionServiceTests`, `TransactionApiTests`, `AccountTransactionTests`, `BudgetTransactionTests`, `PostgresRepositoryTests`. Запуск — в [testing.md](testing.md).
 
 Общие денежные ограничения, названия, комментарии и правила даты WPF/API описаны в [validation.md](validation.md). Даты проверяются сервером через `TimeProvider`; ошибка новой операции — `INVALID_OPERATION_DATE`, HTTP 400.
+
+## История и агрегаты
+
+`GetHistoryAsync` принимает `TransactionHistoryRequest` и возвращает `TransactionPageDto`, максимум 100 записей. Поиск по комментарию, категории и счёту и фильтры дат выполняются до выделения страницы. `GetReportDataAsync` возвращает сгруппированные суммы, а `GetTotalAsync` использует SQL `SUM` для одной категории. Полная история для отчётов и бюджетного расхода не загружается.
+
+WPF отображает страницы по 25 операций, обзор — пять последних. Контракт и ограничения: [history-pagination.md](history-pagination.md).

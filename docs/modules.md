@@ -3,7 +3,7 @@
 | Модуль | Ответственность | Публичный контракт |
 |---|---|---|
 | AccountModule | Счета, принадлежность пользователю, архивирование | `IAccountService`, `IAccountValidationService` |
-| TransactionModule | Категории, операции, история, сумма расходов | `ITransactionService`, `IExpenseQueryService` |
+| TransactionModule | Категории, операции, страницы истории, агрегаты и сумма расходов | `ITransactionService`, `IExpenseQueryService` |
 | BudgetModule | Месячные лимиты и их выполнение | `IBudgetService` |
 | ReportModule | Сводный отчёт и список месячных бюджетов | `IReportService` |
 

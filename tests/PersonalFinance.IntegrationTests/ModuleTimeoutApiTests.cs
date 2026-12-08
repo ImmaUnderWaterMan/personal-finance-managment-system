@@ -41,7 +41,7 @@ public sealed class ModuleTimeoutApiTests
         Assert.True(validation.Token.IsCancellationRequested);
         Assert.Equal(1, validation.Calls);
         validation.Complete();
-        Assert.Empty(await transactions.GetHistoryAsync(user, From, From.AddMonths(1)));
+        Assert.Empty((await transactions.GetHistoryAsync(user, new(From, From.AddMonths(1)))).Items);
     }
 
     [Theory]

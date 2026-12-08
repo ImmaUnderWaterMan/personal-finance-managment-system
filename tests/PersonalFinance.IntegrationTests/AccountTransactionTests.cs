@@ -34,7 +34,7 @@ public class AccountTransactionTests
         Assert.Equal(request.Amount, result.Amount);
         Assert.Equal(request.AccountId, result.AccountId);
         Assert.Equal(request.Comment, result.Comment);
-        Assert.Equal(result, Assert.Single(await transactions.GetHistoryAsync(owner, From, To)));
+        Assert.Equal(result, Assert.Single((await transactions.GetHistoryAsync(owner, new(From, To))).Items));
         Assert.Equal(new ExpenseSummaryResult(true, request.Amount, null),
             await transactions.GetTotalAsync(new(owner, request.CategoryId, From, To)));
     }
@@ -46,7 +46,7 @@ public class AccountTransactionTests
         await accounts.ArchiveAsync(owner, request.AccountId);
         var exception = await Assert.ThrowsAsync<TransactionException>(() => transactions.RegisterAsync(owner, request));
         Assert.Equal(AccountErrorCodes.Archived, exception.Code);
-        Assert.Empty(await transactions.GetHistoryAsync(owner, From, To));
+        Assert.Empty((await transactions.GetHistoryAsync(owner, new(From, To))).Items);
     }
 
     [Fact]
@@ -57,7 +57,7 @@ public class AccountTransactionTests
         var category = await transactions.CreateCategoryAsync(stranger, new("Своя", TransactionType.Expense));
         var exception = await Assert.ThrowsAsync<TransactionException>(() => transactions.RegisterAsync(stranger, request with { CategoryId = category.Id }));
         Assert.Equal(AccountErrorCodes.NotFound, exception.Code);
-        Assert.Empty(await transactions.GetHistoryAsync(stranger, From, To));
+        Assert.Empty((await transactions.GetHistoryAsync(stranger, new(From, To))).Items);
     }
 
     [Fact]
@@ -67,7 +67,7 @@ public class AccountTransactionTests
         var foreignCategory = await transactions.CreateCategoryAsync(Guid.NewGuid(), new("Чужая", TransactionType.Expense));
         var exception = await Assert.ThrowsAsync<TransactionException>(() => transactions.RegisterAsync(owner, request with { CategoryId = foreignCategory.Id }));
         Assert.Equal(TransactionErrorCodes.CategoryNotFound, exception.Code);
-        Assert.Empty(await transactions.GetHistoryAsync(owner, From, To));
+        Assert.Empty((await transactions.GetHistoryAsync(owner, new(From, To))).Items);
     }
 
     [Fact]
@@ -85,7 +85,7 @@ public class AccountTransactionTests
         var original = await transactions.RegisterAsync(owner, request);
         await accounts.ArchiveAsync(owner, request.AccountId);
         Assert.Equal(original, await transactions.RegisterAsync(owner, request));
-        Assert.Single(await transactions.GetHistoryAsync(owner, From, To));
+        Assert.Single((await transactions.GetHistoryAsync(owner, new(From, To))).Items);
     }
 
     [Fact]
@@ -100,7 +100,7 @@ public class AccountTransactionTests
         await transactions.RegisterAsync(owner, request with { RequestId = Guid.NewGuid(), CategoryId = income.Id, Type = TransactionType.Income });
         var result = await transactions.GetTotalAsync(new(owner, request.CategoryId, From, To));
         Assert.Equal(request.Amount, result.Total);
-        Assert.Equal(3, (await transactions.GetHistoryAsync(owner, From, To)).Count);
+        Assert.Equal(3, ((await transactions.GetHistoryAsync(owner, new(From, To))).Items).Count);
     }
 
     [Fact]
@@ -112,8 +112,8 @@ public class AccountTransactionTests
         var firstResult = await transactions.RegisterAsync(owner, first);
         var secondResult = await transactions.RegisterAsync(stranger, second);
         Assert.NotEqual(firstResult.Id, secondResult.Id);
-        Assert.Equal(firstResult, Assert.Single(await transactions.GetHistoryAsync(owner, From, To)));
-        Assert.Equal(secondResult, Assert.Single(await transactions.GetHistoryAsync(stranger, From, To)));
+        Assert.Equal(firstResult, Assert.Single((await transactions.GetHistoryAsync(owner, new(From, To))).Items));
+        Assert.Equal(secondResult, Assert.Single((await transactions.GetHistoryAsync(stranger, new(From, To))).Items));
         Assert.Equal(TransactionErrorCodes.CategoryNotFound,
             (await transactions.GetTotalAsync(new(stranger, first.CategoryId, From, To))).ErrorCode);
     }

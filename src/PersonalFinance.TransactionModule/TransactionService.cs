@@ -93,21 +93,34 @@ public sealed class TransactionService(
         return ResolveReplay(saved, request);
     }
 
-    public async Task<IReadOnlyList<TransactionDto>> GetHistoryAsync(
+    public async Task<TransactionPageDto> GetHistoryAsync(
         Guid userId,
-        DateOnly from,
-        DateOnly toExclusive,
+        TransactionHistoryRequest request,
         CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
         EnsureUser(userId);
-        if (from >= toExclusive)
-        {
+        ArgumentNullException.ThrowIfNull(request);
+        if (request.From.HasValue && request.ToExclusive.HasValue && request.From >= request.ToExclusive)
             throw Error(TransactionErrorCodes.InvalidPeriod, "Начало периода должно быть раньше конца.");
-        }
+        if (request.Page < 1 || request.PageSize < 1 || request.PageSize > TransactionHistoryRequest.MaxPageSize ||
+            (long)(request.Page - 1) * request.PageSize > int.MaxValue)
+            throw Error(TransactionErrorCodes.InvalidPage, "Укажите страницу от 1 и размер страницы от 1 до 100.");
+        var search = request.Search?.Trim();
+        if (search?.Length > TransactionHistoryRequest.MaxSearchLength)
+            throw Error(TransactionErrorCodes.InvalidSearch, "Поисковый запрос должен содержать не более 150 символов.");
+        var history = await repository.GetHistoryAsync(userId, request with { Search = search }, cancellationToken);
+        return new(history.Items.Select(ToDto).ToArray(), request.Page, request.PageSize, history.TotalCount);
+    }
 
-        var history = await repository.GetHistoryAsync(userId, from, toExclusive, cancellationToken);
-        return history.Select(ToDto).ToArray();
+    public Task<TransactionReportDataDto> GetReportDataAsync(
+        Guid userId, DateOnly from, DateOnly toExclusive, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        EnsureUser(userId);
+        if (from >= toExclusive)
+            throw Error(TransactionErrorCodes.InvalidPeriod, "Начало периода должно быть раньше конца.");
+        return repository.GetReportDataAsync(userId, from, toExclusive, cancellationToken);
     }
 
     public async Task<ExpenseSummaryResult> GetTotalAsync(
@@ -133,9 +146,7 @@ public sealed class TransactionService(
             return new(false, null, TransactionErrorCodes.InvalidCategoryType);
         }
 
-        var history = await repository.GetHistoryAsync(request.UserId, request.From, request.ToExclusive, cancellationToken);
-        var total = history.Where(transaction => transaction.Request.CategoryId == request.CategoryId &&
-            transaction.Request.Type == TransactionType.Expense).Sum(transaction => transaction.Request.Amount);
+        var total = await repository.GetExpenseTotalAsync(request, cancellationToken);
         return new(true, total, null);
     }
 

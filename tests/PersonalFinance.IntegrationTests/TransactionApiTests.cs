@@ -186,8 +186,8 @@ public sealed class TransactionApiTests : IAsyncLifetime
         var path = HistoryPath(from, from.AddDays(1)) + $"&userId={stranger}";
         using var response = await Send(HttpMethod.Get, path);
         response.EnsureSuccessStatusCode();
-        var history = await response.Content.ReadFromJsonAsync<TransactionDto[]>(json);
-        Assert.Equal(included, Assert.Single(history!));
+        var history = await response.Content.ReadFromJsonAsync<TransactionPageDto>(json);
+        Assert.Equal(included, Assert.Single(history!.Items));
         Assert.Equal(foreign, Assert.Single(await History(stranger)));
     }
 
@@ -237,11 +237,11 @@ public sealed class TransactionApiTests : IAsyncLifetime
         return (await response.Content.ReadFromJsonAsync<TransactionDto>(json))!;
     }
 
-    private async Task<TransactionDto[]> History(Guid? userId = null)
+    private async Task<IReadOnlyList<TransactionDto>> History(Guid? userId = null)
     {
         using var response = await Send(HttpMethod.Get, HistoryPath(from, from.AddMonths(1)), userId: userId);
         response.EnsureSuccessStatusCode();
-        return (await response.Content.ReadFromJsonAsync<TransactionDto[]>(json))!;
+        return (await response.Content.ReadFromJsonAsync<TransactionPageDto>(json))!.Items;
     }
 
     private async Task ArchiveAccount()
