@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "verifiedPublishedCommit": "d2f4ddb218197d77cbd56eee61b7f56c739c7d07",
+  "checks": [
+    {
+      "name": "published: unauthenticated access rejected",
+      "passed": true
+    },
+    {
+      "name": "published: registration and initial session",
+      "passed": true
+    },
+    {
+      "name": "published: logout and login",
+      "passed": true
+    },
+    {
+      "name": "published: create account and categories",
+      "passed": true
+    },
+    {
+      "name": "published: create income",
+      "passed": true
+    },
+    {
+      "name": "published: create expense",
+      "passed": true
+    },
+    {
+      "name": "published: create budget",
+      "passed": true
+    },
+    {
+      "name": "published: balance and report totals",
+      "passed": true
+    },
+    {
+      "name": "published: exactly two financial operations",
+      "passed": true
+    },
+    {
+      "name": "published: updated budget preserved",
+      "passed": true
+    },
+    {
+      "name": "published: account and both categories preserved",
+      "passed": true
+    },
+    {
+      "name": "published: Cyrillic case-insensitive search",
+      "passed": true
+    }
+  ]
+}

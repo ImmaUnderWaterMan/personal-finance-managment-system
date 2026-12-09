@@ -21,4 +21,4 @@
 
 Для подтверждения качества покажите [332 автоматических теста](evidence/issue-08/validation-summary.json), [локальный сценарий](evidence/issue-08/local-verification.json), [Docker](evidence/issue-08/docker-verification.json) и [проверку WPF](evidence/issue-08/wpf-verification.json). Пересоздание контейнеров и восстановление backup выполняйте на отдельном тестовом окружении по [инструкции](docker-deployment.md), предварительно сохранив данные.
 
-Опубликованный клиент готовится по [wpf-publication.md](wpf-publication.md). До закрытия issue #8 требуется контроль опубликованной `main` по [deployment-verification.md](deployment-verification.md).
+Опубликованный клиент готовится по [wpf-publication.md](wpf-publication.md). Контроль опубликованной `main` выполнен; результаты приведены в [deployment-verification.md](deployment-verification.md).

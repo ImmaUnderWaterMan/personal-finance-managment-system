@@ -1,0 +1,2 @@
+$ dotnet format D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\published-main-clone\personal-finance-managment-system.slnx --verify-no-changes --no-restore --verbosity quiet
+Exit code: 0

@@ -1,0 +1,9 @@
+Publish self-contained WPF from exact published main
+  Определение проектов для восстановления...
+  Восстановлен D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\published-main-clone\src\PersonalFinance.Contracts\PersonalFinance.Contracts.csproj (за 12,71 с).
+  Восстановлен D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\published-main-clone\src\PersonalFinance.Wpf\PersonalFinance.Wpf.csproj (за 12,72 с).
+  PersonalFinance.Contracts -> D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\published-main-clone\src\PersonalFinance.Contracts\bin\Release\net10.0\PersonalFinance.Contracts.dll
+  PersonalFinance.Wpf -> D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\published-main-clone\src\PersonalFinance.Wpf\bin\Release\net10.0-windows\win-x64\PersonalFinance.Wpf.dll
+  PersonalFinance.Wpf -> D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\published-main-clone\artifacts\publish\wpf-win-x64\
+Готово: D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\published-main-clone\artifacts\publish\wpf-win-x64\PersonalFinance.Wpf.exe
+Exit code: 0

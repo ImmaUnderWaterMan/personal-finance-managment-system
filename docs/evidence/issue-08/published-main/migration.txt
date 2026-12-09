@@ -1,0 +1,3 @@
+Initialize new database using published migration CLI
+Схема БД: версия 6; применено 6; принятие исходной схемы: False; создание БД: True.
+Exit code: 0

@@ -29,5 +29,8 @@
     "expense": 200.0,
     "budgetLimit": 400.0
   },
-  "clientClosedAfterScenario": true
+  "clientClosedAfterScenario": true,
+  "mappedPublishedCommit": "d2f4ddb218197d77cbd56eee61b7f56c739c7d07",
+  "sourceEquivalenceVerified": true,
+  "scopeNote": "Original native UI observation retained; final package rebuilt from identical published source with matching bundled CoreCLR."
 }

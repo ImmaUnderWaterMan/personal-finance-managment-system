@@ -1,0 +1,7 @@
+Run format, build and all tests from exact published main
+format.txt: exit 0
+build.txt: exit 0
+unit-tests.txt: exit 0
+integration-tests.txt: exit 0
+Пройдено тестов: 332
+Exit code: 0

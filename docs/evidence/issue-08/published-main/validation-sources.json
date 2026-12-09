@@ -1,0 +1,398 @@
+[
+  {
+    "path": ".dockerignore",
+    "sha256": "A89A453B2D6D0ABB149AFEF64D0E5A07810036EE1F363358088CE046AC728053"
+  },
+  {
+    "path": ".editorconfig",
+    "sha256": "A06A9095766B9519243BD9517839F1E4DE3310751AB252F33A0600E99E6BC23C"
+  },
+  {
+    "path": ".gitattributes",
+    "sha256": "6A4F4A2A839BCB2BF720E4D95DAC79FEF908CDEB5991C8A056B905A33B946675"
+  },
+  {
+    "path": ".gitignore",
+    "sha256": "E128F033A5302CE4E2937282E8564DC58F015769C6028DF90FE0D6FA073B9CDA"
+  },
+  {
+    "path": "database/001_create_accounts.sql",
+    "sha256": "B0223839CCFD7C3A6E76DB6971A6A43F4120C1798D1C5B4D77B142A7799EDC05"
+  },
+  {
+    "path": "database/002_create_users.sql",
+    "sha256": "A26A49C90829751CD68706AB30D507B2CA9BEE6ABD5A539ADF5FD371A40CDA57"
+  },
+  {
+    "path": "database/003_create_categories.sql",
+    "sha256": "326FDB5BC4AB33ACD08AC33862B0D868132862696E0898D515CD47CD1190BC36"
+  },
+  {
+    "path": "database/004_create_transactions.sql",
+    "sha256": "968D5A3B1ABA9F59CF42A646CABB1F6AB649C4342ACE6442FC571E0CFDEB5F33"
+  },
+  {
+    "path": "database/005_create_budgets.sql",
+    "sha256": "84CAC0011578B9AA71711D1C9BA274EED25B1892A2003FBC8FDA6481D1C66960"
+  },
+  {
+    "path": "database/migrations/006_transaction_history_order.sql",
+    "sha256": "E213C64F424E106C26C2009D7550377BA1912333A38F4924C962C1F667558184"
+  },
+  {
+    "path": "docker-compose.yml",
+    "sha256": "BC96EC2B379740E3FD908742A0B7C3B69FE76C46DD09D730C847999B77E65ED2"
+  },
+  {
+    "path": "Dockerfile",
+    "sha256": "D0F051C7BE71EBC2A5093921AD46F4EEAA36A0278B01536617E9822D4B6F3ED3"
+  },
+  {
+    "path": "personal-finance-managment-system.slnx",
+    "sha256": "559447798C979242542F3E6183B0CE329B3B8D52C93EE064A5B8816AE4FBF4FC"
+  },
+  {
+    "path": "scripts/Check-Project.ps1",
+    "sha256": "12E001B0B02D5DFAA5C093FA2E076E7903AC24FE03B711FADFF0FD411A3E45E6"
+  },
+  {
+    "path": "scripts/Publish-Wpf.ps1",
+    "sha256": "EC9B73E7039488283C71314A92E71DF1B009948206D4FA96A5950D85F0B94493"
+  },
+  {
+    "path": "scripts/Show-GitConflict.ps1",
+    "sha256": "96761E7D944C773DBB77167AAB223121C9AB976066D033E10DB02747614769F9"
+  },
+  {
+    "path": "scripts/Test-DebugScenarios.ps1",
+    "sha256": "26290C560B44F3F3B82EF95DA05E4DD8E22497DFE4E8D99E71644FB5A9C3AD3B"
+  },
+  {
+    "path": "src/PersonalFinance.AccountModule/Account.cs",
+    "sha256": "BB46D0301C161418534F12BDC3EF904393938F8510F8F0037F38235CE3A456CB"
+  },
+  {
+    "path": "src/PersonalFinance.AccountModule/AccountService.cs",
+    "sha256": "0C720D45B4EB1E6C6C26B9BB176F442482AE8E443D51AEEA9EF39366FC003295"
+  },
+  {
+    "path": "src/PersonalFinance.AccountModule/IAccountRepository.cs",
+    "sha256": "5672B38B257EBAFD799F728F8087A7C234C3304D488863DE88B88006A5126C39"
+  },
+  {
+    "path": "src/PersonalFinance.AccountModule/InMemoryAccountRepository.cs",
+    "sha256": "5324F67BF7E0002B15DA76F83F62D76AA1DA83D0C6DAEA6725D10FABFBAFB632"
+  },
+  {
+    "path": "src/PersonalFinance.AccountModule/PersonalFinance.AccountModule.csproj",
+    "sha256": "A17C38AD9589D0C15A0CB64FBEE92E2D701C3580593B754BBECC850EA3D7B409"
+  },
+  {
+    "path": "src/PersonalFinance.Api/AuthController.cs",
+    "sha256": "B352C6D45AA905E444C2C17B9A2EF1E7A81638634E83A7A90FB6F9E1CE253D9C"
+  },
+  {
+    "path": "src/PersonalFinance.Api/FinanceController.cs",
+    "sha256": "60A384AAC9ABDC2D0455B394259D1F020C79AA3CF46CE3872EC372EA8A92F7A2"
+  },
+  {
+    "path": "src/PersonalFinance.Api/PersonalFinance.Api.csproj",
+    "sha256": "419517F2C6F51CE22492AB7CFAADA2CEFFAB4A59AB8F61EC0E87D5687AA02A54"
+  },
+  {
+    "path": "src/PersonalFinance.Api/Program.cs",
+    "sha256": "B49DCBE278BA58AEC4BE6F09D6430C231050D42C8ADBFE6088EE159F540A131B"
+  },
+  {
+    "path": "src/PersonalFinance.Api/Security/AuthenticationRateLimiting.cs",
+    "sha256": "57A2D04C305BFDC1CAEDFFA1B3FDD881F67AD25B4B4DE8F2EA8B111412B1923A"
+  },
+  {
+    "path": "src/PersonalFinance.BudgetModule/BudgetRepository.cs",
+    "sha256": "37B027D04F213EB5DDF6C02AC1660A5C8D646792B7AABB807CA3F7D54517D189"
+  },
+  {
+    "path": "src/PersonalFinance.BudgetModule/BudgetService.cs",
+    "sha256": "BB57373C6D18DAAB72FA2DC3EE3B9603AA4327E028704D23C006729BB4ADCD5B"
+  },
+  {
+    "path": "src/PersonalFinance.BudgetModule/PersonalFinance.BudgetModule.csproj",
+    "sha256": "A17C38AD9589D0C15A0CB64FBEE92E2D701C3580593B754BBECC850EA3D7B409"
+  },
+  {
+    "path": "src/PersonalFinance.Contracts/Accounts/AccountContracts.cs",
+    "sha256": "EB95EE341BA388BBDE7A900F6EF9BCF12CF1A34BA765E4C7419C13B0F4BD4801"
+  },
+  {
+    "path": "src/PersonalFinance.Contracts/Auth/AuthContracts.cs",
+    "sha256": "4473B20AF245254BAA4DB209A5A1F6ED1C9B167B39386381781647154EA31FCF"
+  },
+  {
+    "path": "src/PersonalFinance.Contracts/Budgets/BudgetContracts.cs",
+    "sha256": "9CE11F90B0B3F856D0E1E500802F82F01D9FA8F9FF0DC73A49D620507E26B8C8"
+  },
+  {
+    "path": "src/PersonalFinance.Contracts/PersonalFinance.Contracts.csproj",
+    "sha256": "C5FC3EB64AE56FC55EAF04C20E143C231A8EAFBFC5A6BD797F140931BF8E2DBF"
+  },
+  {
+    "path": "src/PersonalFinance.Contracts/Reports/ReportContracts.cs",
+    "sha256": "A236E8586800B5F5D4E0953BBB2C0B0CCA790B05D49A68012DDC722514A74DBB"
+  },
+  {
+    "path": "src/PersonalFinance.Contracts/Transactions/ExpenseTotalsContracts.cs",
+    "sha256": "44009F539E8ED951A0E1C27C74BEEE9FF3C5675ABDC571066CBF3E0DE59E894D"
+  },
+  {
+    "path": "src/PersonalFinance.Contracts/Transactions/TransactionContracts.cs",
+    "sha256": "D9BCBACABCD9A7F875DD32F8287C3252E5C8624CB55345CFEBEFF0AA940BF64B"
+  },
+  {
+    "path": "src/PersonalFinance.Contracts/Transactions/TransactionHistoryContracts.cs",
+    "sha256": "77D2EF5919B463FFDECE77AE208A55272D3E078F0D15B16D03A14D40C958E5C0"
+  },
+  {
+    "path": "src/PersonalFinance.Contracts/Validation/FinanceMath.cs",
+    "sha256": "A9071E800228946F3D41583573CA5509733059D374C5C35CAF2509CB40E274F9"
+  },
+  {
+    "path": "src/PersonalFinance.Contracts/Validation/FinanceValidation.cs",
+    "sha256": "5501E53EFEA9A872D847935D27766B28D2D5EFC2193547806F16C74DB03CCADF"
+  },
+  {
+    "path": "src/PersonalFinance.Persistence/Data/FinanceDbContext.cs",
+    "sha256": "D01AD045F587B4D93AFC87BE40FA7BBE2A05D71119C79D64155D4FB1BA900A31"
+  },
+  {
+    "path": "src/PersonalFinance.Persistence/Entities/Account.cs",
+    "sha256": "8D00CE249DBCC7CAAA45ED29C08E10FE846D53CB09849ADE55BA654ADD3795ED"
+  },
+  {
+    "path": "src/PersonalFinance.Persistence/Entities/Budget.cs",
+    "sha256": "CDBE71C6C52DFE54C2A906DB6D53EA43504AB791625F6BD292D7EF09E2FFAAAA"
+  },
+  {
+    "path": "src/PersonalFinance.Persistence/Entities/Category.cs",
+    "sha256": "BF999DA76524D8454114B0209CE6EE80B7E942162518F23C92F8B080815169F5"
+  },
+  {
+    "path": "src/PersonalFinance.Persistence/Entities/Transaction.cs",
+    "sha256": "7BE8C85792B0473B893450DE946B92AA8FDB2445435DF30ACA6099F9132EF689"
+  },
+  {
+    "path": "src/PersonalFinance.Persistence/Entities/User.cs",
+    "sha256": "F8F833A95C61C431D3ECB9EFECFE21A40EEFBEB1F14F74A897F83B4AFF4ACB8F"
+  },
+  {
+    "path": "src/PersonalFinance.Persistence/Migrations/DatabaseSchemaMigrator.cs",
+    "sha256": "2A9546E8F6F107B2957875E6C6305DF39D2B048B172C33704A8637C2B8804387"
+  },
+  {
+    "path": "src/PersonalFinance.Persistence/Migrations/SqlMigration.cs",
+    "sha256": "51BCF3DBF6F4A5B423C8E86573B3931674E1C9BF60832829C9EF610F559A40E5"
+  },
+  {
+    "path": "src/PersonalFinance.Persistence/PersonalFinance.Persistence.csproj",
+    "sha256": "813D0210F93F6E61354EA1A3A4EC1C38509E15FFFB08A5712BA1E2FA5887A0E4"
+  },
+  {
+    "path": "src/PersonalFinance.Persistence/Reporting/PostgresReportService.cs",
+    "sha256": "9B91DED8B4CAC39A731926ACE61D73BB11456AEA643442418F59AE9021CF0A5A"
+  },
+  {
+    "path": "src/PersonalFinance.Persistence/Repositories/PostgresAccountRepository.cs",
+    "sha256": "0A318B18BE4897C6D8B014AC57868CBF53B8E0E0DDB13811300FF399BC781F98"
+  },
+  {
+    "path": "src/PersonalFinance.Persistence/Repositories/PostgresBudgetRepository.cs",
+    "sha256": "64431672C1AE99A2CD0979C6624EC16299217A74BB9E9D40F41BBD8228B3FD59"
+  },
+  {
+    "path": "src/PersonalFinance.Persistence/Repositories/PostgresTransactionRepository.cs",
+    "sha256": "8C2D50DF44E0FF1071D1F7DE8094564E7369673D9CE0111CFFFE5C415FE3452A"
+  },
+  {
+    "path": "src/PersonalFinance.ReportModule/PersonalFinance.ReportModule.csproj",
+    "sha256": "A17C38AD9589D0C15A0CB64FBEE92E2D701C3580593B754BBECC850EA3D7B409"
+  },
+  {
+    "path": "src/PersonalFinance.ReportModule/ReportService.cs",
+    "sha256": "DD154B873C4B5871B69D4D963295B952443DEBF2D859CB945BB2463AFCCFBF69"
+  },
+  {
+    "path": "src/PersonalFinance.TransactionModule/InMemoryTransactionRepository.cs",
+    "sha256": "D7894A1C4A8C1AC4F82AC0E6A0ED2B935B77670090CE235C2B4C10742877CF9F"
+  },
+  {
+    "path": "src/PersonalFinance.TransactionModule/ITransactionRepository.cs",
+    "sha256": "59683E4FD5F155905F7BB55E3290594AA4CD553967C092FCF39A6BC2F3588700"
+  },
+  {
+    "path": "src/PersonalFinance.TransactionModule/PersonalFinance.TransactionModule.csproj",
+    "sha256": "A17C38AD9589D0C15A0CB64FBEE92E2D701C3580593B754BBECC850EA3D7B409"
+  },
+  {
+    "path": "src/PersonalFinance.TransactionModule/TransactionModels.cs",
+    "sha256": "015670807FCB83D826DE433316228973AD28A41AB05EF87F35CA237EA4F96570"
+  },
+  {
+    "path": "src/PersonalFinance.TransactionModule/TransactionService.cs",
+    "sha256": "2D273B71A7682EFC1055852B32E7AF0227617A9215F6A88AB409F0CBE54E0B72"
+  },
+  {
+    "path": "src/PersonalFinance.Wpf/App.xaml.cs",
+    "sha256": "FBF072BEC953602F57CAD282631FFA8DFF8EAA7DDD16E702AC4A8E8F2D9A6265"
+  },
+  {
+    "path": "src/PersonalFinance.Wpf/EntryWindow.cs",
+    "sha256": "E18C1104C0348ADB73F9C7A27E4167BCF4F0094CE3249FD12A53C45E4155B2F5"
+  },
+  {
+    "path": "src/PersonalFinance.Wpf/FinanceApi.cs",
+    "sha256": "BC524CF0CAAF674E6D65273C0BC516E1E4446E232D2BE2FD30696658FB66EA23"
+  },
+  {
+    "path": "src/PersonalFinance.Wpf/LoginWindow.xaml.cs",
+    "sha256": "92598CE47C119F4808D3429C70735C6E84BC83CF78B1EFBB076E2CE20BB95B8A"
+  },
+  {
+    "path": "src/PersonalFinance.Wpf/MainWindow.xaml.cs",
+    "sha256": "1EE0D4E73153331624801EAA2E1E869AE84CB6870001A211E099F3915BDB3C4C"
+  },
+  {
+    "path": "src/PersonalFinance.Wpf/PersonalFinance.Wpf.csproj",
+    "sha256": "5976BDAC5CFF21B5C9D0A302BBA229F74F888FAC06B9D6A5CFE480CAA101384B"
+  },
+  {
+    "path": "src/PersonalFinance.Wpf/RegistrationWindow.xaml.cs",
+    "sha256": "09D73B0AD1D3EB15CDB2ED0469B16FBFE765C009735EEB87F46A633839029FEE"
+  },
+  {
+    "path": "src/PersonalFinance.Wpf/RingGauge.cs",
+    "sha256": "5BAC9609D4578A0C558CD84F2FA8F619A181330AF0BF7C67FA0F35FAE1BFE062"
+  },
+  {
+    "path": "src/PersonalFinance.Wpf/TransactionSubmission.cs",
+    "sha256": "510EF49DE241F032C8F3C2747F8CA1612D06C9EDC541957D8EDD101AFE8828C5"
+  },
+  {
+    "path": "src/PersonalFinance.Wpf/TransactionWindow.xaml.cs",
+    "sha256": "FE98122FC1702519FDE7C92365ABE9317B6A83A1881F33618A257E13639E3676"
+  },
+  {
+    "path": "tests/PersonalFinance.IntegrationTests/AccountApiTests.cs",
+    "sha256": "DB0688584D3A5E86D664B931AB57073A3885E76132C31A0D7B1E043D82A8786F"
+  },
+  {
+    "path": "tests/PersonalFinance.IntegrationTests/AccountTransactionTests.cs",
+    "sha256": "2AB276C2A3D10EC03EEEA906EE0E9F92F38D4341EC16D733316DC16067DBC028"
+  },
+  {
+    "path": "tests/PersonalFinance.IntegrationTests/ApiReliabilityTests.cs",
+    "sha256": "A152D72A1EBFF74EF478B06D705BF4EDD51485EB5A93564C23F19E864835D34F"
+  },
+  {
+    "path": "tests/PersonalFinance.IntegrationTests/AuthApiTests.cs",
+    "sha256": "625BF3A8B9C6301DDB40651FD17FBE65798A4048D5E422CC77BCE6C8F40D1A6A"
+  },
+  {
+    "path": "tests/PersonalFinance.IntegrationTests/AuthDatabaseFixture.cs",
+    "sha256": "FDF2400E71BB8C463A8CD251D772337713E952D620162B925504AE68833701C8"
+  },
+  {
+    "path": "tests/PersonalFinance.IntegrationTests/BudgetApiTests.cs",
+    "sha256": "EA3935754431B98903B32E1B3A26F3CE847AF633435798B881D2C652CD9EDB9D"
+  },
+  {
+    "path": "tests/PersonalFinance.IntegrationTests/BudgetTransactionTests.cs",
+    "sha256": "ADABD7F136CDE2A054AA620F7E0088C074D19584CE7D40098188AF2438CFAB62"
+  },
+  {
+    "path": "tests/PersonalFinance.IntegrationTests/DatabaseMigrationTests.cs",
+    "sha256": "22A716B386211EAB4BC06B1D7D19C42DEB2CE1ED8A266CF9DCE47364A4C37937"
+  },
+  {
+    "path": "tests/PersonalFinance.IntegrationTests/FinanceApiFactory.cs",
+    "sha256": "681E642A42138271BCEACF826ACFC15FC570CEA0949A567C876059F322BB75AA"
+  },
+  {
+    "path": "tests/PersonalFinance.IntegrationTests/FinancialValidationApiTests.cs",
+    "sha256": "B9194C6A792E57995F4019822E76A5568F65EB12702EB52DD0360539F137BFF8"
+  },
+  {
+    "path": "tests/PersonalFinance.IntegrationTests/HistoryPaginationApiTests.cs",
+    "sha256": "75139505AA4947C0EACAF1A2E7784611D81B389892B997F47D090B9B0148D1C9"
+  },
+  {
+    "path": "tests/PersonalFinance.IntegrationTests/ModuleTimeoutApiTests.cs",
+    "sha256": "B5EA10B672DE65CB5BE05C2F59F074757D69D143479CBB89A94991280BFDB0F7"
+  },
+  {
+    "path": "tests/PersonalFinance.IntegrationTests/PersonalFinance.IntegrationTests.csproj",
+    "sha256": "FB278432958F6E1F8BE822DE095135AD2C8315DEA5C282B2E5B5C172C6BBB77F"
+  },
+  {
+    "path": "tests/PersonalFinance.IntegrationTests/PostgresMonthlyBudgetTests.cs",
+    "sha256": "7B80D359D2BC1F5D73448428084690F4DAC22DED3AFFD46CBFB471D926E7A708"
+  },
+  {
+    "path": "tests/PersonalFinance.IntegrationTests/PostgresReadPerformanceTests.cs",
+    "sha256": "9DED653D1A84F7512B42E61578F3CEAC044DEECDC4D36D91186557C94BA9909B"
+  },
+  {
+    "path": "tests/PersonalFinance.IntegrationTests/PostgresReportSnapshotTests.cs",
+    "sha256": "CC34C05AE359DF0566CFE89C3F69F76B79302C443FF34C6676A5BDDAC6CE2193"
+  },
+  {
+    "path": "tests/PersonalFinance.IntegrationTests/PostgresRepositoryTests.cs",
+    "sha256": "65F0F8C74DD3DED000F9C0352E16A41571A9CCA0DAD765C6C9D3F8EF87253007"
+  },
+  {
+    "path": "tests/PersonalFinance.IntegrationTests/ReportApiTests.cs",
+    "sha256": "6FBCF3F0F33980DF083AE352CCD6C5A2EF6601C7CDCEAA6A552606B1380ED200"
+  },
+  {
+    "path": "tests/PersonalFinance.IntegrationTests/ReportServiceTests.cs",
+    "sha256": "9735B70815C7B97B5E46A792994F3EA871E927E75F09FBA6EE157AC00EAD65A7"
+  },
+  {
+    "path": "tests/PersonalFinance.IntegrationTests/TransactionApiTests.cs",
+    "sha256": "533B48B51E31F737681C4A7F5974841F0702048CDA13B46A775B8EA5400D602F"
+  },
+  {
+    "path": "tests/PersonalFinance.UnitTests/AccountServiceTests.cs",
+    "sha256": "90069CD86ACB2F3C80A1566902447D668659ABE5F991D467A39CC47F5EB22FA2"
+  },
+  {
+    "path": "tests/PersonalFinance.UnitTests/BudgetServiceTests.cs",
+    "sha256": "A974DD3F8F93252D801F52651099C5094349152A717AFA4866A2FB7B2AD8D792"
+  },
+  {
+    "path": "tests/PersonalFinance.UnitTests/ClientReliabilityTests.cs",
+    "sha256": "2013F5B2EFC76FA6131418CBDDD3B5B3B5B2118BC0EE6BEE29250A7848BD8EA4"
+  },
+  {
+    "path": "tests/PersonalFinance.UnitTests/ExpenseTotalsTests.cs",
+    "sha256": "F6D2D658C08CC82BE9882B34054E2084CA532C574AECED71C2131A005B6A4FC9"
+  },
+  {
+    "path": "tests/PersonalFinance.UnitTests/FinanceValidationTests.cs",
+    "sha256": "29610C9B511A3617D1E121EF080AC47520E863E1788B72A75889C6BC8EA59E4E"
+  },
+  {
+    "path": "tests/PersonalFinance.UnitTests/ModuleTimeoutTests.cs",
+    "sha256": "8D2050B180F7DA58F25235A79DBF249AF2235224089F4D7E57D6F80E23F8E8F4"
+  },
+  {
+    "path": "tests/PersonalFinance.UnitTests/MonthlyBudgetTests.cs",
+    "sha256": "C8F4F8006E019BC5C48FE6B3F9B6D91E1DE0352E19A0B5581D3CB094C4167E4E"
+  },
+  {
+    "path": "tests/PersonalFinance.UnitTests/PersonalFinance.UnitTests.csproj",
+    "sha256": "E089E73F57DF2E4E6E3B1F78801B1ADC5563067DF97406F11E560802F21524C5"
+  },
+  {
+    "path": "tests/PersonalFinance.UnitTests/TransactionServiceTests.cs",
+    "sha256": "AA76D25D3816FBAA80337B5D3096986EE41AED0717A13034499852D304C6B892"
+  }
+]

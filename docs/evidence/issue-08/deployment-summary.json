@@ -9,6 +9,10 @@
   "dockerChecks": 26,
   "wpfScenarioPassed": true,
   "selfContainedPublicationPassed": true,
-  "publishedMainVerificationPending": true,
-  "scope": "Explicit candidate changes over a new HTTPS clone of published main; final main comparison follows publication"
+  "publishedMainVerificationPending": false,
+  "scope": "Published main verified without overlay, in a fresh HTTPS clone with empty caches and new PostgreSQL; identical source/configuration maps prior UI/local/Docker checks.",
+  "verifiedPublishedCommit": "d2f4ddb218197d77cbd56eee61b7f56c739c7d07",
+  "publishedMainAutomaticTests": 332,
+  "publishedMainHttpSmokeChecks": 12,
+  "publishedMainCloneClean": true
 }
