@@ -1,0 +1,14 @@
+{
+  "scope": "Initial temporary database configuration only",
+  "test": "PostgresReadPerformanceTests.Search_and_period_filter_the_database_before_count_and_page",
+  "initialLocale": "C",
+  "expectedMatches": 5,
+  "actualMatches": 0,
+  "initialIntegrationPassed": 213,
+  "initialIntegrationFailed": 1,
+  "cause": "C-locale character classification does not case-fold Cyrillic for ILIKE",
+  "resolution": "Fresh UTF-8 PostgreSQL cluster using ICU und; document locale and probe in README",
+  "searchSourceChanged": false,
+  "finalUnitPassed": 118,
+  "finalIntegrationPassed": 214
+}

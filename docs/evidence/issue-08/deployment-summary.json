@@ -1,0 +1,14 @@
+{
+  "publishedBaseline": "0a30496db51a48bfca5b2119ae7888dcc0f6e007",
+  "candidateBranch": "chore/deployment",
+  "sdk": "10.0.405",
+  "automaticTests": 332,
+  "unit": 118,
+  "integration": 214,
+  "localChecks": 24,
+  "dockerChecks": 26,
+  "wpfScenarioPassed": true,
+  "selfContainedPublicationPassed": true,
+  "publishedMainVerificationPending": true,
+  "scope": "Explicit candidate changes over a new HTTPS clone of published main; final main comparison follows publication"
+}

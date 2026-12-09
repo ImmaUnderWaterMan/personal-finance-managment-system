@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "project": "pf-issue08-21ee63c6",
+  "emptyNamedVolume": true,
+  "initialPublicTableCount": 0,
+  "initializedSchemaVersion": 6,
+  "sdkBuild": "10.0.405",
+  "dockerBuildCacheUsed": false,
+  "developerEnvFileUsed": false,
+  "localeCheck": "c|en_US.utf8|en_US.utf8\nt",
+  "apiNotStartedWhileLocalWpfUsesPort5080": true
+}

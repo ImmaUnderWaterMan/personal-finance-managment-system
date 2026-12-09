@@ -1,0 +1,28 @@
+{
+  "remote": "https://github.com/ImmaUnderWaterMan/personal-finance-managment-system.git",
+  "publishedMainCommit": "0a30496db51a48bfca5b2119ae7888dcc0f6e007",
+  "cloneWasCleanBeforeCandidateChanges": true,
+  "noBinOrObjInFreshClone": true,
+  "projectCount": 10,
+  "projects": [
+    "src/PersonalFinance.AccountModule/PersonalFinance.AccountModule.csproj",
+    "src/PersonalFinance.Api/PersonalFinance.Api.csproj",
+    "src/PersonalFinance.BudgetModule/PersonalFinance.BudgetModule.csproj",
+    "src/PersonalFinance.Contracts/PersonalFinance.Contracts.csproj",
+    "src/PersonalFinance.Persistence/PersonalFinance.Persistence.csproj",
+    "src/PersonalFinance.ReportModule/PersonalFinance.ReportModule.csproj",
+    "src/PersonalFinance.TransactionModule/PersonalFinance.TransactionModule.csproj",
+    "src/PersonalFinance.Wpf/PersonalFinance.Wpf.csproj",
+    "tests/PersonalFinance.IntegrationTests/PersonalFinance.IntegrationTests.csproj",
+    "tests/PersonalFinance.UnitTests/PersonalFinance.UnitTests.csproj"
+  ],
+  "candidateChangesNotYetPublished": [
+    ".gitignore",
+    "Dockerfile",
+    "src/PersonalFinance.Api/Program.cs",
+    "scripts/Check-Project.ps1",
+    "scripts/Publish-Wpf.ps1",
+    "personal-finance-managment-system.slnx"
+  ],
+  "note": "Published main was cloned over HTTPS. Proposed deployment changes are explicitly overlaid and hashed; final main verification follows publication."
+}

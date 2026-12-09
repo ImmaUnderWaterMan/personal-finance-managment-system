@@ -4,6 +4,7 @@
 *.user
 *.sln
 *.slnx
+!/personal-finance-managment-system.slnx
 
 # Build and test output
 **/bin/

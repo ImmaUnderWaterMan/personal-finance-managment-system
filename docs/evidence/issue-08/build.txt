@@ -1,0 +1,18 @@
+$ dotnet build D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\clean-clone\personal-finance-managment-system.slnx --no-restore -warnaserror --verbosity minimal
+  PersonalFinance.Contracts -> D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\clean-clone\src\PersonalFinance.Contracts\bin\Debug\net10.0\PersonalFinance.Contracts.dll
+  PersonalFinance.ReportModule -> D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\clean-clone\src\PersonalFinance.ReportModule\bin\Debug\net10.0\PersonalFinance.ReportModule.dll
+  PersonalFinance.TransactionModule -> D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\clean-clone\src\PersonalFinance.TransactionModule\bin\Debug\net10.0\PersonalFinance.TransactionModule.dll
+  PersonalFinance.BudgetModule -> D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\clean-clone\src\PersonalFinance.BudgetModule\bin\Debug\net10.0\PersonalFinance.BudgetModule.dll
+  PersonalFinance.AccountModule -> D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\clean-clone\src\PersonalFinance.AccountModule\bin\Debug\net10.0\PersonalFinance.AccountModule.dll
+  PersonalFinance.Persistence -> D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\clean-clone\src\PersonalFinance.Persistence\bin\Debug\net10.0\PersonalFinance.Persistence.dll
+  PersonalFinance.UnitTests -> D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\clean-clone\tests\PersonalFinance.UnitTests\bin\Debug\net10.0\PersonalFinance.UnitTests.dll
+  PersonalFinance.Api -> D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\clean-clone\src\PersonalFinance.Api\bin\Debug\net10.0\PersonalFinance.Api.dll
+  PersonalFinance.IntegrationTests -> D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\clean-clone\tests\PersonalFinance.IntegrationTests\bin\Debug\net10.0\PersonalFinance.IntegrationTests.dll
+  PersonalFinance.Wpf -> D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\clean-clone\src\PersonalFinance.Wpf\bin\Debug\net10.0-windows\PersonalFinance.Wpf.dll
+
+Сборка успешно завершена.
+    Предупреждений: 0
+    Ошибок: 0
+
+Прошло времени 00:00:02.40
+Exit code: 0

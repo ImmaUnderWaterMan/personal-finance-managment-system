@@ -1,0 +1,17 @@
+{
+  "sdk": "10.0.405",
+  "nugetCacheWasEmpty": true,
+  "nugetHttpCacheWasEmpty": true,
+  "packageSource": "https://api.nuget.org/v3/index.json",
+  "developerUserSecretsUsed": false,
+  "developerDatabaseUsed": false,
+  "nativePostgresPort": 54429,
+  "nativePostgresVersion": "19",
+  "keyRingWasEmptyAndIsolated": true,
+  "apiHealth": "ok",
+  "selfContainedWpfPublished": true,
+  "nugetPackageCount": 68,
+  "localeProvider": "icu",
+  "icuLocale": "und",
+  "localeFinding": "Initial C-locale test exposed Cyrillic case-folding dependence; Unicode locale is documented and tested."
+}

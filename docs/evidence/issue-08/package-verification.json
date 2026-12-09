@@ -1,0 +1,14 @@
+{
+  "runtime": "win-x64",
+  "sdk": "10.0.405",
+  "selfContained": true,
+  "packageFilesVerified": 400,
+  "archive": "PersonalFinance.Wpf-win-x64-20261209.zip",
+  "archiveBytes": 66323034,
+  "archiveSha256": "b98b4c133b6075f1652fd498de9cd3d200b7e2b94156500397b615d553e7f1cd",
+  "archiveIntegrityPassed": true,
+  "secretsOrDatabaseIncluded": false,
+  "nativeUiLaunchVerified": true,
+  "compiledFromCandidateNotYetPublished": true,
+  "standaloneInstructionsIncluded": true
+}

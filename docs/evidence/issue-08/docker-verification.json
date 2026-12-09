@@ -1,0 +1,118 @@
+{
+  "scope": "Separate Compose project from clean clone; fresh volume and synthetic data; stable .NET SDK 10.0.405 image",
+  "project": "pf-issue08-21ee63c6",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "docker: clean API and PostgreSQL healthy",
+      "passed": true
+    },
+    {
+      "name": "docker: unauthenticated access rejected",
+      "passed": true
+    },
+    {
+      "name": "docker: registration and initial session",
+      "passed": true
+    },
+    {
+      "name": "docker: logout and login",
+      "passed": true
+    },
+    {
+      "name": "docker: create account and categories",
+      "passed": true
+    },
+    {
+      "name": "docker: create income",
+      "passed": true
+    },
+    {
+      "name": "docker: create expense",
+      "passed": true
+    },
+    {
+      "name": "docker: create budget",
+      "passed": true
+    },
+    {
+      "name": "docker: balance and report totals",
+      "passed": true
+    },
+    {
+      "name": "docker: exactly two financial operations",
+      "passed": true
+    },
+    {
+      "name": "docker: updated budget preserved",
+      "passed": true
+    },
+    {
+      "name": "docker: account and both categories preserved",
+      "passed": true
+    },
+    {
+      "name": "docker: Cyrillic case-insensitive search",
+      "passed": true
+    },
+    {
+      "name": "docker: cookie survives API container recreation",
+      "passed": true
+    },
+    {
+      "name": "docker after container recreation: balance and report totals",
+      "passed": true
+    },
+    {
+      "name": "docker after container recreation: exactly two financial operations",
+      "passed": true
+    },
+    {
+      "name": "docker after container recreation: updated budget preserved",
+      "passed": true
+    },
+    {
+      "name": "docker after container recreation: account and both categories preserved",
+      "passed": true
+    },
+    {
+      "name": "docker: every business row and migration record survives recreation",
+      "passed": true
+    },
+    {
+      "name": "docker: readable backup copied outside volume",
+      "passed": true
+    },
+    {
+      "name": "docker: restored business data and journal match exactly",
+      "passed": true
+    },
+    {
+      "name": "docker: previous user session valid on recovered database",
+      "passed": true
+    },
+    {
+      "name": "docker restored database: balance and report totals",
+      "passed": true
+    },
+    {
+      "name": "docker restored database: exactly two financial operations",
+      "passed": true
+    },
+    {
+      "name": "docker restored database: updated budget preserved",
+      "passed": true
+    },
+    {
+      "name": "docker restored database: account and both categories preserved",
+      "passed": true
+    }
+  ],
+  "sourceBuildUsedCache": false,
+  "restoredDataVerifiedThroughApi": true,
+  "allServicesRecreated": true,
+  "backupSha256": "4c992dc04b9d0bd7cb74d01e50432508bc18ad140c3c215d9edff01a2cdd8aae",
+  "emptyVolumePreparation": "container-preparation.json",
+  "cleanupExitCode": 0,
+  "testVolumesRemoved": true
+}

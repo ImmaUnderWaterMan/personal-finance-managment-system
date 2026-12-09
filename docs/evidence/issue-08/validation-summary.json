@@ -1,0 +1,22 @@
+{
+  "uncommittedChanges": true,
+  "targetFramework": ".NET 10",
+  "baselineCommit": "0a30496db51a48bfca5b2119ae7888dcc0f6e007",
+  "postgres": true,
+  "branch": "main",
+  "date": "2026-12-09T13:05:39.5553248+03:00",
+  "sdk": "10.0.405",
+  "build": "passed",
+  "integration": {
+    "total": 214,
+    "passed": 214,
+    "failed": 0
+  },
+  "unit": {
+    "total": 118,
+    "passed": 118,
+    "failed": 0
+  },
+  "sourceManifest": "validation-sources.json",
+  "format": "passed"
+}

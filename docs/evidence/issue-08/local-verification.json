@@ -1,0 +1,106 @@
+{
+  "scope": "Stable .NET 10 API from fresh clone, isolated native PostgreSQL and new configuration; synthetic data only",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "local: unauthenticated access rejected",
+      "passed": true
+    },
+    {
+      "name": "local: registration and initial session",
+      "passed": true
+    },
+    {
+      "name": "local: logout and login",
+      "passed": true
+    },
+    {
+      "name": "local: create account and categories",
+      "passed": true
+    },
+    {
+      "name": "local: create income",
+      "passed": true
+    },
+    {
+      "name": "local: create expense",
+      "passed": true
+    },
+    {
+      "name": "local: create budget",
+      "passed": true
+    },
+    {
+      "name": "local: balance and report totals",
+      "passed": true
+    },
+    {
+      "name": "local: exactly two financial operations",
+      "passed": true
+    },
+    {
+      "name": "local: updated budget preserved",
+      "passed": true
+    },
+    {
+      "name": "local: account and both categories preserved",
+      "passed": true
+    },
+    {
+      "name": "local: Cyrillic case-insensitive search",
+      "passed": true
+    },
+    {
+      "name": "local: backup readable and non-empty",
+      "passed": true
+    },
+    {
+      "name": "local: cookie survives API restart with dedicated key ring",
+      "passed": true
+    },
+    {
+      "name": "local after API and PostgreSQL restart: balance and report totals",
+      "passed": true
+    },
+    {
+      "name": "local after API and PostgreSQL restart: exactly two financial operations",
+      "passed": true
+    },
+    {
+      "name": "local after API and PostgreSQL restart: updated budget preserved",
+      "passed": true
+    },
+    {
+      "name": "local after API and PostgreSQL restart: account and both categories preserved",
+      "passed": true
+    },
+    {
+      "name": "local: all rows and migration journal survive restart",
+      "passed": true
+    },
+    {
+      "name": "local: restored rows and schema journal match completely",
+      "passed": true
+    },
+    {
+      "name": "local restored database: balance and report totals",
+      "passed": true
+    },
+    {
+      "name": "local restored database: exactly two financial operations",
+      "passed": true
+    },
+    {
+      "name": "local restored database: updated budget preserved",
+      "passed": true
+    },
+    {
+      "name": "local restored database: account and both categories preserved",
+      "passed": true
+    }
+  ],
+  "backupSha256": "544a1849be70352e7bf22b61e30b05fae3c08a46e843b26d2361e85aea45fbb5",
+  "allBusinessTablesAndMigrationJournalPreserved": true,
+  "apiAndDatabaseRestarted": true,
+  "restoredDataVerifiedThroughApi": true
+}

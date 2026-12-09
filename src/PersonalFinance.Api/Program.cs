@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
@@ -39,6 +40,9 @@ if (migrateOnly)
     return;
 }
 builder.Services.AddSingleton(TimeProvider.System);
+var dataProtection = builder.Services.AddDataProtection();
+var keyRingPath = builder.Configuration["DataProtection:KeyRingPath"];
+if (!string.IsNullOrWhiteSpace(keyRingPath)) dataProtection.PersistKeysToFileSystem(new DirectoryInfo(keyRingPath));
 builder.Services.AddAuthenticationRateLimiting(builder.Configuration);
 builder.Services.AddDbContext<FinanceDbContext>(options => options.UseNpgsql(connection));
 builder.Services.AddScoped<IAccountRepository, PostgresAccountRepository>();

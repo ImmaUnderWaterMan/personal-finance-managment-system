@@ -1,0 +1,33 @@
+{
+  "accountCreatedViaUi": true,
+  "incomeCreatedViaUi": 500,
+  "bundledRuntimeLoaded": true,
+  "reportIncome": 500,
+  "firstBudgetRemaining": 100,
+  "manualRegistrationConfirmedByUser": true,
+  "firstBudgetLimit": 300,
+  "updatedBudgetLimit": 400,
+  "reportNetIncome": 300,
+  "runtimeVersion": "10,0,1626,57010 @Commit: 70751fcf866e05a69b085a8d9e233b5da81aef80",
+  "categoryCreatedViaUi": true,
+  "expenseCreatedViaUi": 200,
+  "launch": "Actual self-contained Release win-x64 executable from clean-clone publication",
+  "runtimeFile": "coreclr.dll",
+  "noPasswordReadOrAutomated": true,
+  "updatedBudgetRemaining": 200,
+  "observedBalance": 1300,
+  "openingBalance": 1000,
+  "manualLoginAfterClientRestartConfirmedByUser": true,
+  "reportExpense": 200,
+  "status": "passed",
+  "databaseReadbackVerified": true,
+  "persistedValues": {
+    "accounts": 2,
+    "transactions": 2,
+    "openingBalance": 1000.0,
+    "income": 500.0,
+    "expense": 200.0,
+    "budgetLimit": 400.0
+  },
+  "clientClosedAfterScenario": true
+}

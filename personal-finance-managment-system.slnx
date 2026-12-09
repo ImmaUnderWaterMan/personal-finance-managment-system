@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PersonalFinance.Wpf/PersonalFinance.Wpf.csproj" />
+    <Project Path="src/PersonalFinance.Contracts/PersonalFinance.Contracts.csproj" />
+    <Project Path="src/PersonalFinance.AccountModule/PersonalFinance.AccountModule.csproj" />
+    <Project Path="src/PersonalFinance.TransactionModule/PersonalFinance.TransactionModule.csproj" />
+    <Project Path="src/PersonalFinance.BudgetModule/PersonalFinance.BudgetModule.csproj" />
+    <Project Path="src/PersonalFinance.ReportModule/PersonalFinance.ReportModule.csproj" />
+    <Project Path="src/PersonalFinance.Persistence/PersonalFinance.Persistence.csproj" />
+    <Project Path="src/PersonalFinance.Api/PersonalFinance.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PersonalFinance.UnitTests/PersonalFinance.UnitTests.csproj" />
+    <Project Path="tests/PersonalFinance.IntegrationTests/PersonalFinance.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

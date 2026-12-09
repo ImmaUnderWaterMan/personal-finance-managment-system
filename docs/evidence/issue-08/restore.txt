@@ -1,0 +1,30 @@
+Restoring from nuget.org into empty caches
+
+Вас приветствует .NET 10.0!
+---------------------
+Версия пакета SDK: 10.0.405
+
+----------------
+Установлен сертификат разработки ASP.NET Core HTTPS.
+Чтобы доверять сертификату, выполните команду "dotnet dev-certs https --trust"
+Дополнительные сведения об HTTPS: https://aka.ms/dotnet-https
+
+----------------
+Как написать свое первое приложение: https://aka.ms/dotnet-hello-world
+Узнать о новых возможностях: https://aka.ms/dotnet-whats-new
+Просмотреть документацию: https://aka.ms/dotnet-docs
+Сообщить о проблемах и найти исходный код на GitHub: https://github.com/dotnet/core
+Для просмотра доступных команд введите команду "dotnet --help" или посетите следующую страницу: https://aka.ms/dotnet-cli.
+--------------------------------------------------------------------------------------
+  Определение проектов для восстановления...
+  Восстановлен D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\clean-clone\src\PersonalFinance.Wpf\PersonalFinance.Wpf.csproj (за 142 мс).
+  Восстановлен D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\clean-clone\src\PersonalFinance.BudgetModule\PersonalFinance.BudgetModule.csproj (за 142 мс).
+  Восстановлен D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\clean-clone\src\PersonalFinance.TransactionModule\PersonalFinance.TransactionModule.csproj (за 142 мс).
+  Восстановлен D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\clean-clone\src\PersonalFinance.AccountModule\PersonalFinance.AccountModule.csproj (за 142 мс).
+  Восстановлен D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\clean-clone\src\PersonalFinance.Contracts\PersonalFinance.Contracts.csproj (за 142 мс).
+  Восстановлен D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\clean-clone\src\PersonalFinance.ReportModule\PersonalFinance.ReportModule.csproj (за 142 мс).
+  Восстановлен D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\clean-clone\tests\PersonalFinance.UnitTests\PersonalFinance.UnitTests.csproj (за 11,13 с).
+  Восстановлен D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\clean-clone\src\PersonalFinance.Api\PersonalFinance.Api.csproj (за 12,45 с).
+  Восстановлен D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\clean-clone\tests\PersonalFinance.IntegrationTests\PersonalFinance.IntegrationTests.csproj (за 12,56 с).
+  Восстановлен D:\курсовой проект\Курсовой проект\issue-08-reproducibility-20261209\clean-clone\src\PersonalFinance.Persistence\PersonalFinance.Persistence.csproj (за 20,76 с).
+Exit code: 0
