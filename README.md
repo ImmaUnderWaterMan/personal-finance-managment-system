@@ -28,12 +28,7 @@ cd personal-finance-managment-system
 
 ## Подготовка базы данных
 
-Создайте пустую базу. Вместо `postgres` можно указать своего пользователя PostgreSQL.
-
-```powershell
-createdb -h localhost -p 5432 -U postgres personal_finance
-psql -h localhost -p 5432 -U postgres -d personal_finance -v ON_ERROR_STOP=1 -f database/001_create_accounts.sql -f database/002_create_users.sql -f database/003_create_categories.sql -f database/004_create_transactions.sql -f database/005_create_budgets.sql
-```
+После настройки подключения выполните команду миграций ниже. Она создаёт отсутствующую БД при наличии права `CREATEDB`, создаёт пустую схему или обновляет существующую. Без `CREATEDB` заранее создайте пустую `personal_finance` нужного владельца через pgAdmin либо `createdb`. Для существующих данных сначала выполните [резервное копирование](docs/database-migrations.md). Пять исходных SQL-файлов вручную повторно не запускаются.
 
 ## Настройка подключения
 
@@ -44,6 +39,15 @@ dotnet user-secrets set "ConnectionStrings:Finance" "Host=localhost;Port=5432;Da
 ```
 
 Замените `<ваш-пароль>` своим паролем. Настройка сохраняется вне Git. Поле `users.password` содержит хеш, создаваемый `PasswordHasher`.
+Примените схему перед первым запуском и после получения новых миграций:
+
+```powershell
+dotnet run --project src/PersonalFinance.Api -- --migrate
+if ($LASTEXITCODE -ne 0) { throw 'Обновление БД не выполнено; API не запускать.' }
+```
+
+Текущая версия — 6. Повторный запуск применяет 0 миграций. История и контрольные суммы хранятся в `public.schema_migrations`; обновление старой схемы сохраняет данные. Порядок backup и восстановления: [миграции БД](docs/database-migrations.md).
+
 ## Сборка и проверки
 
 ```powershell
@@ -101,7 +105,9 @@ dotnet run --project src/PersonalFinance.Wpf
 
 После issue #4 сводный отчёт и список бюджетов используют один PostgreSQL-снимок `RepeatableRead`. Конкурентная запись, HTTP-маршрут, отмена и откат проверены интеграционными сценариями. Тогда пройдено **290 тестов** (102 модульных и 188 интеграционных). См. [механизм](docs/report-snapshot.md) и [результаты](docs/evidence/issue-04/validation-summary.json).
 
-После issue #5 ограничены запросы входа и регистрации, добавлены понятные ошибки сети и сессии, сохранение исходного запроса для безопасного повтора и обработка переполнения. Актуальный набор — **314 тестов** (118 модульных и 196 интеграционных), без ошибок и пропусков. Проверено восстановление формы WPF после потери ответа. См. [надёжность и ограничения безопасности](docs/security-and-reliability.md) и [результаты](docs/evidence/issue-05/validation-summary.json).
+После issue #5 ограничены запросы входа и регистрации, добавлены понятные ошибки сети и сессии, сохранение исходного запроса для безопасного повтора и обработка переполнения. Тогда пройдено **314 тестов** (118 модульных и 196 интеграционных), без ошибок и пропусков. Проверено восстановление формы WPF после потери ответа. См. [надёжность и ограничения безопасности](docs/security-and-reliability.md) и [результаты](docs/evidence/issue-05/validation-summary.json).
+
+После issue #6 схема обновляется версионируемыми SQL-миграциями, а Docker запускает API только после успешного обновления. Проверены принятие старой базы, версия 5 → 6, повтор и сохранность данных. Актуальный набор — **332 теста** (118 модульных и 214 интеграционных). См. [миграции и восстановление](docs/database-migrations.md), [проверки](docs/evidence/issue-06/validation-summary.json).
 
 ## Документация
 

@@ -13,14 +13,31 @@ using PersonalFinance.Contracts.Reports;
 using PersonalFinance.Contracts.Transactions;
 using PersonalFinance.Persistence;
 using PersonalFinance.Persistence.Data;
+using PersonalFinance.Persistence.Migrations;
 using PersonalFinance.ReportModule;
 using PersonalFinance.TransactionModule;
 
-var builder = WebApplication.CreateBuilder(args);
+var migrateOnly = args.Contains("--migrate", StringComparer.Ordinal);
+var builder = WebApplication.CreateBuilder(args.Where(arg => arg != "--migrate").ToArray());
 builder.WebHost.UseUrls(Environment.GetEnvironmentVariable("PERSONAL_FINANCE_API_URL") ?? "http://localhost:5080");
 var connection = builder.Configuration.GetConnectionString("Finance")
     ?? Environment.GetEnvironmentVariable("PERSONAL_FINANCE_DB")
     ?? throw new InvalidOperationException("Не настроено подключение Finance. Задайте ConnectionStrings:Finance через User Secrets или PERSONAL_FINANCE_DB.");
+if (migrateOnly)
+{
+    try
+    {
+        var result = await new DatabaseSchemaMigrator().UpdateAsync(connection);
+        Console.WriteLine($"Схема БД: версия {result.CurrentVersion}; применено {result.AppliedCount}; принятие исходной схемы: {result.AdoptedLegacySchema}; создание БД: {result.CreatedDatabase}.");
+    }
+    catch (Exception exception)
+    {
+        Console.Error.WriteLine(exception is SchemaMigrationException ? exception.Message :
+            "Не удалось обновить схему БД. Проверьте подключение, права и состояние базы; незавершённые изменения откатываются.");
+        Environment.ExitCode = 1;
+    }
+    return;
+}
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddAuthenticationRateLimiting(builder.Configuration);
 builder.Services.AddDbContext<FinanceDbContext>(options => options.UseNpgsql(connection));

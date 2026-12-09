@@ -1,6 +1,7 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 COPY src/ ./
+COPY database/ /database/
 WORKDIR /src/PersonalFinance.Api
 RUN dotnet restore
 RUN dotnet publish -c Release --no-restore \

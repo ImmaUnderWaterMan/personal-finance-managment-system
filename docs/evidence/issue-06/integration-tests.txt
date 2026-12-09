@@ -1,0 +1,8 @@
+$ dotnet test tests/PersonalFinance.IntegrationTests/PersonalFinance.IntegrationTests.csproj --no-build --no-restore --logger console;verbosity=minimal --logger trx;LogFileName=integration.trx --results-directory C:\Users\user\source\repos\personal-finance-managment-system\personal-finance-managment-system\artifacts\test-results
+Тестовый запуск для C:\Users\user\source\repos\personal-finance-managment-system\personal-finance-managment-system\tests\PersonalFinance.IntegrationTests\bin\Debug\net10.0\PersonalFinance.IntegrationTests.dll (.NETCoreApp,Version=v10.0)
+Общее количество тестовых файлов (1), соответствующих указанному шаблону.
+
+Пройден!   : не пройдено     0, пройдено   214, пропущено     0, всего   214, длительность 29 s. - PersonalFinance.IntegrationTests.dll (net10.0)
+Внимание! Перезапись файла с результатами: C:\Users\user\source\repos\personal-finance-managment-system\personal-finance-managment-system\artifacts\test-results\integration.trx
+Файл результатов: C:\Users\user\source\repos\personal-finance-managment-system\personal-finance-managment-system\artifacts\test-results\integration.trx
+Exit code: 0

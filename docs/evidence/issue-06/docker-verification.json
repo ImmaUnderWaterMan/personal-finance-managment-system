@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-09T12:38:14.734370+03:00",
+  "project": "pf-issue06-53ebece0",
+  "scope": "Isolated Docker Compose project, synthetic data only; user containers and volumes untouched",
+  "baselineCommit": "274debfaf3a3a399afcc74fd9c198d856d876187",
+  "branch": "feature/persistence",
+  "sourceManifest": "validation-sources.json",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "Docker engine responds",
+      "passed": true
+    },
+    {
+      "name": "Compose configuration valid",
+      "passed": true
+    },
+    {
+      "name": "Linux API and migration images built",
+      "passed": true
+    },
+    {
+      "name": "Legacy five-script schema has no migration journal",
+      "passed": true
+    },
+    {
+      "name": "Synthetic data exists in all five business tables",
+      "passed": true
+    },
+    {
+      "name": "Pre-update custom-format backup is readable and copied",
+      "passed": true
+    },
+    {
+      "name": "API becomes healthy after migration completes",
+      "passed": true
+    },
+    {
+      "name": "Legacy schema adopted with five baseline records and version six",
+      "passed": true
+    },
+    {
+      "name": "All original users, accounts, categories, transactions and budgets unchanged",
+      "passed": true
+    },
+    {
+      "name": "Windows source and Linux migration checksum agree",
+      "passed": true
+    },
+    {
+      "name": "Repeated CLI applies zero migrations and preserves data",
+      "passed": true
+    },
+    {
+      "name": "New ordered history index exists",
+      "passed": true
+    },
+    {
+      "name": "Missing container database created and initialized",
+      "passed": true
+    },
+    {
+      "name": "Empty container database has five business tables",
+      "passed": true
+    },
+    {
+      "name": "Restored legacy backup preserves every business value",
+      "passed": true
+    },
+    {
+      "name": "Restored backup upgrades successfully with data intact",
+      "passed": true
+    },
+    {
+      "name": "Changed migration history fails CLI with clear message",
+      "passed": true
+    },
+    {
+      "name": "Failed migration prevents API startup",
+      "passed": true
+    },
+    {
+      "name": "After repair migration is repeatable and API recovers",
+      "passed": true
+    }
+  ],
+  "dockerVersion": "29.10.1",
+  "postgresVersion": "18.7 (Debian 18.7-1.pgdg13+5)",
+  "preservedRowCounts": {
+    "users": 1,
+    "budgets": 1,
+    "accounts": 1,
+    "categories": 1,
+    "transactions": 1
+  },
+  "backupSha256": "f2d452a938a37b19e5e3d8f1a6613bae8e7771b58ec90005106a9c4896a8caa1",
+  "dataSha256": "dbfa70d13318fb1a7d393d6f379b210ad661ebcc4947a0a0361520d1948df3e8",
+  "cleanupExitCode": 0,
+  "testVolumesRemoved": true
+}

@@ -14,4 +14,7 @@
     <ProjectReference Include="../PersonalFinance.TransactionModule/PersonalFinance.TransactionModule.csproj" />
     <ProjectReference Include="../PersonalFinance.BudgetModule/PersonalFinance.BudgetModule.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../database/*.sql;../../database/migrations/*.sql" LogicalName="PersonalFinance.Database.%(Filename)%(Extension)" />
+  </ItemGroup>
 </Project>

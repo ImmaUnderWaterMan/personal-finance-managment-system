@@ -21,3 +21,5 @@
 `PostgresReportService` в Persistence обеспечивает транзакционную границу `IReportService`. Обычный `ReportService` собирает DTO через контракты модулей; API связывает его с обёрткой и общим scoped `FinanceDbContext`. См. [снимок отчёта](report-snapshot.md).
 
 `PersonalFinance.Api` ограничивает частоту входа и регистрации. `PersonalFinance.Wpf` обрабатывает сетевые ошибки и сессии; `TransactionSubmission` хранит неизменяемый запрос неподтверждённой операции. Эти технические классы не добавляют новый функциональный модуль. См. [надёжность](security-and-reliability.md).
+
+`DatabaseSchemaMigrator` в Persistence выполняет версионируемые SQL-миграции. API предоставляет отдельный режим `--migrate`; Compose запускает его перед HTTP-сервером. Это техническая часть хранения данных. См. [обновление схемы](database-migrations.md).
