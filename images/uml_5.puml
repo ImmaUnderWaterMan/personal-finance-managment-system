@@ -8,14 +8,19 @@ participant "WPF-клиент" as Client
 participant "ASP.NET Core API" as Api
 participant TransactionModule as Transactions
 participant AccountModule as Accounts
+participant "Persistence\nPostgresTransactionRepository" as Repository
 database PostgreSQL as Db
 Client -> Api : Добавить расход
-Api -> Transactions : Регистрация расхода
+Api -> Transactions : Регистрация расхода\nпользователь из cookie
+note over Transactions : Проверка повтора, суммы и даты
 Transactions -> Accounts : Проверить доступность счета
 Accounts --> Transactions : Результат проверки
 alt Счет доступен
-Transactions -> Db : Сохранить расход
-Db --> Transactions : Расход сохранен
+note over Transactions : Проверка категории и типа операции
+Transactions -> Repository : Сохранить расход
+Repository -> Db : Транзакция: повторная проверка\nсчета под FOR SHARE и запись
+Db --> Repository : Расход сохранен
+Repository --> Transactions : Сохраненная операция
 Transactions --> Api : Созданная операция
 Api --> Client : Расход зарегистрирован
 else Счет недоступен

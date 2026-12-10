@@ -94,6 +94,10 @@
 
 Восстановление backup подтверждено чтением через API. Настоящий WPF проверен после ручных регистрации и входа; баланс, бюджет и отчёт совпали с контрольными значениями. Первоначальный прогон выполнен для кандидата поверх `0a30496`. Затем чистый клон опубликованной `main` (`d2f4ddb`) повторно прошёл 332 теста, 12 HTTP-проверок и публикацию WPF; совпадение исходников подтверждено. См. [docs/deployment-verification.md](docs/deployment-verification.md).
 
+### 3.9. Сверка документации issue #7
+
+После реализации остальных задач сверены пять этапов, описания модулей, HTTP-маршруты, DTO, ссылки проектов и пять UML-диаграмм. Уточнены утверждённая тема, действия со счетами и назначение сервисного `GetAsync`. Диаграммы показывают Persistence и чтение отчёта в согласованном снимке. Первоначальные требования и журналы сохранены; изменения описаны в [ADR-009](docs/decisions/ADR-009-documentation-alignment.md) и [итоговой сверке](docs/documentation-review.md).
+
 ## 4. Инструментальная проверка
 
 ```powershell
@@ -116,8 +120,9 @@ dotnet test tests/PersonalFinance.IntegrationTests/PersonalFinance.IntegrationTe
 | Повторный прогон issue #5 | 118 модульных и 196 интеграционных; всего 314, ошибок и пропусков нет |
 | Повторный прогон issue #6 | 118 модульных и 214 интеграционных; всего 332, ошибок и пропусков нет |
 | Чистый клон issue #8, SDK 10.0.405 | Те же 332 теста; 24 локальные и 26 контейнерных проверок, сценарий опубликованного WPF |
+| Опубликованный коммит `d2f4ddb`, чистая `main` | 118 модульных и 214 интеграционных тестов, 12 HTTP-проверок; ошибок и пропусков нет |
 
-Текущие результаты: [issue-06/validation-summary.json](docs/evidence/issue-06/validation-summary.json), [migration-verification.json](docs/evidence/issue-06/migration-verification.json), [docker-verification.json](docs/evidence/issue-06/docker-verification.json). Результаты issue #5 сохранены в `docs/evidence/issue-05/`.
+Итоговые результаты опубликованного коммита: [сводка](docs/evidence/issue-08/published-main/validation-summary.json), [контроль main](docs/evidence/issue-08/published-main/published-main-verification.json). Применимость результатов к текущим исходникам: [сверка документации](docs/documentation-review.md). Предыдущие проверки миграций, Docker и надёжности сохранены в `docs/evidence/issue-06/` и `docs/evidence/issue-05/`.
 
 Журналы предыдущего прогона и проверка снимков: [docs/evidence/issue-04/validation-summary.json](docs/evidence/issue-04/validation-summary.json), [snapshot-verification.json](docs/evidence/issue-04/snapshot-verification.json). Исторические журналы первоначальной инспекции сохранены.
 
@@ -127,7 +132,7 @@ dotnet test tests/PersonalFinance.IntegrationTests/PersonalFinance.IntegrationTe
 
 ## 6. Самопроверка
 
-Обязательные критерии инспекции рассмотрены. Исправления проверены сборкой и тестами. Замечание о согласованности сводного отчёта устранено и проверено конкурентными интеграционными сценариями. Коммиты и публикация подготовленных материалов выполняются отдельно.
+Обязательные критерии инспекции рассмотрены. Исправления проверены сборкой и тестами. Замечание о согласованности сводного отчёта устранено и проверено конкурентными интеграционными сценариями. Итоговый прогон выполнен для конкретного опубликованного коммита; последующая актуализация документации сохраняет исходники приложения.
 
 ## 7. Вывод
 

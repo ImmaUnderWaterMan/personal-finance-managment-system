@@ -2,17 +2,20 @@
 
 ## Внутренние
 
-| Проект | Зависит от |
+| Проект | Прямые `ProjectReference` |
 |---|---|
+| Contracts | Нет |
 | Wpf | Contracts |
 | AccountModule | Contracts |
 | TransactionModule | Contracts |
 | BudgetModule | Contracts |
 | ReportModule | Contracts |
-| Persistence | Contracts, AccountModule, TransactionModule, BudgetModule |
-| Api | Persistence, ReportModule; остальные проекты доступны через зависимости |
+| Persistence | AccountModule, TransactionModule, BudgetModule |
+| Api | Persistence, ReportModule |
 
-API связывает интерфейсы и реализации через внедрение зависимостей. Функциональные модули не обращаются к внутренним классам друг друга.
+`Contracts` доступен Persistence и API транзитивно. API связывает интерфейсы и реализации через внедрение зависимостей. Функциональные модули не обращаются к внутренним классам друг друга. Интерфейсы репозиториев объявлены в своих модулях; Persistence реализует их и `IReportService` для согласованного снимка.
+
+Модульные тесты напрямую ссылаются на AccountModule, TransactionModule и BudgetModule; интеграционные — также на Api. Оба проекта включают настоящие `FinanceApi.cs` и `TransactionSubmission.cs` как связанные исходные файлы. Сервисы отчётов проверяются интеграционным проектом.
 
 ## Внешние
 

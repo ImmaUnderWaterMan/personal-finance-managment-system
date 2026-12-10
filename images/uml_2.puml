@@ -4,7 +4,7 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName Arial
 skinparam componentStyle rectangle
-title Внутренние зависимости модулей
+title Взаимодействие модулей через контракты
 left to right direction
 rectangle TransactionModule as Transactions
 rectangle AccountModule as Accounts
@@ -12,15 +12,22 @@ rectangle BudgetModule as Budgets
 rectangle ReportModule as Reports
 rectangle "IAccountValidationService\n<<interface>>" as AccountContract
 rectangle "IExpenseQueryService\n<<interface>>" as ExpenseContract
+rectangle "IAccountService\n<<interface>>" as AccountServiceContract
+rectangle "ITransactionService\n<<interface>>" as TransactionServiceContract
+rectangle "IBudgetService\n<<interface>>" as BudgetContract
 Transactions ..> AccountContract : использует
-Accounts -- AccountContract : реализует
+Accounts -- AccountServiceContract : реализует
+AccountServiceContract --|> AccountContract
 Budgets ..> ExpenseContract : использует
-Transactions -- ExpenseContract : реализует
-Reports ..> Accounts : публичный контракт
-Reports ..> Transactions : публичный контракт
-Reports ..> Budgets : публичный контракт
+Transactions -- TransactionServiceContract : реализует
+TransactionServiceContract --|> ExpenseContract
+Budgets -- BudgetContract : реализует
+Reports ..> AccountServiceContract : использует
+Reports ..> TransactionServiceContract : использует
+Reports ..> BudgetContract : использует
 note bottom of Reports
-Интерфейсы и DTO:
+Сервисные интерфейсы и DTO:
 PersonalFinance.Contracts
+Показаны вызовы, а не ProjectReference.
 end note
 @enduml

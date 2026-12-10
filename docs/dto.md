@@ -1,6 +1,6 @@
 # Модели данных для обмена
 
-Исходные определения находятся в `src/PersonalFinance.Contracts/`. DTO реализованы как C# `record`.
+Исходные определения находятся в `src/PersonalFinance.Contracts/`. DTO реализованы как C# `record`. HTTP-запросы и ответы отделены от внутренних моделей межмодульных вызовов.
 
 | Раздел | Модели |
 |---|---|
@@ -11,6 +11,8 @@
 | Reports | `ReportRequest`, `CategoryExpenseDto`, `AccountBalanceDto`, `FinanceReportDto`, `BudgetReportDto` |
 
 Идентификаторы представлены `Guid`, суммы — `decimal`, финансовые даты — `DateOnly`.
+
+Внутри сервера используются `AccountCheckRequest`, `ValidationResult`, `ExpenseSummaryRequest`, `ExpenseSummaryResult`, `ExpenseTotalsRequest`, `ExpenseTotalsResult`, `AccountActivityDto`, `CategoryTotalDto` и `TransactionReportDataDto`. `ReportRequest` собирается API из параметров периода. Общая модель `BudgetSummaryDto` применяется и в HTTP-ответах, и в `IBudgetService.GetMonthlyAsync`. Клиент получает `TransactionPageDto`, `FinanceReportDto` и бюджетные DTO; EF-сущности в эти ответы не включаются.
 
 ```csharp
 public record CreateTransactionRequest(

@@ -18,6 +18,10 @@
 | GET | `/api/v1/budgets?year=...&month=...` | Бюджеты выбранного месяца |
 | GET | `/api/v1/reports/summary?from=...&toExclusive=...` | Сводный отчёт |
 
+Отдельного `GET /api/v1/accounts/{id}` нет. Метод `IAccountService.GetAsync` является частью сервисного контракта; WPF выбирает счёт из ответа списка. `PUT /api/v1/accounts/{id}` принимает только `RenameAccountRequest(Name)` и не изменяет начальный остаток. Обоснование: [ADR-009](decisions/ADR-009-documentation-alignment.md).
+
+Технический `GET /health` проверяет подключение к PostgreSQL и не требует сессии. Swagger доступен только в режиме Development. Внутренние сервисные интерфейсы не публикуются как HTTP автоматически.
+
 Правила сумм, дат и текстовых полей определены в [validation.md](validation.md) и реализованы общим `FinanceValidation`. Недопустимая дата новой операции возвращает `INVALID_OPERATION_DATE`, HTTP 400.
 
 Обмен выполняется в JSON. Даты имеют вид `yyyy-MM-dd`, диапазон включает начало и исключает конец. Типы операций и состояния бюджета сериализуются строками.

@@ -4,25 +4,23 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName Arial
 skinparam componentStyle rectangle
-title Архитектура системы управления личными финансами
+title Архитектура системы учета личных финансов
 rectangle "WPF-клиент" as Client
-rectangle "ASP.NET Core API\n.NET 10" as Api
-rectangle AccountModule as Accounts
-rectangle TransactionModule as Transactions
-rectangle BudgetModule as Budgets
-rectangle ReportModule as Reports
+package "Сервер .NET 10" {
+rectangle "ASP.NET Core API" as Api
+rectangle "Функциональные сервисы\nAccountModule\nTransactionModule\nBudgetModule\nReportModule" as Modules
+rectangle "PersonalFinance.Persistence\nEF Core: репозитории и FinanceDbContext\nPostgresReportService, SQL-миграции" as Persistence
+}
 database PostgreSQL as Db
 Client --> Api : HTTP / JSON
-Api --> Accounts
-Api --> Transactions
-Api --> Budgets
-Api --> Reports
-Transactions --> Accounts : проверка счета
-Budgets --> Transactions : сумма расходов
-Reports --> Accounts
-Reports --> Transactions
-Reports --> Budgets
-Accounts --> Db : счета
-Transactions --> Db : операции и категории
-Budgets --> Db : лимиты
+Api --> Modules : сервисные контракты
+Modules --> Persistence : интерфейсы репозиториев
+Api --> Persistence : сессии, /health, --migrate\nIReportService через обёртку
+Persistence --> Db : SQL / Npgsql
+note bottom of Persistence
+PostgresReportService вызывает ReportService
+в одном RepeatableRead / READ ONLY-снимке.
+Сервисы используют общий scoped FinanceDbContext
+через реализации репозиториев.
+end note
 @enduml

@@ -1,0 +1,380 @@
+{
+  "date": "2026-12-10",
+  "issue": 7,
+  "status": "passed",
+  "branch": "docs/project-stages",
+  "publishedBaselineCommit": "7a13996e2943eaeba4c163f2d4c4c821761f9399",
+  "testedPublishedApplicationCommit": "d2f4ddb218197d77cbd56eee61b7f56c739c7d07",
+  "applicationInputFilesCompared": 105,
+  "applicationInputsUnchanged": true,
+  "sourceComparison": "SHA-256 with canonical LF for working files; Git blob equality for published commits",
+  "testsRerunForDocumentationChange": false,
+  "testEvidence": {
+    "summary": "docs/evidence/issue-08/published-main/validation-summary.json",
+    "sdk": "10.0.405",
+    "unitPassed": 118,
+    "integrationPassed": 214,
+    "failed": 0,
+    "skipped": 0,
+    "httpSmokeChecks": 12,
+    "cleanPublishedClone": true
+  },
+  "topic": "Разработка системы учета личных финансов",
+  "accountHttpGetByIdPublished": false,
+  "accountGetByIdExistsInService": true,
+  "reasonForNoGetByIdHttpRoute": "Current WPF selects account DTOs from GET /api/v1/accounts",
+  "controllerRoutes": [
+    {
+      "method": "GET",
+      "route": "/api/v1/accounts"
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/auth/me"
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/budgets"
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/budgets/{categoryId}/{year}/{month}"
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/categories"
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/reports/summary"
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/transactions"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/accounts"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/accounts/{id}/archive"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/auth/login"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/auth/logout"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/auth/register"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/categories"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/transactions"
+    },
+    {
+      "method": "PUT",
+      "route": "/api/v1/accounts/{id}"
+    },
+    {
+      "method": "PUT",
+      "route": "/api/v1/budgets/{categoryId}/{year}/{month}"
+    }
+  ],
+  "apiTablesMatchControllers": [
+    "stage-01.md",
+    "docs/contracts.md"
+  ],
+  "dtoInventoryComplete": true,
+  "records": {
+    "AccountDto": {
+      "source": "src/PersonalFinance.Contracts/Accounts/AccountContracts.cs",
+      "parameters": "Guid Id, string Name, decimal OpeningBalance, bool IsArchived"
+    },
+    "CreateAccountRequest": {
+      "source": "src/PersonalFinance.Contracts/Accounts/AccountContracts.cs",
+      "parameters": "string Name, decimal OpeningBalance"
+    },
+    "RenameAccountRequest": {
+      "source": "src/PersonalFinance.Contracts/Accounts/AccountContracts.cs",
+      "parameters": "string Name"
+    },
+    "AccountCheckRequest": {
+      "source": "src/PersonalFinance.Contracts/Accounts/AccountContracts.cs",
+      "parameters": "Guid UserId, Guid AccountId"
+    },
+    "ValidationResult": {
+      "source": "src/PersonalFinance.Contracts/Accounts/AccountContracts.cs",
+      "parameters": "bool IsValid, string? ErrorCode"
+    },
+    "AuthRequest": {
+      "source": "src/PersonalFinance.Contracts/Auth/AuthContracts.cs",
+      "parameters": "string Email, string Password"
+    },
+    "RegisterRequest": {
+      "source": "src/PersonalFinance.Contracts/Auth/AuthContracts.cs",
+      "parameters": "string DisplayName, string Email, string Password"
+    },
+    "UserDto": {
+      "source": "src/PersonalFinance.Contracts/Auth/AuthContracts.cs",
+      "parameters": "Guid Id, string DisplayName, string Email"
+    },
+    "SetBudgetRequest": {
+      "source": "src/PersonalFinance.Contracts/Budgets/BudgetContracts.cs",
+      "parameters": "Guid CategoryId, int Year, int Month, decimal Limit"
+    },
+    "BudgetDto": {
+      "source": "src/PersonalFinance.Contracts/Budgets/BudgetContracts.cs",
+      "parameters": "Guid CategoryId, int Year, int Month, decimal Limit"
+    },
+    "BudgetSummaryDto": {
+      "source": "src/PersonalFinance.Contracts/Budgets/BudgetContracts.cs",
+      "parameters": "Guid CategoryId, int Year, int Month, decimal Limit, decimal Spent, decimal Remaining, BudgetStatus Status"
+    },
+    "ReportRequest": {
+      "source": "src/PersonalFinance.Contracts/Reports/ReportContracts.cs",
+      "parameters": "DateOnly From, DateOnly ToExclusive"
+    },
+    "CategoryExpenseDto": {
+      "source": "src/PersonalFinance.Contracts/Reports/ReportContracts.cs",
+      "parameters": "Guid CategoryId, string Name, decimal Amount"
+    },
+    "AccountBalanceDto": {
+      "source": "src/PersonalFinance.Contracts/Reports/ReportContracts.cs",
+      "parameters": "Guid AccountId, string Name, bool IsArchived, decimal BalanceAtStart, decimal Income, decimal Expense, decimal BalanceAtEnd"
+    },
+    "FinanceReportDto": {
+      "source": "src/PersonalFinance.Contracts/Reports/ReportContracts.cs",
+      "parameters": "DateOnly From, DateOnly ToExclusive, decimal TotalIncome, decimal TotalExpense, decimal NetIncome, IReadOnlyList<CategoryExpenseDto> ExpensesByCategory, IReadOnlyList<AccountBalanceDto> Accounts"
+    },
+    "BudgetReportDto": {
+      "source": "src/PersonalFinance.Contracts/Reports/ReportContracts.cs",
+      "parameters": "string CategoryName, BudgetSummaryDto Budget"
+    },
+    "ExpenseTotalsRequest": {
+      "source": "src/PersonalFinance.Contracts/Transactions/ExpenseTotalsContracts.cs",
+      "parameters": "Guid UserId, DateOnly From, DateOnly ToExclusive"
+    },
+    "ExpenseTotalsResult": {
+      "source": "src/PersonalFinance.Contracts/Transactions/ExpenseTotalsContracts.cs",
+      "parameters": "bool Success, IReadOnlyList<CategoryTotalDto>? Totals, string? ErrorCode"
+    },
+    "CategoryDto": {
+      "source": "src/PersonalFinance.Contracts/Transactions/TransactionContracts.cs",
+      "parameters": "Guid Id, string Name, TransactionType Type"
+    },
+    "CreateCategoryRequest": {
+      "source": "src/PersonalFinance.Contracts/Transactions/TransactionContracts.cs",
+      "parameters": "string Name, TransactionType Type"
+    },
+    "CreateTransactionRequest": {
+      "source": "src/PersonalFinance.Contracts/Transactions/TransactionContracts.cs",
+      "parameters": "Guid RequestId, Guid AccountId, Guid CategoryId, TransactionType Type, decimal Amount, DateOnly OperationDate, string? Comment"
+    },
+    "TransactionDto": {
+      "source": "src/PersonalFinance.Contracts/Transactions/TransactionContracts.cs",
+      "parameters": "Guid Id, Guid AccountId, Guid CategoryId, TransactionType Type, decimal Amount, DateOnly OperationDate, string? Comment"
+    },
+    "ExpenseSummaryRequest": {
+      "source": "src/PersonalFinance.Contracts/Transactions/TransactionContracts.cs",
+      "parameters": "Guid UserId, Guid CategoryId, DateOnly From, DateOnly ToExclusive"
+    },
+    "ExpenseSummaryResult": {
+      "source": "src/PersonalFinance.Contracts/Transactions/TransactionContracts.cs",
+      "parameters": "bool Success, decimal? Total, string? ErrorCode"
+    },
+    "TransactionHistoryRequest": {
+      "source": "src/PersonalFinance.Contracts/Transactions/TransactionHistoryContracts.cs",
+      "parameters": "DateOnly? From = null, DateOnly? ToExclusive = null, string? Search = null, int Page = 1, int PageSize = 25"
+    },
+    "TransactionPageDto": {
+      "source": "src/PersonalFinance.Contracts/Transactions/TransactionHistoryContracts.cs",
+      "parameters": "IReadOnlyList<TransactionDto> Items, int Page, int PageSize, int TotalCount"
+    },
+    "AccountActivityDto": {
+      "source": "src/PersonalFinance.Contracts/Transactions/TransactionHistoryContracts.cs",
+      "parameters": "Guid AccountId, decimal BalanceChangeBefore, decimal Income, decimal Expense"
+    },
+    "CategoryTotalDto": {
+      "source": "src/PersonalFinance.Contracts/Transactions/TransactionHistoryContracts.cs",
+      "parameters": "Guid CategoryId, decimal Amount"
+    },
+    "TransactionReportDataDto": {
+      "source": "src/PersonalFinance.Contracts/Transactions/TransactionHistoryContracts.cs",
+      "parameters": "IReadOnlyList<AccountActivityDto> Accounts, IReadOnlyList<CategoryTotalDto> Categories"
+    }
+  },
+  "enums": {
+    "BudgetStatus": [
+      "WithinLimit",
+      "Exceeded"
+    ],
+    "TransactionType": [
+      "Income",
+      "Expense"
+    ]
+  },
+  "serviceInterfaces": {
+    "IAccountValidationService": {
+      "source": "src/PersonalFinance.Contracts/Accounts/AccountContracts.cs",
+      "inherits": "",
+      "methods": [
+        "Task<ValidationResult> ValidateAsync( AccountCheckRequest request, CancellationToken cancellationToken = default);"
+      ]
+    },
+    "IAccountService": {
+      "source": "src/PersonalFinance.Contracts/Accounts/AccountContracts.cs",
+      "inherits": "IAccountValidationService",
+      "methods": [
+        "Task<AccountDto> CreateAsync(Guid userId, CreateAccountRequest request, CancellationToken cancellationToken = default);",
+        "Task<IReadOnlyList<AccountDto>> GetAllAsync(Guid userId, CancellationToken cancellationToken = default);",
+        "Task<AccountDto> GetAsync(Guid userId, Guid accountId, CancellationToken cancellationToken = default);",
+        "Task<AccountDto> RenameAsync(Guid userId, Guid accountId, RenameAccountRequest request, CancellationToken cancellationToken = default);",
+        "Task<AccountDto> ArchiveAsync(Guid userId, Guid accountId, CancellationToken cancellationToken = default);"
+      ]
+    },
+    "IBudgetService": {
+      "source": "src/PersonalFinance.Contracts/Budgets/BudgetContracts.cs",
+      "inherits": "",
+      "methods": [
+        "Task<BudgetDto> SetAsync(Guid userId, SetBudgetRequest request, CancellationToken cancellationToken = default);",
+        "Task<BudgetSummaryDto> GetAsync(Guid userId, Guid categoryId, int year, int month, CancellationToken cancellationToken = default);",
+        "Task<IReadOnlyList<BudgetSummaryDto>> GetMonthlyAsync(Guid userId, int year, int month, CancellationToken cancellationToken = default);"
+      ]
+    },
+    "IReportService": {
+      "source": "src/PersonalFinance.Contracts/Reports/ReportContracts.cs",
+      "inherits": "",
+      "methods": [
+        "Task<FinanceReportDto> GetSummaryAsync(Guid userId, ReportRequest request, CancellationToken cancellationToken = default);",
+        "Task<IReadOnlyList<BudgetReportDto>> GetMonthlyBudgetsAsync(Guid userId, int year, int month, CancellationToken cancellationToken = default);"
+      ]
+    },
+    "IExpenseQueryService": {
+      "source": "src/PersonalFinance.Contracts/Transactions/TransactionContracts.cs",
+      "inherits": "",
+      "methods": [
+        "Task<ExpenseSummaryResult> GetTotalAsync(ExpenseSummaryRequest request, CancellationToken cancellationToken = default);",
+        "Task<ExpenseTotalsResult> GetTotalsAsync(ExpenseTotalsRequest request, CancellationToken cancellationToken = default);"
+      ]
+    },
+    "ITransactionService": {
+      "source": "src/PersonalFinance.Contracts/Transactions/TransactionContracts.cs",
+      "inherits": "IExpenseQueryService",
+      "methods": [
+        "Task<CategoryDto> CreateCategoryAsync(Guid userId, CreateCategoryRequest request, CancellationToken cancellationToken = default);",
+        "Task<IReadOnlyList<CategoryDto>> GetCategoriesAsync(Guid userId, CancellationToken cancellationToken = default);",
+        "Task<TransactionDto> RegisterAsync(Guid userId, CreateTransactionRequest request, CancellationToken cancellationToken = default);",
+        "Task<TransactionPageDto> GetHistoryAsync(Guid userId, TransactionHistoryRequest request, CancellationToken cancellationToken = default);",
+        "Task<TransactionReportDataDto> GetReportDataAsync(Guid userId, DateOnly from, DateOnly toExclusive, CancellationToken cancellationToken = default);"
+      ]
+    }
+  },
+  "stage01RecordExamplesMatchSource": 7,
+  "directProjectReferences": {
+    "AccountModule": [
+      "Contracts"
+    ],
+    "Api": [
+      "Persistence",
+      "ReportModule"
+    ],
+    "BudgetModule": [
+      "Contracts"
+    ],
+    "Contracts": [],
+    "Persistence": [
+      "AccountModule",
+      "BudgetModule",
+      "TransactionModule"
+    ],
+    "ReportModule": [
+      "Contracts"
+    ],
+    "TransactionModule": [
+      "Contracts"
+    ],
+    "Wpf": [
+      "Contracts"
+    ]
+  },
+  "dependencyTableMatchesProjectReferences": true,
+  "diagrams": [
+    {
+      "source": "images/uml_1.puml",
+      "png": "images/uml_1.png",
+      "width": 518,
+      "height": 629,
+      "sourceSha256": "44db301cbff040f91a5e291aa5c54cbb817debef756593e41b9e4592157e4e12",
+      "pngSha256": "47387499dcfcb9b6a732d2f94eac01b4d67479c5884efeb3fdd385f7b36670cc",
+      "syntaxPassed": true,
+      "embeddedSourceMatches": true,
+      "visuallyReviewed": true
+    },
+    {
+      "source": "images/uml_2.puml",
+      "png": "images/uml_2.png",
+      "width": 763,
+      "height": 361,
+      "sourceSha256": "ec63a8e58710682c14867a1eedcdeb4dd7abd5847b9b36bc8ada04f9d49dd150",
+      "pngSha256": "af041874c2e80a3e8fb6e28dd7048f418f3e106f87068b706084433d1abda179",
+      "syntaxPassed": true,
+      "embeddedSourceMatches": true,
+      "visuallyReviewed": true
+    },
+    {
+      "source": "images/uml_3.puml",
+      "png": "images/uml_3.png",
+      "width": 1113,
+      "height": 555,
+      "sourceSha256": "61d6426ac78bc4c5e70da5d0fba104f2076db35dbd7d3c663c5051c6faa752cb",
+      "pngSha256": "9c4b47d5e0f27d75bba32588935eb1ce192530e14e9d62dc662735a9053dff56",
+      "syntaxPassed": true,
+      "embeddedSourceMatches": true,
+      "visuallyReviewed": true
+    },
+    {
+      "source": "images/uml_4.puml",
+      "png": "images/uml_4.png",
+      "width": 1176,
+      "height": 773,
+      "sourceSha256": "29c948fe95bb78dda1adab89c6700f06a140f63dc30559caf8d5b15566d6cc7a",
+      "pngSha256": "d17f5dadef443483bc7501f3b243491f37c11d371244089187c7fdf3159235a5",
+      "syntaxPassed": true,
+      "embeddedSourceMatches": true,
+      "visuallyReviewed": true
+    },
+    {
+      "source": "images/uml_5.puml",
+      "png": "images/uml_5.png",
+      "width": 1048,
+      "height": 647,
+      "sourceSha256": "856c5d5e5d975a256dc83a1eaa74fc1f116906f129f3a4f1eabb616eff89a844",
+      "pngSha256": "b185cdb63727c048339fa5bda83e35f3559479f3ce65a282546a7854772fda6c",
+      "syntaxPassed": true,
+      "embeddedSourceMatches": true,
+      "visuallyReviewed": true
+    }
+  ],
+  "plantUmlVersion": "1.2026.10",
+  "markdownFilesChecked": 39,
+  "relativeLinksChecked": 238,
+  "markdownFencesBalanced": true,
+  "historicalEvidencePreserved": true,
+  "trainingFaultsRemainExplicitlyIsolated": true,
+  "manualReview": [
+    "Four module responsibilities and service implementations",
+    "HTTP versus internal DTOs, cookie owner, shared validation",
+    "Persistence repositories, report snapshot, SQL migrations",
+    "All five stages and five rendered UML diagrams",
+    "ADR-001 through ADR-009 and original Git history"
+  ]
+}

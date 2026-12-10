@@ -6,11 +6,14 @@ hide footbox
 title Проверка доступности счета
 participant TransactionModule as Transactions
 participant AccountModule as Accounts
+participant "PostgresAccountRepository\n(Persistence)" as Repository
 database PostgreSQL as Db
 Transactions -> Accounts : ValidateAsync(AccountCheckRequest, cancellationToken)
 activate Accounts
-Accounts -> Db : Поиск счета текущего пользователя
-Db --> Accounts : Данные счета
+Accounts -> Repository : GetAsync(userId, accountId, cancellationToken)
+Repository -> Db : Поиск счета текущего пользователя
+Db --> Repository : Данные счета / отсутствие
+Repository --> Accounts : Account / null
 alt Счет доступен и не архивирован
 Accounts --> Transactions : ValidationResult(true, null)
 note over Transactions : Продолжить регистрацию операции
